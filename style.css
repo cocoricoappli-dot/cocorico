@@ -185,3 +185,8 @@ footer a { color: #fff; }
 .cartes.parents .carte ul { margin: 6px 0 0; padding-left: 20px; }
 .cartes.parents .carte li { margin: 3px 0; }
 .ico-aide { width: 1.25em; height: 1.25em; vertical-align: -0.25em; margin-right: .2em; }
+
+/* Menu : « Et pour vous ? » s'étire en « Et pour vous, les adultes ? » au survol */
+.menu .etire { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; vertical-align: bottom;
+  opacity: 0; transition: max-width .45s ease, opacity .3s ease; }
+.menu a:hover .etire, .menu a:focus-visible .etire, .menu a[aria-current="page"] .etire { max-width: 8em; opacity: 1; }
