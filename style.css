@@ -137,3 +137,51 @@ footer a { color: #fff; }
 @media (max-width: 860px) { .etapes { grid-template-columns: 1fr; } }
 
 .petit-prix { font-size: .95rem; margin-top: 10px !important; opacity: .9; }
+
+/* Maquettes de téléphone (situations) */
+.scene { display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: start; margin-top: 14px; }
+.scene .etapes { margin-top: 0; grid-template-columns: 1fr 1fr; }
+.scene .etape.alerte { grid-column: 1 / -1; }
+.tel { background: #121A2E; border-radius: 34px; padding: 9px; box-shadow: 0 6px 22px rgba(0,12,110,.22); }
+.ecran { background: #ECE5DD; border-radius: 26px; overflow: hidden; min-height: 430px; display: flex; flex-direction: column; font-size: .84rem; line-height: 1.35; }
+.barre { padding: 20px 12px 9px; color: #fff; font-weight: 700; display: flex; gap: 8px; align-items: center; background: #075E54; }
+.barre i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.35); flex: 0 0 auto; font-style: normal; display: grid; place-items: center; font-size: .8rem; }
+.barre small { display: block; font-weight: 400; opacity: .85; font-size: .72rem; }
+.sms .ecran { background: #fff; } .sms .barre { background: #1A73E8; }
+.tt .ecran { background: #fff; } .tt .barre { background: #000; }
+.insta .ecran { background: #fff; } .insta .barre { background: linear-gradient(90deg, #833AB4, #E1306C, #F77737); }
+.discord .ecran { background: #313338; color: #DBDEE1; } .discord .barre { background: #1E1F22; }
+.appli .ecran { background: var(--fond); } .appli .barre { background: var(--bleu-nuit); }
+.fil { padding: 10px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+.bulle { max-width: 84%; padding: 7px 11px; border-radius: 14px; background: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.12); color: #1B1B1B; }
+.sms .bulle { background: #F1F3F4; box-shadow: none; }
+.bulle.moi { align-self: flex-end; background: #DCF8C6; }
+.sms .bulle.moi { background: #1A73E8; color: #fff; }
+.bulle .qui { display: block; font-size: .72rem; font-weight: 700; color: #C2185B; }
+.masque { display: flex; align-items: center; gap: 8px; background: var(--bleu) !important; color: #fff !important; font-weight: 700;
+  border-radius: 12px; box-shadow: inset 0 -3px 0 var(--or) !important; padding: 5px 14px 7px 5px; width: fit-content; min-width: 140px; line-height: 1.1; }
+.masque img { width: 36px; height: 36px; flex: 0 0 auto; }
+.jour { align-self: center; font-size: .7rem; color: #54656F; background: rgba(255,255,255,.8); border-radius: 8px; padding: 2px 8px; }
+.discord .jour { background: transparent; color: #949BA4; }
+.com { display: flex; gap: 8px; align-items: flex-start; }
+.com > i { width: 26px; height: 26px; border-radius: 50%; flex: 0 0 auto; background: #C9D3E0; }
+.com b { display: block; font-size: .72rem; color: #6B7280; font-weight: 600; }
+.discord .com b { color: #F2F3F5; }
+.btn-maquette { display: block; text-align: center; border-radius: 22px; padding: 10px; font-weight: 700; margin: 4px 6px; }
+.btn-maquette.rouge { border: 2px solid var(--rouge-trait); color: var(--rouge-trait); background: #fff; }
+.btn-maquette.plein { background: var(--rouge-trait); color: #fff; }
+.carte-maquette { background: #fff; border-radius: 16px; padding: 12px; margin: 4px 6px; color: var(--texte); }
+.doigt { text-align: center; font-size: 1.4rem; margin-top: -4px; }
+@media (max-width: 860px) {
+  .scene { grid-template-columns: 1fr; }
+  .tel { width: 270px; margin: 0 auto; }
+  .scene .etapes { grid-template-columns: 1fr; }
+}
+
+/* Encarts parents / pour vous */
+.pour-vous { background: linear-gradient(135deg, #FFF8E8, #FFFFFF); border: 2px solid #F0D9A6; border-radius: 20px; padding: 18px 22px; margin: 24px 0; }
+.pour-vous h3 { font-size: 1.3rem; }
+.pour-vous p { margin: 6px 0; }
+.cartes.parents .carte ul { margin: 6px 0 0; padding-left: 20px; }
+.cartes.parents .carte li { margin: 3px 0; }
+.ico-aide { width: 1.25em; height: 1.25em; vertical-align: -0.25em; margin-right: .2em; }
