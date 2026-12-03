@@ -19,7 +19,7 @@ body {
   font-size: 17px;
   line-height: 1.6;
 }
-.bande { height: 10px; background: var(--rouge-trait); border-top: 2px solid var(--or); border-bottom: 2px solid var(--or); }
+.bande { display: none; }
 header {
   background: linear-gradient(135deg, #000C6E 0%, #01248E 28%, #0A5DC0 58%, #2F93D6 85%, #6BBEEC 100%);
   color: #fff;
@@ -49,7 +49,7 @@ h1 {
 .slogan { color: #F3D08A; font-style: italic; font-weight: 700; font-size: 1.35rem; margin: 10px 0 18px; }
 /* Titres surlignés : trait rouge cerclé d'or, de la largeur exacte du titre */
 h1, h2 { width: fit-content; }
-h1::after { content: ""; display: block; height: 10px; margin-top: 10px; background: var(--rouge-trait); border: 2px solid var(--or); border-radius: 5px; }
+h1::after { content: ""; display: block; height: 7px; margin-top: 8px; background: var(--rouge-trait); border: 2px solid var(--or); border-radius: 4px; }
 .trait { display: none; }
 .entete p { margin: 0 0 8px; font-size: 1.1rem; }
 .bouton {
