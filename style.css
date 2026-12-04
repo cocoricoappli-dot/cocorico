@@ -114,7 +114,7 @@ footer a { color: #fff; }
 /* Bandeau identique sur toutes les pages */
 @media (min-width: 721px) {
   .entete { min-height: 508px; flex-wrap: nowrap; }
-  .entete .titres { align-self: flex-start; padding-top: 72px; }
+  .entete .titres { align-self: center; padding-top: 0; }
 }
 @media (max-width: 720px) {
   .entete picture { width: 260px; height: 330px; }
@@ -190,3 +190,8 @@ footer a { color: #fff; }
 .menu .etire { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; vertical-align: bottom;
   opacity: 0; transition: max-width .45s ease, opacity .3s ease; }
 .menu a:hover .etire, .menu a:focus-visible .etire, .menu a[aria-current="page"] .etire { max-width: 8em; opacity: 1; }
+
+/* Coq au pigeon (Exemples) : il dépasse vers le haut, par-dessus le menu, pour que le bandeau
+   garde la même hauteur que sur les autres pages. Les clics traversent l'image vers le menu. */
+.entete picture.grand { margin-top: -80px; position: relative; z-index: 2; pointer-events: none; }
+@media (max-width: 720px) { .entete picture.grand { margin-top: -70px; } }
