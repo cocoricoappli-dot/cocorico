@@ -6,7 +6,7 @@
   <title>Cocorico – Questions fréquentes</title>
   <meta name="description" content="Questions fréquentes sur Cocorico, l'application de contrôle parental qui masque les messages blessants reçus par votre enfant ou votre ado.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
-  <link rel="stylesheet" href="style.css?v=2612048">
+  <link rel="stylesheet" href="style.css?v=2612053">
 </head>
 <body>
   <header>
@@ -15,10 +15,12 @@
       <a href="./">Accueil</a><a href="exemples.html">Exemples</a><a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a><a href="faq.html" aria-current="page">Questions fréquentes</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a>
     </nav>
     <div class="entete">
-      <picture>
-        <source srcset="coq_question.png?v=2612031" media="(prefers-reduced-motion: reduce)">
-        <img src="coq_question_anime.webp?v=2612031" alt="Le coq de Cocorico, perplexe, entouré de points d'interrogation">
-      </picture>
+      <figure class="entete-video perplexe">
+        <video src="coq_faq.webm?v=2612054" poster="coq_faq_affiche.webp?v=2612054" data-repli="coq_faq_tr.webp?v=2612054"
+          width="600" height="668" autoplay muted loop playsinline preload="auto"
+          aria-label="Animation : le coq de Cocorico se gratte la tête, un point d'interrogation au-dessus de lui"></video>
+      </figure>
+      <script src="entete-video.js?v=2612050"></script>
       <div class="titres">
         <h1><a href="./" style="color:#fff;text-decoration:none">COCORICO</a></h1>
         <div class="trait"><span></span><span></span><span></span></div>
@@ -109,6 +111,11 @@
         <p>En cas de danger immédiat : <strong>17</strong>.</p>
       </details>
     </div>
+
+    <picture class="coq-intro coq-faq">
+      <source srcset="coq_question.png?v=2612031" media="(prefers-reduced-motion: reduce)">
+      <img src="coq_question_anime.webp?v=2612031" alt="Le coq de Cocorico, perplexe, entouré de points d'interrogation">
+    </picture>
 
     <div class="encadre">
       Vous ne trouvez pas votre réponse ? <a href="contact.html">Écrivez-nous</a>, nous répondons à chaque message.

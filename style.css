@@ -203,6 +203,8 @@ footer a { color: #fff; }
 .entete .entete-video { flex: 0 0 460px; max-width: 100%; margin: 0; }
 .entete .entete-video.grande { flex-basis: 600px; }
 .entete .entete-video.adultes { flex-basis: 506px; }
+.entete .entete-video.perplexe { flex-basis: 380px; }
+.coq-faq { margin: 24px auto 8px; }
 @media (min-width: 721px) { .entete .entete-video.grande { margin-left: -40px; } }
 .entete .entete-video video, .entete .entete-video img { display: block; width: 100%; height: auto; object-fit: contain; background: transparent; }
 .coq-intro { display: block; width: 370px; height: 470px; margin: 4px auto 0; }
