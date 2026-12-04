@@ -204,6 +204,7 @@ footer a { color: #fff; }
 .entete .entete-video.grande { flex-basis: 600px; }
 .entete .entete-video.adultes { flex-basis: 506px; }
 .entete .entete-video.perplexe { flex-basis: 380px; }
+.entete .entete-video.accueil { flex-basis: 484px; }
 .coq-intro.coq-faq { margin: 24px auto 8px; width: 280px; height: 355px; }
 @media (max-width: 720px) { .coq-intro.coq-faq { width: 230px; height: 290px; } }
 @media (min-width: 721px) { .entete .entete-video.grande { margin-left: -40px; } }
