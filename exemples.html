@@ -6,7 +6,7 @@
   <title>Cocorico – Exemples de situations</title>
   <meta name="description" content="Harcèlement par SMS, groupe de classe, commentaires haineux sur TikTok, racisme sur Discord, demande de photos sur WhatsApp : des situations concrètes où Cocorico masque les messages blessants et prévient le parent.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
-  <link rel="stylesheet" href="style.css?v=2612048">
+  <link rel="stylesheet" href="style.css?v=2612050">
 </head>
 <body>
   <header>
@@ -15,10 +15,12 @@
       <a href="./">Accueil</a><a href="exemples.html" aria-current="page">Exemples</a><a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a><a href="faq.html">Questions fréquentes</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a>
     </nav>
     <div class="entete">
-      <picture class="grand">
-        <source srcset="coq_pigeon.png?v=2612031" media="(prefers-reduced-motion: reduce)">
-        <img src="coq_pigeon_anime.webp?v=2612031" alt="Le coq de Cocorico tient un pigeon voyageur prêt à porter un message">
-      </picture>
+      <figure class="entete-video">
+        <video src="scene_fille.webm?v=2612049" poster="scene_fille_affiche.webp?v=2612049" data-repli="scene_fille_tr.webp?v=2612049"
+          width="776" height="454" autoplay muted loop playsinline preload="auto"
+          aria-label="Animation : le coq de Cocorico lève son bouclier devant le téléphone d'une adolescente pour la protéger d'un message blessant"></video>
+      </figure>
+      <script src="entete-video.js?v=2612050"></script>
       <div class="titres">
         <h1><a href="./" style="color:#fff;text-decoration:none">COCORICO</a></h1>
         <div class="trait"><span></span><span></span><span></span></div>
@@ -32,6 +34,11 @@
     <p class="intro">Les alertes arrivent sur <strong>votre</strong> téléphone, grâce à l'appli gratuite <strong>ntfy</strong> (le pigeon voyageur de Cocorico).
       Elles indiquent <strong>le type de message, l'appli et l'heure</strong>. Jamais le texte, jamais l'expéditeur : votre enfant ou votre ado garde son intimité,
       et vous savez quand il faut lui parler.</p>
+
+    <picture class="coq-intro">
+      <source srcset="coq_pigeon.png?v=2612031" media="(prefers-reduced-motion: reduce)">
+      <img src="coq_pigeon_anime.webp?v=2612031" alt="Le coq de Cocorico tient un pigeon voyageur prêt à porter un message">
+    </picture>
 
     <!-- 1 -->
     <article class="situation">
@@ -110,12 +117,6 @@
         </div>
       </div>
     </article>
-
-    <figure class="scene-video">
-      <video src="scene_fille.mp4?v=2612045" poster="scene_fille.jpg?v=2612045" autoplay muted loop playsinline preload="auto"
-        aria-label="Animation : le coq de Cocorico lève son bouclier devant le téléphone d'une adolescente pour la protéger d'un message blessant"></video>
-      <figcaption>Cocorico se place entre votre ado et la haine : le message blessant est caché, le reste de la conversation reste lisible.</figcaption>
-    </figure>
 
     <!-- 3 -->
     <article class="situation">

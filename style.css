@@ -199,6 +199,14 @@ footer a { color: #fff; }
 /* Scènes animées (vidéos en boucle sur carte blanche) */
 .scene-video { background: #fff; border: 2px solid var(--pale); border-radius: 24px; padding: 10px 10px 4px; max-width: 720px; margin: 30px auto; }
 .scene-video video { display: block; width: 100%; height: auto; aspect-ratio: 790 / 454; border-radius: 16px; background: #fff; }
+/* Test : scène vidéo dans le bandeau, coq au pigeon sous l'intro (page Exemples) */
+.entete .entete-video { flex: 0 0 460px; max-width: 100%; margin: 0; }
+.entete .entete-video video, .entete .entete-video img { display: block; width: 100%; height: auto; object-fit: contain; background: transparent; }
+.coq-intro { display: block; width: 300px; height: 380px; margin: 4px auto 0; }
+.coq-intro img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 720px) { .entete .entete-video { flex-basis: 100%; } .coq-intro { width: 240px; height: 300px; } }
+.video-tr { max-width: 520px; margin: 24px auto 8px; }
+.video-tr video, .video-tr img { display: block; width: 100%; height: auto; }
 .scene-video.dans-grille { margin: 0; max-width: none; display: flex; flex-direction: column; justify-content: center; }
 .scene-video.dans-grille video { aspect-ratio: 840 / 576; }
 @media (min-width: 600px) { .scene-video.dans-grille { grid-column: span 2; } }
