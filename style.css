@@ -209,6 +209,7 @@ footer a { color: #fff; }
 .entete .entete-video.accueil { --r: 1.2545; }
 .entete picture.telephone { width: 281px; height: 416px; }
 .entete .entete-video.confid { --r: 1.1024; }
+.entete .entete-video.smartphone { --r: 0.8230; }
 .coq-intro.coq-faq { margin: 24px auto 8px; width: 280px; height: 355px; }
 @media (max-width: 720px) { .coq-intro.coq-faq { width: 230px; height: 290px; } }
 .entete .entete-video video, .entete .entete-video img { display: block; width: 100%; height: auto; object-fit: contain; background: transparent; }
