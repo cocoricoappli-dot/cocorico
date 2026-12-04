@@ -6,7 +6,7 @@
   <title>Cocorico – Et pour vous, les adultes ?</title>
   <meta name="description" content="Cocorico protège aussi les adultes : commentaires haineux, messages d'un ex, insultes de clients. Les messages blessants sont masqués sur votre téléphone, vous choisissez quand, et si, vous les lisez.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
-  <link rel="stylesheet" href="style.css?v=2612045">
+  <link rel="stylesheet" href="style.css?v=2612046">
 </head>
 <body>
   <header>
@@ -54,6 +54,11 @@
         <h3>🎯 Visé pour ce que vous êtes</h3>
         <p>Propos racistes, sexistes ou homophobes, moqueries sur votre physique : Cocorico les reconnaît et les masque.</p>
       </div>
+      <figure class="scene-video dans-grille">
+        <video src="scene_couple.mp4?v=2612047" poster="scene_couple.jpg?v=2612047" autoplay muted loop playsinline preload="auto"
+          aria-label="Animation : deux adultes reçoivent des messages blessants sur leur téléphone, le coq de Cocorico lève son bouclier pour les protéger"></video>
+        <figcaption>Des messages blessants arrivent ? Le coq lève son bouclier, et vous respirez.</figcaption>
+      </figure>
     </div>
 
     <h2>Comment ça marche pour vous</h2>
@@ -178,5 +183,6 @@
     Cocorico est édité par Le P'tit Galopin · <a href="exemples.html">Exemples</a> · <a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a> · <a href="faq.html">Questions fréquentes</a> · <a href="contact.html">Contact</a> ·
     <a href="confidentialite.html">Confidentialité</a>
   </footer>
+  <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.scene-video video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
 </body>
 </html>
