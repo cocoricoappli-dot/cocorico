@@ -6,7 +6,7 @@
   <title>Cocorico – La haine reste dehors</title>
   <meta name="description" content="Cocorico est une application de contrôle parental qui masque les insultes, menaces et messages haineux reçus par votre enfant ou votre ado, sans lire ni enregistrer ses conversations.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
-  <link rel="stylesheet" href="style.css?v=2612044">
+  <link rel="stylesheet" href="style.css?v=2612045">
 </head>
 <body>
   <header>
@@ -59,6 +59,12 @@
       </div>
     </div>
 
+    <figure class="scene-video">
+      <video src="scene_garcon.mp4?v=2612045" poster="scene_garcon.jpg?v=2612045" autoplay muted loop playsinline preload="auto"
+        aria-label="Animation : le coq de Cocorico lève son bouclier devant le téléphone d'un jeune garçon pour le protéger d'un message blessant"></video>
+      <figcaption>Un message blessant arrive ? Le coq de Cocorico lève son bouclier avant que votre enfant ou votre ado le lise.</figcaption>
+    </figure>
+
     <p style="margin-top:18px"><a class="souligne" href="exemples.html">👉 Voir des exemples de situations</a> : harcèlement par SMS, groupe de classe, TikTok, Discord…</p>
 
     <div class="pour-vous">
@@ -81,5 +87,6 @@
     Cocorico est édité par Le P'tit Galopin · <a href="exemples.html">Exemples</a> · <a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a> · <a href="faq.html">Questions fréquentes</a> · <a href="contact.html">Contact</a> ·
     <a href="confidentialite.html">Confidentialité</a>
   </footer>
+  <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.scene-video video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
 </body>
 </html>

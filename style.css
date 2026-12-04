@@ -195,3 +195,8 @@ footer a { color: #fff; }
    garde la même hauteur que sur les autres pages. Les clics traversent l'image vers le menu. */
 .entete picture.grand { margin-top: -80px; position: relative; z-index: 2; pointer-events: none; }
 @media (max-width: 720px) { .entete picture.grand { margin-top: -70px; } }
+
+/* Scènes animées (vidéos en boucle sur carte blanche) */
+.scene-video { background: #fff; border: 2px solid var(--pale); border-radius: 24px; padding: 10px 10px 4px; max-width: 720px; margin: 30px auto; }
+.scene-video video { display: block; width: 100%; height: auto; aspect-ratio: 790 / 454; border-radius: 16px; background: #fff; }
+.scene-video figcaption { text-align: center; color: #4B5B73; font-size: .95rem; font-style: italic; margin: 6px 14px 10px; }

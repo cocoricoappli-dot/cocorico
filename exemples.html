@@ -6,7 +6,7 @@
   <title>Cocorico – Exemples de situations</title>
   <meta name="description" content="Harcèlement par SMS, groupe de classe, commentaires haineux sur TikTok, racisme sur Discord, demande de photos sur WhatsApp : des situations concrètes où Cocorico masque les messages blessants et prévient le parent.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
-  <link rel="stylesheet" href="style.css?v=2612044">
+  <link rel="stylesheet" href="style.css?v=2612045">
 </head>
 <body>
   <header>
@@ -145,6 +145,12 @@
         </div>
       </div>
     </article>
+
+    <figure class="scene-video">
+      <video src="scene_fille.mp4?v=2612045" poster="scene_fille.jpg?v=2612045" autoplay muted loop playsinline preload="auto"
+        aria-label="Animation : le coq de Cocorico lève son bouclier devant le téléphone d'une adolescente pour la protéger d'un message blessant"></video>
+      <figcaption>Cocorico se place entre votre ado et la haine : le message blessant est caché, le reste de la conversation reste lisible.</figcaption>
+    </figure>
 
     <!-- 4 -->
     <article class="situation">
@@ -343,5 +349,6 @@
     Cocorico est édité par Le P'tit Galopin · <a href="exemples.html">Exemples</a> · <a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a> · <a href="faq.html">Questions fréquentes</a> · <a href="contact.html">Contact</a> ·
     <a href="confidentialite.html">Confidentialité</a>
   </footer>
+  <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.scene-video video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
 </body>
 </html>
