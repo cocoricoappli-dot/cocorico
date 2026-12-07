@@ -25,7 +25,7 @@
         <h1><a href="./" style="color:#fff;text-decoration:none">COCORICO</a></h1>
         <div class="trait"><span></span><span></span><span></span></div>
         <p class="slogan">Politique de confidentialité</p>
-        <p>Dernière mise à jour : 3 décembre 2026</p>
+        <p>Dernière mise à jour : 7 décembre 2026</p>
       </div>
     </div>
   </header>
@@ -40,7 +40,7 @@
 
       <h2>2. Ce que Cocorico fait de ces textes</h2>
       <p>Les textes sont comparés, directement sur le téléphone, à une liste de mots et d'expressions. S'ils en contiennent, ils sont recouverts par un rectangle « Message masqué ».</p>
-      <p>Les textes ne sont <strong>jamais enregistrés, jamais copiés et jamais envoyés</strong>, ni à nous, ni au parent, ni à personne. Cocorico fonctionne sans intelligence artificielle et sans serveur.</p>
+      <p>Les textes ne sont <strong>jamais enregistrés, jamais copiés et jamais envoyés</strong>, ni à nous, ni au parent, ni à personne. Cocorico fonctionne sans intelligence artificielle, et nous n'avons aucun serveur qui reçoit vos données.</p>
 
       <h2>3. Ce qui part sur Internet</h2>
       <p>Des alertes courtes envoyées au parent par le service gratuit ntfy (ntfy.sh), sur un canal secret créé au hasard. Ces alertes disent par exemple :</p>
@@ -48,17 +48,19 @@
         <li>« 3 codes parent faux ont été saisis » ;</li>
         <li>« Cocorico est désactivé » / « Cocorico réactivé » ;</li>
         <li>« Quelqu'un a ouvert un réglage protégé » ;</li>
-        <li>« Votre enfant demande de l'aide », si l'enfant ou l'adolescent touche le bouton « J'ai besoin d'aide » ;</li>
+        <li>« Votre enfant ou ado demande de l'aide », si l'enfant ou l'adolescent touche le bouton « J'ai besoin d'aide » ;</li>
         <li>un message quotidien « Cocorico actif » (désactivable) ;</li>
-        <li>le <strong>type</strong> d'un message masqué, l'application et l'heure (par exemple « Message à caractère sexuel masqué sur Snapchat à 21:40 »), tout de suite pour les messages graves, et dans un bilan du soir pour tous (désactivable).</li>
+        <li>« Cocorico a protégé votre enfant ou ado », tout de suite quand un message grave a été masqué, et le soir le nombre de messages masqués dans la journée (désactivable). Ces alertes ne disent ni le type de message, ni l'application.</li>
       </ul>
       <p>Les alertes ne contiennent <strong>jamais</strong> le texte des messages de l'enfant ou de l'adolescent, ni l'expéditeur, ni ses contacts, ni sa position, ni ses photos.</p>
-      <p>Le service ntfy reçoit ces alertes pour les transmettre ; il a sa propre politique de confidentialité (<a href="https://ntfy.sh" rel="noopener">ntfy.sh</a>).</p>
+      <p>Le service ntfy reçoit ces alertes pour les transmettre. Comme pour toute page web, il voit l'adresse IP du téléphone. D'après ses réglages habituels, il garde chaque alerte environ 12 heures, et il peut passer par un service de Google (Firebase) pour la livrer. Une personne qui connaît le nom du canal peut lire ces alertes : gardez-le secret. ntfy a sa propre politique de confidentialité (<a href="https://ntfy.sh" rel="noopener">ntfy.sh</a>).</p>
       <p>Cocorico télécharge aussi, une fois par jour, la liste de mots à jour depuis GitHub (github.com). Rien n'est envoyé : comme pour toute page web, GitHub voit seulement l'adresse IP du téléphone. Chaque liste est signée : Cocorico refuse une liste qui ne vient pas de nous.</p>
       <p><strong>Abonnement.</strong> L'abonnement est payé et géré uniquement par Google Play. Cocorico demande seulement à Google Play, depuis le téléphone, si un abonnement est en cours. Nous ne recevons ni vos coordonnées bancaires, ni votre nom, ni votre adresse e-mail : nous n'avons pas de serveur. Google Play a sa propre politique de confidentialité (<a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>).</p>
+      <p>Âge, dans les pays et les États où la loi le demande : si quelqu'un choisit « C'est pour moi », Cocorico demande à Google Play la tranche d'âge liée au compte du téléphone, pour savoir si la personne a moins de 18 ans. Si c'est le cas, un parent doit installer Cocorico. La réponse n'est ni enregistrée, ni envoyée, ni utilisée pour autre chose.</p>
 
       <h2>4. Ce qui reste sur le téléphone</h2>
-      <p>Les réglages de Cocorico : le niveau de protection, les applications choisies, les mots ajoutés par le parent, le canal d'alerte, et une empreinte du code parent et du code de secours (les codes eux-mêmes ne sont jamais enregistrés en clair), ainsi que l'état de l'abonnement (actif ou non, mensuel ou annuel, date de début). Ces données ne quittent pas le téléphone et sont effacées en désinstallant Cocorico.</p>
+      <p>Les réglages de Cocorico : le niveau de protection, les applications choisies, les mots ajoutés par le parent, le canal d'alerte, et une empreinte du code parent et du code de secours (les codes eux-mêmes ne sont jamais enregistrés en clair), ainsi que l'état de l'abonnement (actif ou non, mensuel ou annuel, date de début). Ces données restent sur le téléphone (ntfy reçoit seulement le nom du canal, pour y déposer les alertes) et sont effacées en désinstallant Cocorico.</p>
+      <p>Pour chaque message masqué : son type (insulte, menace…), l'application et l'heure, pendant 7 jours. Ces détails ne se voient qu'avec le code parent, qui permet aussi de les effacer. Cocorico garde également, pour la journée, une empreinte codée de chaque message masqué, pour ne pas le compter deux fois. Il ne garde jamais le texte ni l'expéditeur.</p>
 
       <h2>5. Autorisations utilisées</h2>
       <ul>
@@ -70,13 +72,13 @@
       </ul>
 
       <h2>6. Pas de publicité, pas de vente de données</h2>
-      <p>Cocorico ne contient ni publicité, ni traceur, ni outil de statistiques. Aucune donnée n'est vendue ni partagée.</p>
+      <p>Cocorico ne contient ni publicité, ni traceur, ni outil de statistiques. Aucune donnée n'est vendue ni utilisée pour la publicité. Les seuls services extérieurs sont ceux du point 3 : ntfy, GitHub et Google Play.</p>
 
       <h2>7. Enfants et adolescents</h2>
       <p>Cocorico protège les <strong>enfants à partir de 9 ans et les adolescents</strong>. Il est installé sur le téléphone de l'enfant ou de l'adolescent par son parent, ou avec son accord (par exemple avec Google Family Link pour les moins de 13 ans), et c'est le parent qui le configure avec son code.</p>
-      <p>Cocorico <strong>ne collecte aucune donnée personnelle de l'enfant ou de l'adolescent</strong> : ni nom, ni âge, ni contacts, ni position, ni photos, ni identifiant de l'appareil, ni texte des messages. Les seules informations qui quittent le téléphone sont les alertes destinées au parent, décrites au point 3.</p>
+      <p>Cocorico ne demande ni le nom, ni les contacts, ni la position, ni les photos de l'enfant ou de l'ado, et n'envoie jamais le texte de ses messages. Ce qui quitte le téléphone est décrit au point 3, ce qui y est gardé au point 4.</p>
       <p>Cocorico ne contient ni publicité, ni achat accessible à l'enfant ou à l'adolescent : l'abonnement se prend dans les réglages parent, protégés par le code.</p>
-      <p>Cocorico ne lit pas les conversations à la place des parents : le parent ne voit un message masqué qu'en saisissant son code sur le téléphone de l'enfant ou de l'adolescent. Une notification permanente l'informe que Cocorico est actif.</p>
+      <p>Cocorico ne lit pas les conversations à la place des parents : le parent ne voit un message masqué qu'en saisissant son code sur le téléphone de l'enfant ou de l'adolescent. Une notification permanente l'informe que Cocorico est actif. Une page sans code, « C'est quoi, Cocorico ? », lui explique avec des mots simples ce que fait Cocorico et ce que ses parents peuvent voir.</p>
 
       <h2>8. Vos droits</h2>
       <p>Comme Cocorico ne collecte aucune donnée personnelle sur un serveur, il n'y a rien à consulter ni à supprimer chez nous. Pour tout effacer : désinstallez Cocorico (bouton « Retirer la protection » dans les réglages parent, puis désinstallation).</p>
