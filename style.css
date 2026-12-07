@@ -233,6 +233,7 @@ footer a { color: #fff; }
 .une-page .faq h3 { margin-top: 18px; }
 .une-page h2 { scroll-margin-top: 12px; }
 html:lang(ko) body { word-break: keep-all; }
+html:lang(ja) body { word-break: auto-phrase; }
 /* Hébreu et arabe : de droite à gauche */
 [dir="rtl"] .encadre { border-left: 0; border-right: 6px solid var(--rouge); }
 [dir="rtl"] .faq summary::before { content: "◂"; }
