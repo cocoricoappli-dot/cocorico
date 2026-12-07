@@ -254,3 +254,9 @@ html:lang(ko) body { word-break: keep-all; }
 .prix tbody th { font-weight: 400; }
 .prix thead th { color: var(--bleu-nuit); }
 .prix td, .prix th + th { text-align: end; white-space: nowrap; }
+
+/* Petits dessins de l'appli, à la place des émoticônes */
+.picto { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.4em; margin-inline-end: .35em; }
+h3:has(> .picto) { display: flex; align-items: center; line-height: 1.25; }
+h3 .picto { flex: none; width: 2.5em; height: 2.5em; margin-inline-end: .5em; }
+.etapes h3 .picto { width: 2em; height: 2em; }
