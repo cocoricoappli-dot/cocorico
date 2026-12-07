@@ -246,3 +246,11 @@ html:lang(ko) body { word-break: keep-all; }
   .langues img { width: 30px; height: 20px; }
 }
 .une-page .aide a { white-space: nowrap; }
+/* Prix par pays */
+.petit-prix a { color: inherit; font-weight: 700; }
+#prix { scroll-margin-top: 80px; }
+.prix { width: 100%; border-collapse: collapse; margin: 0 0 14px; font-variant-numeric: tabular-nums; }
+.prix th, .prix td { text-align: start; padding: 8px 6px; border-bottom: 1px solid var(--pale); }
+.prix tbody th { font-weight: 400; }
+.prix thead th { color: var(--bleu-nuit); }
+.prix td, .prix th + th { text-align: end; white-space: nowrap; }
