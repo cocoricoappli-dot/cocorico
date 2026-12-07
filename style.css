@@ -223,8 +223,8 @@ footer a { color: #fff; }
 @media (min-width: 600px) { .scene-video.dans-grille { grid-column: span 2; } }
 .scene-video figcaption { text-align: center; color: #4B5B73; font-size: .95rem; font-style: italic; margin: 6px 14px 10px; text-wrap: balance; }
 
-/* Drapeaux des langues, en haut de l'accueil et des pages /accueil/<langue>/ */
-.langues { padding: 12px 14px 0; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+/* Drapeaux des langues, six par ligne (la première s'arrête à l'italien), en haut de l'accueil et des pages /accueil/<langue>/ */
+.langues { padding: 12px 14px 0; display: grid; grid-template-columns: repeat(6, max-content); justify-content: start; gap: 4px 8px; }
 .langues a { display: block; padding: 3px; border: 2px solid transparent; border-radius: 8px; transition: transform .15s; }
 .langues a:hover { transform: scale(1.15); }
 .langues a[aria-current="page"] { border-color: #F3D08A; }
@@ -239,12 +239,10 @@ html:lang(ko) body { word-break: keep-all; }
 [dir="rtl"] .faq summary::before { content: "◂"; }
 [dir="rtl"] .faq details[open] summary::before { transform: rotate(-90deg); }
 /* Grand écran : drapeaux sur la ligne du menu, pour que le bandeau garde la même hauteur que les autres pages */
-@media (min-width: 1300px) {
+@media (min-width: 1160px) {
   header { position: relative; }
-  .langues { position: absolute; top: 12px; inset-inline-start: 14px; margin: 0; padding: 0; gap: 2px; flex-wrap: nowrap; }
+  .langues { position: absolute; top: 12px; inset-inline-start: 14px; margin: 0; padding: 0; gap: 2px; }
   .langues a { padding: 2px; }
-  .langues img { width: 24px; height: 16px; border-radius: 3px; }
+  .langues img { width: 30px; height: 20px; }
 }
-/* Téléphone : les onze drapeaux sur deux lignes, assez grands pour le doigt */
-@media (max-width: 600px) { .langues { gap: 4px; max-width: 290px; margin: 0 auto; padding-left: 0; padding-right: 0; } }
 .une-page .aide a { white-space: nowrap; }
