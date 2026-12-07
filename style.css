@@ -260,3 +260,16 @@ h3:has(> .picto) { display: flex; align-items: center; line-height: 1.25; }
 h3 .picto { flex: none; width: 2.5em; height: 2.5em; margin-inline-end: .5em; }
 .etapes h3 .picto { width: 2em; height: 2em; }
 .picto.sos { width: 2em; height: 2em; vertical-align: -0.65em; }
+
+/* Lignes de longueurs proches, centrées : jamais une longue ligne suivie d'un mot tout seul.
+   Les longs textes (politique, réponses) et les listes restent alignés, plus faciles à lire. */
+h1, h2, h3, p, li, summary, .bouton, .encadre, .notif strong, .notif span, footer { text-wrap: balance; }
+.politique p, .politique li { text-wrap: pretty; }
+main h2 { margin-inline: auto; text-align: center; }
+main :is(p, h3), .carte, .etape, .pour-vous, .encadre { text-align: center; }
+main h3:has(> .picto) { justify-content: center; }
+:is(.politique, .faq) :is(p, h3), .tel p { text-align: start; }
+:is(.politique, .faq) h3:has(> .picto) { justify-content: start; }
+.carte h3:has(> .picto), .etape h3:has(> .picto), .pour-vous h3:has(> .picto) { flex-direction: column; justify-content: center; }
+.carte h3 > .picto, .etape h3 > .picto, .pour-vous h3 > .picto { margin: 0 0 .3em; }
+.carte ul, .encadre ul, .etape ul, .pour-vous ul, .notif { text-align: start; }
