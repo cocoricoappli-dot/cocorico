@@ -245,3 +245,6 @@ html:lang(ko) body { word-break: keep-all; }
   .langues a { padding: 2px; }
   .langues img { width: 30px; height: 20px; }
 }
+/* Téléphone : les huit drapeaux tiennent sur une ligne */
+@media (max-width: 600px) { .langues { gap: 2px; padding-left: 8px; padding-right: 8px; } .langues a { padding: 2px; } .langues img { width: 29px; height: auto; } }
+.une-page .aide a { white-space: nowrap; }
