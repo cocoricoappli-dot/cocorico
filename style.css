@@ -239,12 +239,12 @@ html:lang(ko) body { word-break: keep-all; }
 [dir="rtl"] .faq summary::before { content: "◂"; }
 [dir="rtl"] .faq details[open] summary::before { transform: rotate(-90deg); }
 /* Grand écran : drapeaux sur la ligne du menu, pour que le bandeau garde la même hauteur que les autres pages */
-@media (min-width: 1270px) {
+@media (min-width: 1300px) {
   header { position: relative; }
   .langues { position: absolute; top: 12px; inset-inline-start: 14px; margin: 0; padding: 0; gap: 2px; flex-wrap: nowrap; }
   .langues a { padding: 2px; }
-  .langues img { width: 30px; height: 20px; }
+  .langues img { width: 24px; height: 16px; border-radius: 3px; }
 }
-/* Téléphone : les neuf drapeaux tiennent sur une ligne */
-@media (max-width: 600px) { .langues { gap: 2px; padding-left: 8px; padding-right: 8px; } .langues a { padding: 2px; } .langues img { width: 29px; height: auto; } }
+/* Téléphone : les onze drapeaux sur deux lignes, assez grands pour le doigt */
+@media (max-width: 600px) { .langues { gap: 4px; max-width: 290px; margin: 0 auto; padding-left: 0; padding-right: 0; } }
 .une-page .aide a { white-space: nowrap; }
