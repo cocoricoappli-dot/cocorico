@@ -16,14 +16,14 @@
     function montre(m) { m.classList.remove('attend'); m.classList.add('arrive'); }
     async function joue() {
       var arrivee = vu(vous, .3);
-      await vu(lui, .45); temps[0].classList.remove('attend'); await dans(250);
+      await vu(lui, .3); temps[0].classList.remove('attend'); await dans(250);
       for (var i = 0; i < messages.length; i++) {
         var m = messages[i], k = m.classList.contains('masque') ? m : m.querySelector('.masque');
         if (k) k.classList.add('brouille');
         montre(m);
         if (k) { await dans(430); k.classList.remove('brouille'); k.classList.add('pose'); temps[1].classList.remove('attend'); await dans(430); }
         else if (m.classList.contains('doigt')) { await dans(300); m.classList.remove('arrive'); m.classList.add('appuie'); await dans(500); }
-        else await dans(m.classList.contains('jour') ? 160 : 480);
+        else await dans(m.classList.contains('jour') ? 160 : 420 + 13 * m.textContent.trim().length);
       }
       temps[1].classList.remove('attend');
       await arrivee; h.classList.add('envoie'); await dans(1000);

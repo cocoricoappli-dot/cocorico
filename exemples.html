@@ -7,7 +7,7 @@
   <meta name="description" content="Harcèlement par SMS, groupe de classe, commentaires haineux sur TikTok, racisme sur Discord, demande de photos sur WhatsApp : des situations concrètes où Cocorico masque les messages blessants et prévient le parent.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
   <link rel="stylesheet" href="style.css?v=2612084">
-  <link rel="stylesheet" href="histoires.css?v=2612085">
+  <link rel="stylesheet" href="histoires.css?v=2612088">
 </head>
 <body>
   <header>
@@ -32,20 +32,28 @@
   </header>
 
   <main>
-    <p class="intro">Les alertes arrivent sur <strong>votre</strong> téléphone, grâce à l'appli gratuite <strong>ntfy</strong> (le pigeon voyageur de Cocorico). Cocorico n'envoie aucune alerte tant que vous ne les avez pas activées.
-      Elles sont <strong>discrètes</strong> : elles disent seulement qu'un message grave a été masqué, ou combien l'ont été dans la journée. Une seule précision : elles le disent quand quelqu'un demande une photo.
-      Le type de chaque message, l'appli et l'heure se lisent sur le téléphone de votre enfant ou ado, avec votre code, pendant 7 jours. Le texte n'est jamais enregistré : votre enfant ou ado garde son intimité,
-      et vous savez quand il faut lui parler.</p>
-    <p class="petit">Les alertes par Internet ne sont pas encore disponibles dans certains pays. <a href="index.html#sans-alertes">Voir lesquels</a></p>
-
-    <picture class="coq-intro">
+    <section class="messager">
+      <picture>
       <source srcset="coq_pigeon.png?v=2612031" media="(prefers-reduced-motion: reduce)">
       <img src="coq_pigeon_anime.webp?v=2612031" alt="Le coq de Cocorico tient un pigeon voyageur prêt à porter un message">
     </picture>
+      <div class="parole">
+        <h2>Un message grave ? On vous prévient.</h2>
+        <p>L'alerte arrive sur <strong>votre</strong> téléphone. <br>Elle est discrète : jamais le texte du message.</p>
+        <details>
+          <summary>Comment ça marche ?</summary>
+          <p>Les alertes arrivent sur <strong>votre</strong> téléphone, grâce à l'appli gratuite <strong>ntfy</strong> (le pigeon voyageur de Cocorico). Cocorico n'envoie aucune alerte tant que vous ne les avez pas activées.
+      Elles sont <strong>discrètes</strong> : elles disent seulement qu'un message grave a été masqué, ou combien l'ont été dans la journée. Une seule précision : elles le disent quand quelqu'un demande une photo.
+      Le type de chaque message, l'appli et l'heure se lisent sur le téléphone de votre enfant ou ado, avec votre code, pendant 7 jours. Le texte n'est jamais enregistré : votre enfant ou ado garde son intimité,
+      et vous savez quand il faut lui parler.</p>
+          <p class="petit">Les alertes par Internet ne sont pas encore disponibles dans certains pays. <a href="index.html#sans-alertes">Voir lesquels</a></p>
+        </details>
+      </div>
+    </section>
 
     <!-- 1 -->
     <article class="situation">
-      <h2>1. Harcelé par SMS par des camarades de classe</h2>
+      <h2>1. Harcelé par SMS après un match perdu</h2>
       <div class="histoire">
         <div class="cote lui">
           <p class="nom-tel">Son téléphone</p>
@@ -53,11 +61,13 @@
           <div class="barre"><i>L</i><div>Lucas<small>SMS</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui 20:51</span>
-            <div class="bulle">Tu viens demain au foot ?</div>
-            <div class="bulle moi">Je sais pas</div>
+            <div class="bulle">On a perdu à cause de toi</div>
+            <div class="bulle moi">Désolé, j'ai raté mon tir</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
-            <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
+            <div class="bulle moi">C'était qu'un match…</div>
+            <div class="bulle">Toute l'équipe est d'accord avec moi</div>
             <span class="jour">21:07</span>
+            <div class="bulle">Demain, à la récré…</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
           </div>
         </div></div>
@@ -65,11 +75,11 @@
         <div class="recit">
           <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
           <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Le soir, plusieurs élèves de sa classe envoient des insultes à votre fils par SMS. L'un d'eux finit par écrire une menace.</p></div>
+            <p>Votre fils a raté un tir et l'équipe a perdu. Le soir, un camarade s'en prend à lui par SMS : des insultes d'abord, puis une menace.</p></div>
           <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
             <p>Chaque message blessant est recouvert d'un rectangle « Message masqué » avant d'être lu. Votre fils ne voit pas les insultes.</p></div>
           <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
-            <p class="petit">Les menaces vous préviennent tout de suite. Les insultes sont comptées dans le bilan envoyé chaque soir après 20 h. En cas de harcèlement : 3018 (gratuit, anonyme, 7j/7).</p></div>
+            <p class="petit">Les menaces vous préviennent tout de suite. Les insultes sont comptées dans le bilan envoyé chaque soir après 20 h. En cas de harcèlement : 3018 (gratuit, anonyme, 7j/7).</p></div>
         </div>
         <div class="cote vous">
           <p class="nom-tel">Votre téléphone</p>
@@ -99,19 +109,20 @@
           <div class="barre"><i>?</i><div>Kevin 14 ans<small>en ligne</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui</span>
-            <div class="bulle">Salut ça va ? 😊</div>
-            <div class="bulle moi">Oui et toi</div>
-            <div class="bulle">Tu fais quoi ce soir ?</div>
-            <div class="bulle moi">Je regarde une série</div>
+            <div class="bulle">Salut ! T'as 13 ans ? Tu fais plus grande 😊</div>
+            <div class="bulle moi">Haha merci</div>
+            <div class="bulle">Tu peux tout me dire, je suis ton ami</div>
+            <div class="bulle">N'en parle pas à tes parents, ok ?</div>
+            <div class="bulle moi">Pourquoi ?</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
-            <div class="bulle">T'es là ?</div>
+            <div class="bulle">Allez, personne le saura</div>
           </div>
         </div></div>
         </div>
         <div class="recit">
           <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
           <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Votre fille de 13 ans discute avec un inconnu qui se fait passer pour un ado. Au bout de quelques jours, il lui demande des photos d'elle dénudée.</p></div>
+            <p>Un inconnu se fait passer pour un ado. Il flatte votre fille de 13 ans, gagne sa confiance, lui demande de garder le secret, puis réclame des photos d'elle dénudée.</p></div>
           <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
             <p>La demande de photos est masquée sur l'écran de votre fille. Ce type de message est classé comme grave.</p></div>
           <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
@@ -143,8 +154,8 @@
             <span class="btn-maquette rouge"><img class="picto sos" src="pictos/sos.webp" alt="" width="144" height="144">J'ai besoin d'aide</span>
             <div class="carte-maquette" style="font-size:.8rem"><strong style="color:var(--bleu-nuit)">Tu n'es pas seul·e</strong><br>Ce n'est pas de ta faute. Tu as le droit d'en parler.</div>
             <span class="btn-maquette plein"><img class="picto" src="pictos/megaphone.webp" alt="" width="144" height="144">Prévenir mes parents</span>
-            <div class="carte-maquette" style="font-size:.74rem;color:#4B5B73">Tes parents recevront juste : « Votre enfant ou ado demande de l'aide ». Aucun message, aucun nom n'est envoyé.</div>
             <div class="doigt">👆</div>
+            <div class="carte-maquette envoye"><strong>C'est envoyé.</strong><br>Tes parents sont prévenus.</div>
           </div>
         </div></div>
         </div>
@@ -178,22 +189,23 @@
         <div class="cote lui">
           <p class="nom-tel">Son téléphone</p>
           <div class="tel" aria-hidden="true"><div class="ecran">
-          <div class="barre"><i>🏫</i><div>4ème B 🔥<small>Inès, Yanis, Léo, Sarah +22</small></div></div>
+          <div class="barre"><i>🏫</i><div>4ème B 🔥<small>Inès, Tom, Léo, Sarah +22</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui 19:12</span>
-            <div class="bulle"><span class="qui">Yanis</span>Qui a fait l'exo 3 ?</div>
+            <div class="bulle"><span class="qui" style="color:#C2185B">Tom</span>Les photos de classe sont arrivées !</div>
+            <div class="bulle"><span class="qui" style="color:#C2185B">Tom</span>Regardez Chloé au premier rang 😂</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
             <div class="bulle"><span class="qui" style="color:#1565C0">Léo</span>😂😂😂</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
-            <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
-            <div class="bulle"><span class="qui" style="color:#2E7D32">Sarah</span>Arrêtez c'est pas drôle</div>
+            <div class="bulle"><span class="qui" style="color:#2E7D32">Sarah</span>Arrêtez, c'est pas drôle</div>
+            <div class="bulle"><span class="qui" style="color:#7A4A00">Inès</span>Sinon, le contrôle de maths, c'est demain ?</div>
           </div>
         </div></div>
         </div>
         <div class="recit">
           <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
           <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Dans le groupe WhatsApp de la classe, quelques élèves se moquent du physique de votre fille et l'insultent, devant les 25 autres.</p></div>
+            <p>Les photos de classe arrivent dans le groupe WhatsApp. Des élèves se moquent du physique de votre fille, Chloé, devant tous les autres.</p></div>
           <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
             <p>Les moqueries et les insultes sont masquées sur son écran. Le reste de la conversation reste lisible : elle ne perd pas le fil des devoirs.</p></div>
           <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
@@ -222,11 +234,11 @@
           <div class="tel tt" aria-hidden="true"><div class="ecran">
           <div class="barre"><div>Commentaires<small>148 commentaires</small></div></div>
           <div class="fil">
-            <div class="com"><i></i><div><b>mila.dance</b>Trop bien ta choré 🔥🔥</div></div>
+            <div class="com"><i style="background:#C9D3E0"></i><div><b>mila.dance</b>Trop bien ta choré 🔥🔥</div></div>
             <div class="com"><i style="background:#F8BBD0"></i><div><b>user8812</b><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-            <div class="com"><i style="background:#B2DFDB"></i><div><b>tom_off</b>Ça m'a fait rire mdr</div></div>
+            <div class="com"><i style="background:#B2DFDB"></i><div><b>tom_off</b>Laissez-le tranquille, il danse super bien</div></div>
             <div class="com"><i style="background:#FFE0B2"></i><div><b>xx.anonyme</b><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-            <div class="com"><i style="background:#D1C4E9"></i><div><b>jade_</b>Continue t'es trop fort 💪</div></div>
+            <div class="com"><i style="background:#D1C4E9"></i><div><b>jade_</b>Ne les écoute pas, continue 💪</div></div>
           </div>
         </div></div>
         </div>
@@ -263,18 +275,20 @@
           <div class="barre"><i>N</i><div>nono_93<small>Instagram</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui 16:20</span>
-            <div class="bulle" style="background:#EFEFEF;box-shadow:none">t'as dit quoi à la prof ??</div>
+            <div class="bulle" style="background:#EFEFEF;box-shadow:none">C'est toi qui m'as dénoncé à la prof ?</div>
+            <div class="bulle moi" style="background:#3797F0;color:#fff">Non, j'ai rien dit</div>
+            <div class="bulle" style="background:#EFEFEF;box-shadow:none">Menteur, tout le monde le sait</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
+            <div class="bulle moi" style="background:#3797F0;color:#fff">Je te jure que c'est pas moi</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
-            <div class="bulle moi" style="background:#3797F0;color:#fff">laisse moi tranquille</div>
-            <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
+            <div class="bulle moi" style="background:#3797F0;color:#fff">Laisse-moi tranquille</div>
           </div>
         </div></div>
         </div>
         <div class="recit">
           <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
           <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Pour échapper aux filtres, un élève écrit ses insultes en abrégé (« fdp », « ntm »), avec des chiffres à la place des lettres (« c0nn4rd ») ou avec des emojis.</p></div>
+            <p>Un élève accuse votre enfant ou ado de l'avoir dénoncé. Pour échapper aux filtres, il écrit ses insultes en abrégé (« fdp », « ntm »), avec des chiffres à la place des lettres (« c0nn4rd ») ou avec des emojis.</p></div>
           <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
             <p>Cocorico connaît le langage des ados : abréviations, verlan, fautes volontaires, lettres déguisées. Les messages sont masqués quand même.</p></div>
           <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
@@ -304,17 +318,19 @@
           <div class="barre"><div># partie-du-soir<small>Discord</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui à 21:35</span>
-            <div class="com"><i style="background:#5865F2"></i><div><b>Zed</b>go on relance une partie</div></div>
+            <div class="com"><i style="background:#5865F2"></i><div><b>Zed</b>Bien joué Moussa, on a gagné !</div></div>
+            <div class="com"><i style="background:#57F287"></i><div><b>Moussa</b>Merci 😄 On en refait une ?</div></div>
             <div class="com"><i style="background:#ED4245"></i><div><b>Kr4ken</b><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-            <div class="com"><i style="background:#57F287"></i><div><b>Moussa</b>pourquoi tu dis ça</div></div>
+            <div class="com"><i style="background:#5865F2"></i><div><b>Zed</b>Arrête, c'est raciste ce que tu dis</div></div>
             <div class="com"><i style="background:#ED4245"></i><div><b>Kr4ken</b><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+            <div class="com"><i style="background:#5865F2"></i><div><b>Zed</b>Je l'ai signalé. Viens, on continue</div></div>
           </div>
         </div></div>
         </div>
         <div class="recit">
           <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
           <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Pendant une partie entre amis, un joueur inconnu se met à insulter votre fils à cause de ses origines, dans le salon de discussion Discord.</p></div>
+            <p>Votre fils, Moussa, joue en ligne avec un ami. Sur Discord, un inconnu se met à l'insulter à cause de ses origines.</p></div>
           <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
             <p>Les propos racistes sont masqués dans la discussion. Votre fils peut continuer à jouer avec ses amis sans recevoir cette haine.</p></div>
           <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
@@ -389,6 +405,6 @@
     <a href="confidentialite.html">Confidentialité</a>
   </footer>
   <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.scene-video video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
-  <script src="histoires.js?v=2612085"></script>
+  <script src="histoires.js?v=2612088"></script>
 </body>
 </html>
