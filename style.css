@@ -95,7 +95,7 @@ footer a { color: #fff; }
 .faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 700; color: var(--bleu-nuit); font-size: 1.08rem; display: flex; gap: 10px; align-items: baseline; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::before { content: "▸"; color: var(--or); flex: 0 0 auto; transition: transform .15s; }
-.faq details[open] summary::before { transform: rotate(90deg); }
+.faq details[open] > summary::before { transform: rotate(90deg); }
 .faq details[open] { border-color: #B9D0EE; }
 .faq details p { margin: 0 0 14px; }
 
@@ -231,7 +231,7 @@ html:lang(ja) body { word-break: auto-phrase; }
 /* Hébreu et arabe : de droite à gauche */
 [dir="rtl"] .encadre { border-left: 0; border-right: 6px solid var(--rouge); }
 [dir="rtl"] .faq summary::before { content: "◂"; }
-[dir="rtl"] .faq details[open] summary::before { transform: rotate(-90deg); }
+[dir="rtl"] .faq details[open] > summary::before { transform: rotate(-90deg); }
 .une-page .aide a { white-space: nowrap; }
 /* Prix par pays */
 .petit-prix a { color: inherit; font-weight: 700; }
@@ -387,3 +387,12 @@ main h3:has(> .picto) { justify-content: center; }
 @media (min-width: 1181px) { [dir="rtl"] .ciel i { left: 34%; } }
 @media (max-width: 600px) { html:is(:lang(ar), :lang(he), :lang(ja)) .menu { max-width: 310px; } } /* deux lignes équilibrées */
 .fil .bulle { text-wrap: balance; } /* jamais un mot seul en bas d'une bulle */
+
+/* Page Tarifs : un volet par continent */
+.continent small { font-weight: 400; opacity: .75; } .continent .prix { table-layout: fixed; } .continent .prix thead th:first-child { width: 46%; }
+.note-prix { margin: 18px auto 30px; max-width: 640px; }
+.h-tarifs { position: relative; }
+.vers-tarifs { margin: 26px 0 8px; } .vers-tarifs a { display: inline-block; padding: 13px 26px; border-radius: 28px; background: var(--bleu); color: #fff; font-weight: 700; text-decoration: none; box-shadow: inset 0 -4px 0 var(--or); }
+.vers-tarifs a:hover { background: var(--bleu-nuit); } .vers-tarifs a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+@media (max-width: 720px) { .continent .prix { table-layout: auto; } .continent .prix thead th:first-child { width: auto; } .continent .prix :is(th, td) { font-size: .93rem; padding-inline: 4px; } .faq .continent { padding: 0 14px; } .h-tarifs .entete .titres { min-height: 0; } }
+.continent tbody th:lang(ja) { word-break: normal; line-break: strict; } @media (max-width: 380px) { .continent .prix :is(th, td) { font-size: .87rem; } }
