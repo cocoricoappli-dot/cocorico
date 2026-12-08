@@ -386,3 +386,4 @@ main h3:has(> .picto) { justify-content: center; }
 [dir="rtl"] .sans .blesse { transform-origin: 100% 100%; }
 @media (min-width: 1181px) { [dir="rtl"] .ciel i { left: 34%; } }
 @media (max-width: 600px) { html:is(:lang(ar), :lang(he), :lang(ja)) .menu { max-width: 310px; } } /* deux lignes équilibrées */
+.fil .bulle { text-wrap: balance; } /* jamais un mot seul en bas d'une bulle */
