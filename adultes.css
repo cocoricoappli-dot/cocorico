@@ -1,0 +1,67 @@
+/* Et pour vous ? : c'est le visiteur qui décide. Sophie : sans ou avec Cocorico. Karim : lire ou ne pas lire. */
+body:has(.choix) header { overflow: clip; }
+.situation > .sous-titre { margin: 8px 0 0; font-size: 1.08rem; }
+
+/* Sophie : un interrupteur, le même téléphone */
+.histoire.choix { --L: min(860px, 100vw - 48px); grid-template-columns: 1fr 300px; gap: 0 70px; margin-top: 30px; }
+main .dire p { margin: 0; text-align: start; }
+.dire .avant { font-size: 1.12rem; }
+.bascule { display: grid; grid-template-columns: 1fr 1fr; position: relative; width: 100%; max-width: 400px; margin: 24px 0 22px; padding: 5px; border-radius: 30px; background: #DCE7F7; box-shadow: inset 0 2px 5px rgba(0,12,90,.14); }
+.bascule::before { content: ""; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 25px; background: var(--bleu); box-shadow: inset 0 -3px 0 var(--or), 0 4px 10px rgba(0,12,90,.25); transition: translate .35s cubic-bezier(.3,1.3,.5,1), background .3s; translate: 100% 0; }
+.choix.sans .bascule::before { translate: 0 0; background: #5B6475; box-shadow: 0 4px 10px rgba(0,12,90,.25); }
+.bascule button { position: relative; font: inherit; font-weight: 700; color: var(--bleu-nuit); background: none; border: 0; padding: 12px 8px; border-radius: 25px; cursor: pointer; transition: color .25s; }
+.bascule button[aria-pressed="true"] { color: #fff; }
+.bascule button:focus-visible, .question button:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+.deux { display: grid; } .deux > * { grid-area: 1 / 1; transition: opacity .35s, visibility .35s; }
+.choix.sans .quand-avec, .choix:not(.sans) .quand-sans { opacity: 0; visibility: hidden; }
+.choix .ecran { min-height: 500px; font-size: .96rem; transition: box-shadow .5s; }
+.choix .fil { gap: 16px; padding: 16px 13px; }
+.choix .com > div { flex: 1; min-width: 0; }
+.choix .com:not(.attaque) { transition: opacity .5s, filter .5s; }
+.choix.sans .com:not(.attaque) { opacity: .34; filter: grayscale(1); } /* sans Cocorico, on ne voit plus que la haine */
+.choix .attaque .deux { align-items: center; min-height: 50px; }
+.choix .attaque .mot { font-size: 1.1rem; font-weight: 700; line-height: 1.25; color: #A31515; text-wrap: balance; }
+.choix .deux > .masque { transition: none; }
+.choix:not(.sans).change .masque { animation: masque-pose .42s cubic-bezier(.2,1.7,.4,1) backwards; } .choix.change .attaque ~ .attaque .masque { animation-delay: .16s; }
+
+/* Karim : la question que Cocorico pose vraiment, le visiteur répond */
+.nuit .ecran { position: relative; background: #060B1F; justify-content: center; padding: 40px 10px 16px; min-height: 500px; }
+.nuit .ecran::before { content: ""; position: absolute; top: 10px; left: 50%; width: 68px; height: 11px; margin-left: -34px; border-radius: 9px; background: #1A2340; }
+.nuit .ecran::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(closest-corner, transparent 50%, rgba(209,0,0,.4) 76%, rgba(209,0,0,.93)); }
+.nuit.rougit .ecran::after { animation: rougit 1.9s ease-out; }
+.question { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 372px; padding: 16px 13px; border-radius: 20px; background: #fff; text-align: center; }
+.question p { margin: 0; text-align: center !important; text-wrap: balance; font-size: .95rem; line-height: 1.4; }
+.question .titre { font-size: 1.22rem; font-weight: 700; color: var(--bleu-nuit); }
+.question .tete { width: 78px; height: 78px; }
+.question button { width: 100%; font: inherit; font-weight: 700; padding: 11px 8px; border-radius: 24px; cursor: pointer; border: 2px solid var(--bleu); background: var(--bleu); color: #fff; }
+.question button.second { background: #fff; color: var(--bleu); } .question button:hover { filter: brightness(1.08); }
+.question .lu { font-size: 1.12rem; color: #111; } .question .compte { font-size: .84rem; color: #5B6475; font-variant-numeric: tabular-nums; }
+.question [hidden] { display: none; }
+.coeur { position: relative; width: 168px; height: 168px; }
+.coeur img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .28s; }
+.coeur.bat { animation: bat .85s ease-in-out; }
+.coeur .perdu { filter: grayscale(1); opacity: .22; }
+.coeur .chute { animation: chute .9s cubic-bezier(.5,0,.9,.6) .12s both; } .coeur .revient { animation: revient .7s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes rougit { 12% { opacity: 1 } 40% { opacity: 1 } }
+@keyframes bat { 18%, 60% { transform: scale(1.09) } 38%, 80% { transform: none } }
+@keyframes chute { to { transform: translate(var(--x), 118px) rotate(var(--r)); opacity: 0 } }
+@keyframes revient { from { transform: translateY(58px) scale(.8); opacity: 0 } }
+.essaie { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--bleu-nuit); }
+
+/* Qui en reçoit : quatre cartes et la scène, sans grand vide */
+@media (min-width: 900px) { .cartes.recoivent { grid-template-columns: 1fr 1fr 1.45fr; } .cartes.recoivent .scene-video { grid-column: 3; grid-row: 1 / span 2; } }
+@media (max-width: 1000px) {
+  .histoire.choix { --L: min(480px, 100vw - 32px); gap: 16px; }
+  .dire { display: contents; } main .dire p { text-align: center; } .dire .avant { order: 1; } .bascule { order: 2; margin: 4px 0; } .choix .cote { order: 3; } .dire > .deux { order: 4; }
+  .choix .ecran { min-height: 440px; font-size: .9rem; } .histoire .nuit .ecran { min-height: 460px; }
+}
+@media (prefers-reduced-motion: reduce) { .choix *, .nuit *, .coeur, .coeur * { animation: none !important; transition: none !important; } }
+.question .page { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.histoire .sms .ecran { min-height: 500px; }
+.question .page[hidden] { display: none; }
+.bascule { box-sizing: border-box; }
+.histoire.choix { margin-top: 44px; } .situation + h2 { margin-top: 72px; }
+.question .phrase { white-space: pre-line; }
+.cartes.gains { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 760px; margin-inline: auto; }
+@media (min-width: 1001px) { .choix .vous { translate: calc(var(--mx, 0) * 14px) calc(var(--p, 0) * 60px); } }
+@media (max-width: 1000px) { .histoire:not(.choix) .t2 { order: 3; } .histoire:has(.nuit) .t3 { order: 4; text-align: center; } .histoire:has(.nuit) .vous { order: 5; } }

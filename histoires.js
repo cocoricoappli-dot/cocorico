@@ -7,6 +7,7 @@
     o.observe(el); }); }
   document.querySelectorAll('.histoire').forEach(function (h) {
     var lui = h.querySelector('.lui .tel'), vous = h.querySelector('.verrou'), bouton = h.querySelector('.revoir');
+    if (!bouton) return;
     var messages = [].slice.call(h.querySelectorAll('.lui .fil > *')), alertes = [].slice.call(h.querySelectorAll('.notif')), temps = [].slice.call(h.querySelectorAll('.temps'));
     function prepare() {
       h.classList.add('joue'); h.classList.remove('envoie'); vous.classList.remove('allume'); bouton.hidden = true;

@@ -7,6 +7,9 @@
   <meta name="description" content="Cocorico protège aussi les adultes : commentaires haineux, messages d'un ex, insultes de clients. Les messages blessants sont masqués sur votre téléphone, vous choisissez quand, et si, vous les lisez.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
   <link rel="stylesheet" href="style.css?v=2612088">
+  <link rel="stylesheet" href="histoires.css?v=2612096">
+  <link rel="stylesheet" href="adultes.css?v=2612096">
+  <link rel="stylesheet" href="niveaux.css?v=2612099">
 </head>
 <body>
   <header>
@@ -37,8 +40,84 @@
       Même quand on sait que ça ne devrait pas nous atteindre, chaque message laisse une trace. Cocorico s'installe sur
       <strong>votre propre téléphone</strong> et garde la haine dehors, pour vous aussi.</p>
 
+    <article class="situation">
+      <h2>Sophie, fleuriste</h2>
+      <p class="sous-titre">Elle publie ses bouquets sur Instagram. À vous de choisir ce qu'elle voit.</p>
+      <div class="histoire choix">
+        <div class="dire">
+          <p class="avant">Au milieu des compliments et des questions de clients, deux comptes anonymes s'en prennent à elle.</p>
+          <div class="bascule" role="group" aria-label="Le téléphone de Sophie"><button type="button" aria-pressed="false">Sans Cocorico</button><button type="button" aria-pressed="true">Avec Cocorico</button></div>
+          <div class="deux" aria-live="polite">
+            <p class="quand-sans"><strong>Elle ne voit plus que ça.</strong> Trois gentils messages, deux méchants : ce sont les méchants qui lui restent en tête toute la soirée.</p>
+            <p class="quand-avec"><strong>Elle lit les gentils messages</strong> et répond à ses clients. Les insultes ne sont pas supprimées, juste recouvertes : avec son code, elle peut les afficher pour les signaler ou garder une preuve.</p>
+          </div>
+        </div>
+        <div class="cote vous">
+          <div class="tel insta" aria-hidden="true"><div class="ecran">
+          <div class="barre"><i>🌷</i><div>Commentaires<small>Instagram</small></div></div>
+          <div class="fil">
+            <div class="com"><i style="background:#F8BBD0"></i><div><b>claire.b</b>Magnifique, ce bouquet 😍</div></div>
+            <div class="com attaque"><i style="background:#FFE0B2"></i><div><b>user2291</b><div class="deux"><span class="mot quand-sans">T'es moche comme tes bouquets</span><div class="masque quand-avec"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div></div>
+            <div class="com"><i style="background:#B2DFDB"></i><div><b>marc_photo</b>Vous livrez le samedi ?</div></div>
+            <div class="com attaque"><i style="background:#D1C4E9"></i><div><b>anonyme.75</b><div class="deux"><span class="mot quand-sans">J'espère que ta boutique va couler et que tu vas crever</span><div class="masque quand-avec"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div></div>
+            <div class="com"><i style="background:#C8E6C9"></i><div><b>lea_m</b>Merci pour mon mariage, c'était parfait 💐</div></div>
+          </div>
+          </div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="situation">
+      <h2>Karim et les messages de son ex</h2>
+      <p class="sous-titre">Lire, ou ne pas lire ? Mettez-vous à sa place.</p>
+      <div class="histoire">
+        <div class="cote lui">
+          <p class="nom-tel">Au travail, 14:35</p>
+          <div class="tel sms" aria-hidden="true"><div class="ecran">
+          <div class="barre"><i>N</i><div>N.<small>SMS</small></div></div>
+          <div class="fil">
+            <span class="jour">Aujourd'hui 09:12</span>
+            <div class="bulle">Je passe samedi pour les clés</div>
+            <div class="bulle moi">D'accord, 10 h ?</div>
+            <span class="jour">14:35</span>
+            <div class="bulle">Tu ne réponds plus à mes appels</div>
+            <div class="bulle moi">Je suis au travail, on en parle ce soir</div>
+            <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
+            <div class="bulle">Ok pour samedi 10 h</div>
+          </div>
+          </div></div>
+        </div>
+        <div class="recit">
+          <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
+            <p>Depuis la séparation, Karim doit encore régler des questions pratiques avec son ex. Certains messages tournent vite aux insultes.</p></div>
+          <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
+            <p>Les messages pratiques restent lisibles. L'insulte est masquée : Karim n'est pas pris par surprise au bureau.</p></div>
+          <div class="temps t3"><h3><img class="picto" src="pictos/moi.webp" alt="" width="144" height="144">Le soir, il décide</h3>
+            <p>Il garde le doigt sur le message, tape son code, et Cocorico lui pose une dernière question. En cas de menaces, les messages restent là comme preuves.</p>
+            <span class="essaie">Touchez une réponse sur son téléphone.</span></div>
+        </div>
+        <div class="cote vous">
+          <p class="nom-tel">Le soir, au calme</p>
+          <div class="tel nuit"><div class="ecran"><div class="question" aria-live="polite">
+            <div data-page="question" class="page"><img class="tete" src="medaillon.png" alt="" width="144" height="144">
+              <p class="titre">Tu es sûr ?</p>
+              <p>Ce message a été masqué pour te protéger. Tu veux vraiment le lire ?</p>
+              <button type="button" class="non">Non, je préfère pas</button><button type="button" class="second oui">Oui, je le lis</button></div>
+            <div data-page="coeur" class="page" hidden><div class="coeur"><img class="entier" src="coeur/entier.webp" alt="">
+          <img class="morceau" src="coeur/morceau_0.webp" alt="">
+          <img class="morceau" src="coeur/morceau_1.webp" alt="">
+          <img class="morceau" src="coeur/morceau_2.webp" alt="">
+          <img class="morceau" src="coeur/morceau_3.webp" alt="">
+          <img class="morceau" src="coeur/morceau_4.webp" alt="">
+          <img class="morceau" src="coeur/morceau_5.webp" alt=""></div><p class="titre phrase"></p></div>
+            <div data-page="message" class="page" hidden><p>Message masqué :</p><p class="lu">T'es un raté, personne t'aime</p><p class="compte"></p></div>
+          </div></div></div>
+        </div>
+      </div>
+    </article>
+
     <h2>Vous aussi, vous en recevez</h2>
-    <div class="cartes">
+    <div class="cartes recoivent">
       <div class="carte">
         <h3><img class="picto" src="pictos/abonnement.webp" alt="" width="144" height="144">Commerçants et indépendants</h3>
         <p>Clients agressifs, avis insultants, messages déplacés sur votre WhatsApp ou votre Instagram professionnel.</p>
@@ -78,76 +157,29 @@
       </div>
     </div>
 
-    <h2>Deux exemples</h2>
-
-    <article class="situation">
-      <h3 style="margin-top:14px"><img class="picto" src="pictos/femme.webp" alt="" width="144" height="144">Sophie, fleuriste, et les commentaires sous ses publications</h3>
-      <div class="scene">
-        <div class="tel insta" aria-hidden="true"><div class="ecran">
-          <div class="barre"><i>🌷</i><div>Commentaires<small>Instagram</small></div></div>
-          <div class="fil">
-            <div class="com"><i style="background:#F8BBD0"></i><div><b>claire.b</b>Magnifique, ce bouquet 😍</div></div>
-            <div class="com"><i style="background:#FFE0B2"></i><div><b>user2291</b><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-            <div class="com"><i style="background:#B2DFDB"></i><div><b>marc_photo</b>Quelle honte d'écrire ça. Courage Sophie !</div></div>
-            <div class="com"><i style="background:#D1C4E9"></i><div><b>anonyme.75</b><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-            <div class="com"><i style="background:#C8E6C9"></i><div><b>lea_m</b>Merci pour mon mariage, c'était parfait 💐</div></div>
-          </div>
-        </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Sophie publie ses créations chaque jour. Au milieu des compliments et des questions de clients, quelques comptes anonymes laissent des insultes.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>Les insultes sont masquées. Sophie lit les gentils messages et répond à ses clients, sans recevoir la haine en pleine figure.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/moi.webp" alt="" width="144" height="144">Ce qu'elle en fait</h3>
-            <p>Les messages ne sont pas supprimés : ils restent là, simplement recouverts. Si elle veut les signaler ou garder une preuve,
-              elle les affiche avec son code, <strong>au moment qu'elle choisit</strong>, quand elle se sent prête.</p>
-          </div>
-        </div>
+    <h2>Trois niveaux, à vous de choisir</h2>
+    <p>Le niveau décide de ce que le bouclier arrête. Vous en changez quand vous voulez.</p>
+    <div class="niveaux">
+      <div class="choix-niveau" role="group" aria-label="Niveau de protection">
+        <button type="button" aria-pressed="false"><b>1</b><strong>Insultes graves seulement</strong><span>Menaces, racisme, sexisme, homophobie, photos intimes</span></button>
+        <button type="button" aria-pressed="true"><b>2</b><strong>Insultes (conseillé)</strong><span>Le niveau 1, plus les insultes et les moqueries du physique</span></button>
+        <button type="button" aria-pressed="false"><b>3</b><strong>Tout ce qui est grossier</strong><span>Le niveau 2, plus les gros mots, même sans méchanceté</span></button>
       </div>
-    </article>
-
-    <article class="situation">
-      <h3 style="margin-top:28px"><img class="picto" src="pictos/coeur.webp" alt="" width="144" height="144">Karim, et les messages de son ex</h3>
-      <div class="scene">
-        <div class="tel sms" aria-hidden="true"><div class="ecran">
-          <div class="barre"><i>N</i><div>N.<small>SMS</small></div></div>
-          <div class="fil">
-            <span class="jour">Aujourd'hui 09:12</span>
-            <div class="bulle">Je passe samedi pour les clés</div>
-            <div class="bulle moi">D'accord, 10 h ?</div>
-            <span class="jour">14:35</span>
-            <div class="bulle">Tu ne réponds plus à mes appels</div>
-            <div class="bulle moi">Je suis au travail, on en parle ce soir</div>
-            <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
-            <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
-            <div class="bulle">Ok pour samedi 10 h</div>
-          </div>
-        </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Depuis la séparation, Karim doit encore échanger avec son ex pour des questions pratiques. Mais certains messages tournent vite aux insultes, en plein milieu de sa journée de travail.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>Les messages pratiques restent lisibles. Les insultes et les menaces sont masquées : Karim n'est pas pris par surprise au bureau.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/moi.webp" alt="" width="144" height="144">Ce qu'il en fait</h3>
-            <p>Le soir, au calme, il peut décider de lire ces messages avec son code, ou de les laisser masqués.
-              S'il y a des menaces, il les garde comme preuves pour porter plainte.</p>
-          </div>
-        </div>
+      <div class="passage" aria-hidden="true">
+        <div class="fond-tel"></div>
+        <div class="ecu"><img src="bouclier.png" alt=""></div>
+          <div class="rang bloque" data-niveau="1"><span class="type">Menace</span><div class="envoi"><span class="clair flou"><i></i><i></i></span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+          <div class="rang bloque" data-niveau="1"><span class="type">Propos raciste</span><div class="envoi"><span class="clair flou"><i></i><i></i></span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+          <div class="rang bloque" data-niveau="2"><span class="type">Insulte</span><div class="envoi"><span class="clair">T'es trop nul</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+          <div class="rang bloque" data-niveau="2"><span class="type">Moquerie du physique</span><div class="envoi"><span class="clair">T'es trop moche</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+          <div class="rang" data-niveau="3"><span class="type">Gros mot</span><div class="envoi"><span class="clair">Merde, j'ai raté le bus</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+          <div class="rang" data-niveau="9"><span class="type">Message normal</span><div class="envoi"><span class="clair">On se voit samedi ?</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
       </div>
-    </article>
+      <p class="compte-niveau" aria-live="polite">Niveau 2 : 4 messages masqués sur 6.</p>
+    </div>
 
     <h2>Ce que vous y gagnez</h2>
-    <div class="cartes">
+    <div class="cartes gains">
       <div class="carte">
         <h3><img class="picto" src="pictos/ok.webp" alt="" width="144" height="144">Plus de sérénité</h3>
         <p>Moins d'insultes sous les yeux, c'est plus de calme au quotidien. Votre téléphone redevient un outil, pas une source de stress.</p>
@@ -186,5 +218,8 @@
     <a href="confidentialite.html">Confidentialité</a>
   </footer>
   <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.scene-video video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
+  <script src="niveaux.js?v=2612100"></script>
+  <script src="adultes.js?v=2612097"></script>
+  <script src="histoires.js?v=2612096"></script>
 </body>
 </html>
