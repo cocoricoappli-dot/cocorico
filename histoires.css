@@ -60,14 +60,13 @@ main .temps h3:has(> .picto) { justify-content: start; margin-bottom: 2px; }
 @keyframes vibre { 20%, 60% { translate: -3px 0 } 40%, 80% { translate: 3px 0 } }
 @keyframes appuie { 50% { transform: translateY(-12px) scale(.85) } }
 
-/* Profondeur au défilement : chaque téléphone glisse à sa vitesse */
-@media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
-  @supports (animation-timeline: view()) {
-    .lui { animation: glisse-lui linear both; animation-timeline: view(); } .vous { animation: glisse-vous linear both; animation-timeline: view(); }
-  }
-}
-@keyframes glisse-lui { from { transform: translateY(46px) } to { transform: translateY(-46px) } }
-@keyframes glisse-vous { from { transform: translateY(96px) } to { transform: translateY(-96px) } }
+/* Profondeur : histoires.js donne --sy (défilement), --p (place de la situation à l'écran, de 1 en bas à -1 en haut), --mx et --my (souris) */
+body:has(.messager) header { overflow: clip; }
+.entete .entete-video { translate: calc(var(--mx, 0) * -16px) calc(var(--sy, 0) * .42px + var(--my, 0) * -10px); }
+.entete .titres { translate: calc(var(--mx, 0) * 8px) calc(var(--sy, 0) * .2px + var(--my, 0) * 5px); }
+.messager picture { translate: calc(var(--mx, 0) * 22px) calc(min(var(--sy, 0), 420) * .14px); }
+.lui { translate: calc(var(--mx, 0) * -8px) calc(var(--p, 0) * -55px); }
+.vous { translate: calc(var(--mx, 0) * 14px) calc(var(--p, 0) * 150px); }
 
 /* Petit écran : l'histoire se lit de haut en bas */
 @media (max-width: 1000px) {
@@ -88,23 +87,28 @@ main .temps h3:has(> .picto) { justify-content: start; margin-bottom: 2px; }
 .histoire .fil .bulle, .histoire .com { text-wrap: balance; } .histoire .fil .bulle { width: fit-content; }
 
 /* Le coq au pigeon voyageur : à cheval sur l'en-tête bleu, à côté d'un texte court */
-.messager { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 200px; gap: 0 30px; align-items: start; margin: -150px 0 0; pointer-events: none; }
-.messager picture { grid-column: 2; grid-row: 1; display: block; height: 272px; }
-.messager picture img { display: block; width: 100%; height: 312px; margin-top: -40px; object-fit: contain; object-position: center bottom; }
-.messager .parole { grid-column: 1; grid-row: 1; padding-top: 150px; text-align: center; pointer-events: auto; }
+.messager { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 220px; gap: 0 30px; align-items: center; margin: -32px 0 0; pointer-events: none; }
+.messager picture { grid-column: 2; grid-row: 1; display: block; height: 292px; align-self: start; }
+.messager picture img { display: block; width: 100%; height: 343px; margin-top: -51px; object-fit: contain; object-position: center bottom; }
+.messager .parole { grid-column: 1; grid-row: 1; padding-top: 0; text-align: center; pointer-events: auto; }
 main .messager h2 { display: block; width: auto; margin: 0 0 6px; padding: 0; font-size: 1.45rem; text-wrap: balance; } main .messager h2::after { display: none; }
 .messager p { margin: 0; text-wrap: balance; }
 .messager summary { display: inline-block; margin-top: 8px; padding: 4px 0; cursor: pointer; font-weight: 700; color: var(--bleu-nuit); text-decoration: underline; text-underline-offset: 4px; list-style: none; }
 .messager summary::-webkit-details-marker { display: none; }
 .messager details p { margin-top: 8px; }
-.messager + .situation { margin-top: 30px; }
+.messager + .situation { margin-top: 0; }
 .carte-maquette.envoye { text-wrap: balance; }
 @media (max-width: 720px) {
-  body:has(.messager) .entete { padding-bottom: 56px; } body:has(.messager) .entete .titres { min-height: 0; }
-  .messager { grid-template-columns: 1fr 122px; gap: 0 6px; margin-top: -78px; margin-inline-end: -8px; }
-  .messager picture { height: 192px; } .messager picture img { height: 192px; margin-top: 0; }
-  .messager .parole { padding-top: 64px; }
+  body:has(.messager) .entete { padding-bottom: 44px; } body:has(.messager) .entete .titres { min-height: 0; }
+  .messager { grid-template-columns: 1fr 134px; gap: 0 6px; margin-top: -32px; margin-inline-end: -8px; }
+  .messager picture { height: 181px; } .messager picture img { height: 211px; margin-top: -30px; }
+  .messager .parole { padding-top: 20px; }
   main .messager h2 { font-size: 1.16rem; line-height: 1.3; } .messager p { font-size: .96rem; line-height: 1.45; } .messager .parole > p br { display: none; }
-  .messager details[open] { width: calc(100% + 128px); } /* le texte ouvert prend toute la largeur, sous le coq */
-  .messager details[open] summary { width: calc(100% - 128px); margin-bottom: 14px; }
+  .messager details[open] { width: calc(100% + 140px); } /* le texte ouvert prend toute la largeur, sous le coq */
+  .messager details[open] summary { width: calc(100% - 140px); margin-bottom: 14px; }
 }
+@media (max-width: 1000px) { /* l'un sous l'autre : les téléphones glissent de côté, sans toucher au texte */
+  .lui { translate: calc(var(--p, 0) * -26px) 0; rotate: calc(var(--p, 0) * -3deg); }
+  .vous { translate: calc(var(--p, 0) * 26px) 0; rotate: calc(var(--p, 0) * 3deg); }
+}
+@media (max-width: 720px) { .entete .titres { translate: none; } } /* le texte du bandeau reste lisible en entier */
