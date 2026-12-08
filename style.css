@@ -1,4 +1,6 @@
 :root {
+  --ombre: 0 2px 4px rgba(0,12,90,.05), 0 18px 30px -18px rgba(0,12,90,.3);
+  --ombre-haute: 0 3px 6px rgba(0,12,90,.07), 0 26px 38px -18px rgba(0,12,90,.42);
   --bleu: #0A5DC0;
   --bleu-nuit: #000C6E;
   --ciel: #6BBEEC;
@@ -396,3 +398,22 @@ main h3:has(> .picto) { justify-content: center; }
 .vers-tarifs a:hover { background: var(--bleu-nuit); } .vers-tarifs a:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
 @media (max-width: 720px) { .continent .prix { table-layout: auto; } .continent .prix thead th:first-child { width: auto; } .continent .prix :is(th, td) { font-size: .93rem; padding-inline: 4px; } .faq .continent { padding: 0 14px; } .h-tarifs .entete .titres { min-height: 0; } }
 .continent tbody th:lang(ja) { word-break: normal; line-break: strict; } @media (max-width: 380px) { .continent .prix :is(th, td) { font-size: .87rem; } }
+
+/* Relief : une ombre bleue très douce sous les cases. Elles se soulèvent seulement quand on peut cliquer. */
+.carte, .scene-video, .pour-vous, .encadre, .politique, .cadre-niveaux, main > .faq > details { box-shadow: var(--ombre); }
+.carte.lien { transition: border-color .2s, transform .2s, box-shadow .2s; } .carte.lien:hover { transform: translateY(-5px); box-shadow: var(--ombre-haute); } .carte.lien:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+/* Questions fréquentes : quatre groupes, chacun dans sa case */
+.groupe-faq { margin: 26px 0 0; padding: 22px 28px 10px; background: #fff; border: 2px solid var(--pale); border-radius: 30px; box-shadow: var(--ombre); }
+main .groupe-faq .titre-groupe { display: flex; align-items: center; justify-content: center; gap: 10px; width: auto; margin: 0 0 8px; font-size: 1.35rem; color: var(--bleu-nuit); text-align: center; } .groupe-faq .titre-groupe::after { display: none; } .titre-groupe .picto { width: 1.9em; height: 1.9em; margin: 0; }
+.groupe-faq .faq { gap: 0; } .groupe-faq .faq details { border: 0; border-top: 2px solid var(--pale); border-radius: 0; padding: 0 4px; } .groupe-faq summary:hover { color: var(--bleu); } .groupe-faq summary:focus-visible { outline: 3px solid var(--or); outline-offset: -3px; border-radius: 10px; }
+@media (max-width: 720px) { .groupe-faq { padding: 18px 14px 6px; border-radius: 24px; } main .groupe-faq .titre-groupe { font-size: 1.18rem; gap: 8px; } }
+/* Contact : deux cartes par ligne */
+@media (min-width: 620px) { .contact .cartes { grid-template-columns: 1fr 1fr; max-width: 760px; margin-inline: auto; } }
+
+/* Profondeur (profondeur.js) : le coq et le titre glissent à des vitesses différentes, et suivent un peu la souris */
+header:has(.entete) { overflow: clip; } header:not(.h-accueil):has(.choix-langue details[open]) { overflow: visible; }
+.entete .entete-video { translate: calc(var(--mx, 0) * -16px) calc(var(--sy, 0) * .42px + var(--my, 0) * -10px); }
+.entete .titres { translate: calc(var(--mx, 0) * 8px) calc(var(--sy, 0) * .2px + var(--my, 0) * 5px); }
+.flotte { translate: calc(var(--mx, 0) * 14px) calc(var(--p, 0) * 44px); }
+@media (max-width: 720px) { .entete .titres { translate: none; } .entete .entete-video { translate: 0 calc(var(--sy, 0) * -.12px); } .flotte { translate: 0 calc(var(--p, 0) * 24px); } } /* rien ne passe sur le titre */
