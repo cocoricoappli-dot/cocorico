@@ -46,7 +46,7 @@ main .dire p { margin: 0; text-align: start; }
 @keyframes bat { 18%, 60% { transform: scale(1.09) } 38%, 80% { transform: none } }
 @keyframes chute { to { transform: translate(var(--x), 118px) rotate(var(--r)); opacity: 0 } }
 @keyframes revient { from { transform: translateY(58px) scale(.8); opacity: 0 } }
-.essaie { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--bleu-nuit); }
+.essaie { display: inline-block; text-wrap: balance; margin-top: 10px; font-weight: 700; color: var(--bleu-nuit); }
 
 /* Qui en reçoit : quatre cartes et la scène, sans grand vide */
 @media (min-width: 900px) { .cartes.recoivent { grid-template-columns: 1fr 1fr 1.45fr; } .cartes.recoivent .scene-video { grid-column: 3; grid-row: 1 / span 2; } }

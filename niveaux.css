@@ -36,3 +36,4 @@
 .cadre-niveaux h2 { margin-top: 0; } .cadre-niveaux .choix-niveau button:not([aria-pressed="true"]) { background: #F6F8FE; }
 @media (max-width: 720px) { .cadre-niveaux { padding: 24px 12px 20px; border-radius: 26px; margin: 8px 0 36px; } .cadre-niveaux .passage { max-width: 100%; } }
 * + .cadre-niveaux { margin-top: 40px; } @media (min-width: 721px) { .cadre-niveaux { padding-inline: 22px; } .cadre-niveaux .choix-niveau { gap: 12px; } .cadre-niveaux .choix-niveau button { padding-inline: 12px 8px; column-gap: 10px; } }
+@media (max-width: 350px) { .rang .clair { font-size: .9rem; padding: 8px 11px; line-height: 1.2; } .rang .envoi { margin-inline: 22px 8px; } }

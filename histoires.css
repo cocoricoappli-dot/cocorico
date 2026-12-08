@@ -104,9 +104,9 @@ main .messager h2 { display: block; width: auto; margin: 0 0 6px; padding: 0; fo
   .messager details[open] { width: calc(100% + 128px); } /* le texte ouvert prend toute la largeur, sous le coq */
   .messager details[open] summary { width: calc(100% - 128px); margin-bottom: 14px; }
 }
-@media (max-width: 1000px) { /* l'un sous l'autre : les téléphones glissent de côté, sans toucher au texte */
-  .lui { translate: calc(var(--p, 0) * -26px) 0; rotate: calc(var(--p, 0) * -3deg); }
-  .vous { translate: calc(var(--p, 0) * 26px) 0; rotate: calc(var(--p, 0) * 3deg); }
+@media (max-width: 1000px) { /* l'un sous l'autre : les téléphones restent centrés et se penchent à peine */
+  .lui { translate: none; rotate: calc(var(--p, 0) * -2deg); }
+  .vous { translate: none; rotate: calc(var(--p, 0) * 2deg); }
 }
 @media (max-width: 720px) { .messager { --monte: -.04px; } }
 
@@ -135,3 +135,11 @@ main .situation > h2 { margin-top: 0; }
 @media (max-width: 1000px) { .messager, .vers-niveaux, .toutes { --C: min(760px, 100vw - 32px); } .toutes { padding: 0 14px; border-radius: 26px; } .toutes .situation { padding: 28px 0 18px; } }
 @media (max-width: 720px) { .messager { margin-inline-end: 0; padding-inline-start: 10px; } .messager::before { inset: 44px calc((100% - var(--C)) / 2) -14px; border-radius: 26px; } .messager .parole { padding-top: 58px; } .vers-niveaux { margin-top: 32px; padding: 14px 16px; font-size: 1.05rem; } }
 .verrou .notif, .verrou .notif span { text-wrap: pretty; } /* jamais un mot seul en bas de l'alerte */
+/* Petit écran : téléphones plus petits, pour voir toute la conversation d'un coup */
+@media (max-width: 1000px) { .histoire .cote { width: 226px; } .histoire .cote .tel { zoom: .83; } .histoire .cote .nom-tel { text-align: center; } }
+@media (max-width: 350px) {
+  .messager { grid-template-columns: 1fr 106px; gap: 0 4px; padding-inline-start: 6px; } .messager picture { height: 130px; } .messager picture img { height: 167px; margin-top: -37px; }
+  main .messager h2 { font-size: 1.06rem; } .messager p { font-size: .92rem; } .messager summary { font-size: .94rem; white-space: nowrap; }
+  .messager details[open] { width: calc(100% + 104px); } .messager details[open] summary { width: calc(100% - 104px); }
+}
+@media (max-width: 350px) { main .situation > h2 { font-size: 1.32rem; } }

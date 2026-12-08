@@ -284,7 +284,7 @@ main h3:has(> .picto) { justify-content: center; }
 .duo { --w: clamp(196px, 17.8vw, 250px); margin: 0; position: relative; display: flex; justify-content: center; align-items: flex-start;
   perspective: 1300px; font-size: calc(var(--w) / 15.4); }
 .colonne { flex: 0 0 var(--w); width: var(--w); position: relative; transform-style: preserve-3d; }
-.colonne.sans { z-index: 1; padding-top: 1.6em; transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--sy, 0) * .16px + var(--my, 0) * 5px), 0); }
+.colonne.sans { z-index: 1; padding-top: 1.6em; transform: translate3d(calc(var(--mx, 0) * 6px), calc(var(--sy, 0) * var(--gauche, .16px) + var(--my, 0) * 5px), 0); }
 .colonne.avec { z-index: 2; transform: translate3d(calc(var(--mx, 0) * 12px), calc(var(--sy, 0) * -.1px + var(--my, 0) * 8px), 0); }
 .etiquette { margin: 0 0 .7em; text-align: center; font-weight: 700; font-size: 1.3em; line-height: 1.2; }
 .avec .etiquette { color: #F3D08A; }
@@ -314,7 +314,7 @@ main h3:has(> .picto) { justify-content: center; }
 
 /* Le coq au premier plan, son bouclier devant le téléphone protégé */
 .garde { flex: none; width: calc(var(--w) * 1.8); margin-block: calc(var(--w) * .62) 0; margin-inline: calc(var(--w) * -.52) calc(var(--w) * -.34); z-index: 4; pointer-events: none;
-  transform: translate3d(calc(var(--mx, 0) * 26px), calc(var(--sy, 0) * -.3px + var(--my, 0) * 14px), 0); }
+  transform: translate3d(calc(var(--mx, 0) * 26px), calc(var(--sy, 0) * var(--coq, -.1px) + var(--my, 0) * 14px), 0); }
 .garde video, .garde img { display: block; width: 100%; height: auto; }
 .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -417,3 +417,6 @@ header:has(.entete) { overflow: clip; } header:not(.h-accueil):has(.choix-langue
 .entete .titres { translate: calc(var(--mx, 0) * 8px) calc(var(--sy, 0) * .2px + var(--my, 0) * 5px); }
 .flotte { translate: calc(var(--mx, 0) * 14px) calc(var(--p, 0) * 44px); }
 @media (max-width: 720px) { .entete .titres { translate: none; } .entete .entete-video { translate: 0 calc(var(--sy, 0) * -.12px); } .flotte { translate: 0 calc(var(--p, 0) * 24px); } } /* rien ne passe sur le titre */
+
+/* Téléphone : à l'accueil, le petit coq reste presque à sa place ; ailleurs, pas de grand vide bleu sous le titre */
+@media (max-width: 720px) { .h-accueil { --coq: -.04px; --gauche: .03px; } .entete .titres { min-height: 0; } header:has(.entete) .entete { padding-bottom: 44px; } }
