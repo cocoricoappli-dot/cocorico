@@ -1,0 +1,85 @@
+/* Exemples : chaque situation se joue devant le visiteur. Son téléphone, l'alerte qui part, votre téléphone.
+   Sans JavaScript, ou si le visiteur a demandé moins d'animations, tout est affiché d'emblée. */
+.situation { margin-top: 64px; }
+.histoire { --L: min(1120px, 100vw - 48px); width: var(--L); margin: 26px calc((100% - var(--L)) / 2) 0; display: grid; grid-template-columns: 264px 1fr 264px; gap: 0 34px; align-items: center; perspective: 1400px; }
+.cote { min-width: 0; }
+.nom-tel { margin: 0 0 10px; font-weight: 700; font-size: 1.08rem; color: var(--bleu-nuit); }
+.histoire .tel { background: #0B1430; border-radius: 40px; padding: 9px; box-shadow: 0 34px 50px -18px rgba(0,12,90,.42), inset 0 0 0 1.5px rgba(255,255,255,.28); width: auto; margin: 0; }
+.histoire .ecran { border-radius: 32px; min-height: 470px; font-size: .9rem; }
+.histoire .barre { padding-top: 34px; position: relative; }
+.histoire .barre::before, .verrou .ecran::before { content: ""; position: absolute; top: 10px; left: 50%; width: 68px; height: 11px; margin-left: -34px; border-radius: 9px; background: #0B1430; }
+.histoire .fil { gap: 9px; padding: 12px 10px; }
+.lui .tel { transform: rotate(-2.2deg) rotateY(9deg); }
+.vous .tel { transform: rotate(2.2deg) rotateY(-9deg); box-shadow: 0 34px 50px -18px rgba(0,12,90,.42), inset 0 0 0 2px #E9BD62; }
+/* Votre téléphone : écran verrouillé, l'alerte y arrive */
+.verrou .ecran { position: relative; background: linear-gradient(165deg, #01248E, #0A5DC0 62%, #6BBEEC); padding: 34px 11px 16px; gap: 9px; }
+.verrou .heure { margin: 8px 0 12px; text-align: center; color: #fff; font-size: 3rem; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; }
+.verrou .notif { margin: 0; padding: 11px 13px 12px; border-radius: 18px; font-size: .84rem; line-height: 1.42; text-align: start; box-shadow: 0 8px 20px rgba(0,6,60,.28); }
+.verrou .notif strong { font-size: .92rem; line-height: 1.25; margin-bottom: 4px; }
+
+/* Le récit, entre les deux téléphones */
+.recit { position: relative; }
+.vol { position: relative; width: 320px; height: 96px; margin: 0 auto 20px; }
+.vol svg { display: block; width: 320px; height: 96px; overflow: visible; }
+.vol path { fill: none; stroke: var(--or); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.vol img { position: absolute; top: 0; left: 0; width: 58px; height: 58px; offset-path: path("M8 84 C 70 6, 240 2, 304 70"); offset-rotate: 0deg; offset-distance: 48%; filter: drop-shadow(0 6px 8px rgba(0,12,90,.35)); }
+.temps { position: relative; padding: 0 0 22px 34px; text-align: start; transition: opacity .5s; }
+.temps::before { content: ""; position: absolute; left: 5px; top: 15px; width: 14px; height: 14px; border-radius: 50%; background: var(--rouge-trait); box-shadow: 0 0 0 2.5px var(--or); }
+.temps:not(.t3)::after { content: ""; position: absolute; left: 10.5px; top: 36px; bottom: -9px; width: 3px; border-radius: 2px; background: var(--or); }
+main .temps :is(h3, p) { text-align: start; text-wrap: balance; }
+main .temps h3:has(> .picto) { justify-content: start; margin-bottom: 2px; }
+.temps h3 .picto { width: 2em; height: 2em; }
+.temps p { margin: 0; }
+.temps .petit { margin-top: 0 !important; font-size: 1rem; color: inherit; }
+.revoir { grid-column: 2; justify-self: center; margin-top: 4px; font: inherit; font-size: .95rem; font-weight: 700; color: var(--bleu); background: none; border: 0; padding: 10px 16px; border-radius: 22px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.revoir:hover { background: var(--pale); } .revoir:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+
+/* Avant et pendant la scène */
+.joue .attend { opacity: 0; }
+.joue .temps.attend { opacity: .28; }
+.joue .arrive { animation: arrive .38s cubic-bezier(.2,1.4,.45,1) backwards; transform-origin: 0 100%; }
+.joue .arrive.moi { transform-origin: 100% 100%; }
+/* le message blessant arrive brouillé, jamais lisible, et le masque se pose aussitôt */
+.masque.brouille { position: relative; background: #fff !important; box-shadow: 0 1px 1px rgba(0,0,0,.14) !important; }
+.masque.brouille > * { visibility: hidden; }
+.masque.brouille::before { content: ""; position: absolute; inset: 13px 16px; filter: blur(3px); background: linear-gradient(#59647A, #59647A) 0 0 / 100% 36% no-repeat, linear-gradient(#59647A, #59647A) 0 100% / 64% 36% no-repeat; }
+.masque.pose { animation: masque-pose .42s cubic-bezier(.2,1.7,.4,1); }
+.joue .vol .trace { stroke-dasharray: 1; stroke-dashoffset: 1; } .joue .vol .pointe, .joue .vol img { opacity: 0; }
+.envoie .vol .trace { animation: trace-vol 1s ease-in-out forwards; } .envoie .vol .pointe { animation: apparait .2s .9s forwards; }
+.envoie .vol img { animation: vole 1.05s ease-in-out forwards; }
+.joue .verrou .ecran { filter: brightness(.42) saturate(.7); transition: filter .35s; } .joue .verrou.allume .ecran { filter: none; }
+.verrou.allume { animation: vibre .4s linear; }
+.joue .notif.arrive { animation: descend .5s cubic-bezier(.2,1.3,.4,1) backwards; }
+.doigt.appuie { animation: appuie .5s ease-in-out; }
+@keyframes arrive { from { opacity: 0; transform: translateY(14px) scale(.8) } }
+@keyframes masque-pose { from { transform: scale(1.35) rotate(-4deg) } }
+@keyframes trace-vol { to { stroke-dashoffset: 0 } }
+@keyframes apparait { to { opacity: 1 } }
+@keyframes vole { 0% { opacity: 0; offset-distance: 0%; scale: .6 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { opacity: 0; offset-distance: 100%; scale: .75 } }
+@keyframes descend { from { opacity: 0; transform: translateY(-40px) scale(.94) } }
+@keyframes vibre { 20%, 60% { translate: -3px 0 } 40%, 80% { translate: 3px 0 } }
+@keyframes appuie { 50% { transform: translateY(-12px) scale(.85) } }
+
+/* Profondeur au défilement : chaque téléphone glisse à sa vitesse */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1001px) {
+  @supports (animation-timeline: view()) {
+    .lui { animation: glisse-lui linear both; animation-timeline: view(); } .vous { animation: glisse-vous linear both; animation-timeline: view(); }
+  }
+}
+@keyframes glisse-lui { from { transform: translateY(46px) } to { transform: translateY(-46px) } }
+@keyframes glisse-vous { from { transform: translateY(96px) } to { transform: translateY(-96px) } }
+
+/* Petit écran : l'histoire se lit de haut en bas */
+@media (max-width: 1000px) {
+  .situation { margin-top: 46px; }
+  .histoire { --L: min(480px, 100vw - 32px); display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .recit { display: contents; }
+  .t1 { order: 1; } .lui { order: 2; } .t2 { order: 3; } .vol { order: 4; } .vous { order: 5; } .t3 { order: 6; } .revoir { order: 7; margin: -6px 0 0; }
+  .cote { width: 272px; }
+  .temps { width: 100%; padding: 0; } .temps::before, .temps::after { display: none; }
+  main .temps :is(h3, p) { text-align: center; text-wrap: balance; } main .temps h3:has(> .picto) { justify-content: center; }
+  .histoire .ecran { min-height: 400px; } .verrou .ecran { min-height: 330px; }
+  .vol { width: 60px; height: 92px; margin: 0; } .vol svg { position: absolute; width: 92px; height: 28px; left: -16px; top: 32px; transform: rotate(90deg); }
+  .vol svg path { stroke-width: 14; } .vol img { offset-path: path("M30 4 L 30 88"); }
+}
+.revoir[hidden] { display: block; visibility: hidden; } /* garde sa place : rien ne saute quand il apparaît */

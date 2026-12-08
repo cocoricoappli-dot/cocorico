@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cocorico – Exemples de situations</title>
-  <meta name="description" content="Harcèlement par SMS, groupe de classe, commentaires haineux sur TikTok, racisme sur Discord, demande de photos sur WhatsApp : des situations concrètes où Cocorico masque les messages blessants et prévient le parent.">
+  <meta name="description" content="Harcèlement par SMS, groupe de classe, commentaires haineux sur TikTok, racisme sur Discord, demande de photos sur WhatsApp : des situations concrètes où Cocorico masque les messages blessants et prévient le parent.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
   <link rel="stylesheet" href="style.css?v=2612084">
+  <link rel="stylesheet" href="histoires.css?v=2612085">
 </head>
 <body>
   <header>
@@ -18,22 +19,22 @@
       <figure class="entete-video grande">
         <video src="scene_fille.webm?v=2612049" poster="scene_fille_affiche.webp?v=2612049" data-repli="scene_fille_tr.webp?v=2612049"
           width="776" height="454" autoplay muted loop playsinline preload="auto"
-          aria-label="Animation : le coq de Cocorico lève son bouclier devant le téléphone d'une adolescente pour la protéger d'un message blessant"></video>
+          aria-label="Animation : le coq de Cocorico lève son bouclier devant le téléphone d'une adolescente pour la protéger d'un message blessant"></video>
       </figure>
       <script src="entete-video.js?v=2612050"></script>
       <div class="titres">
         <h1><a href="./" style="color:#fff;text-decoration:none">COCORICO</a></h1>
         <div class="trait"><span></span><span></span><span></span></div>
         <p class="slogan">Exemples de situations</p>
-        <p>Des cas concrets : ce que voit votre enfant ou votre ado, ce que fait Cocorico, et l'alerte que vous recevez sur votre téléphone.</p>
+        <p>Des cas concrets : ce que voit votre enfant ou votre ado, ce que fait Cocorico, et l'alerte que vous recevez sur votre téléphone.</p>
       </div>
     </div>
   </header>
 
   <main>
     <p class="intro">Les alertes arrivent sur <strong>votre</strong> téléphone, grâce à l'appli gratuite <strong>ntfy</strong> (le pigeon voyageur de Cocorico). Cocorico n'envoie aucune alerte tant que vous ne les avez pas activées.
-      Elles sont <strong>discrètes</strong> : elles disent seulement qu'un message grave a été masqué, ou combien l'ont été dans la journée. Une seule précision : elles le disent quand quelqu'un demande une photo.
-      Le type de chaque message, l'appli et l'heure se lisent sur le téléphone de votre enfant ou ado, avec votre code, pendant 7 jours. Le texte n'est jamais enregistré : votre enfant ou ado garde son intimité,
+      Elles sont <strong>discrètes</strong> : elles disent seulement qu'un message grave a été masqué, ou combien l'ont été dans la journée. Une seule précision : elles le disent quand quelqu'un demande une photo.
+      Le type de chaque message, l'appli et l'heure se lisent sur le téléphone de votre enfant ou ado, avec votre code, pendant 7 jours. Le texte n'est jamais enregistré : votre enfant ou ado garde son intimité,
       et vous savez quand il faut lui parler.</p>
     <p class="petit">Les alertes par Internet ne sont pas encore disponibles dans certains pays. <a href="index.html#sans-alertes">Voir lesquels</a></p>
 
@@ -45,12 +46,14 @@
     <!-- 1 -->
     <article class="situation">
       <h2>1. Harcelé par SMS par des camarades de classe</h2>
-      <div class="scene">
-        <div class="tel sms" aria-hidden="true"><div class="ecran">
+      <div class="histoire">
+        <div class="cote lui">
+          <p class="nom-tel">Son téléphone</p>
+          <div class="tel sms" aria-hidden="true"><div class="ecran">
           <div class="barre"><i>L</i><div>Lucas<small>SMS</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui 20:51</span>
-            <div class="bulle">Tu viens demain au foot ?</div>
+            <div class="bulle">Tu viens demain au foot ?</div>
             <div class="bulle moi">Je sais pas</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
@@ -58,17 +61,20 @@
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
           </div>
         </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Le soir, plusieurs élèves de sa classe envoient des insultes à votre fils par SMS. L'un d'eux finit par écrire une menace.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>Chaque message blessant est recouvert d'un rectangle « Message masqué » avant d'être lu. Votre fils ne voit pas les insultes.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+        </div>
+        <div class="recit">
+          <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
+          <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
+            <p>Le soir, plusieurs élèves de sa classe envoient des insultes à votre fils par SMS. L'un d'eux finit par écrire une menace.</p></div>
+          <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
+            <p>Chaque message blessant est recouvert d'un rectangle « Message masqué » avant d'être lu. Votre fils ne voit pas les insultes.</p></div>
+          <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+            <p class="petit">Les menaces vous préviennent tout de suite. Les insultes sont comptées dans le bilan envoyé chaque soir après 20 h. En cas de harcèlement : 3018 (gratuit, anonyme, 7j/7).</p></div>
+        </div>
+        <div class="cote vous">
+          <p class="nom-tel">Votre téléphone</p>
+          <div class="tel verrou"><div class="ecran">
+            <p class="heure" aria-hidden="true">21:07</p>
             <div class="notif">
               <strong><img class="picto" src="pictos/arret.webp" alt="" width="144" height="144">Cocorico a protégé votre enfant ou ado</strong>
               <span>Un message grave a été masqué. Prenez un moment pour en parler ensemble, dès que possible. Pour voir les détails, ouvrez Cocorico sur son téléphone avec votre code.</span>
@@ -77,93 +83,105 @@
               <strong><img class="picto" src="pictos/bilan.webp" alt="" width="144" height="144">Bilan Cocorico du jour</strong>
               <span>7 messages ont été masqués aujourd'hui. Pour voir les détails, ouvrez Cocorico sur son téléphone avec votre code.</span>
             </div>
-            <p class="petit">Les menaces vous préviennent tout de suite. Les insultes sont comptées dans le bilan envoyé chaque soir après 20 h. En cas de harcèlement : 3018 (gratuit, anonyme, 7j/7).</p>
-          </div>
+          </div></div>
         </div>
+        <button class="revoir" type="button" hidden>Revoir la scène</button>
       </div>
     </article>
 
     <!-- 2 -->
     <article class="situation">
       <h2>2. Une mauvaise rencontre sur WhatsApp</h2>
-      <div class="scene">
-        <div class="tel" aria-hidden="true"><div class="ecran">
+      <div class="histoire">
+        <div class="cote lui">
+          <p class="nom-tel">Son téléphone</p>
+          <div class="tel" aria-hidden="true"><div class="ecran">
           <div class="barre"><i>?</i><div>Kevin 14 ans<small>en ligne</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui</span>
-            <div class="bulle">Salut ça va ? 😊</div>
+            <div class="bulle">Salut ça va ? 😊</div>
             <div class="bulle moi">Oui et toi</div>
-            <div class="bulle">Tu fais quoi ce soir ?</div>
+            <div class="bulle">Tu fais quoi ce soir ?</div>
             <div class="bulle moi">Je regarde une série</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
-            <div class="bulle">T'es là ?</div>
+            <div class="bulle">T'es là ?</div>
           </div>
         </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Votre fille de 13 ans discute avec un inconnu qui se fait passer pour un ado. Au bout de quelques jours, il lui demande des photos d'elle dénudée.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>La demande de photos est masquée sur l'écran de votre fille. Ce type de message est classé comme grave.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+        </div>
+        <div class="recit">
+          <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
+          <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
+            <p>Votre fille de 13 ans discute avec un inconnu qui se fait passer pour un ado. Au bout de quelques jours, il lui demande des photos d'elle dénudée.</p></div>
+          <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
+            <p>La demande de photos est masquée sur l'écran de votre fille. Ce type de message est classé comme grave.</p></div>
+          <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+            <p class="petit">Vous êtes prévenu le soir même et vous pouvez en parler avec elle, avant qu'un échange plus grave ne s'installe.</p></div>
+        </div>
+        <div class="cote vous">
+          <p class="nom-tel">Votre téléphone</p>
+          <div class="tel verrou"><div class="ecran">
+            <p class="heure" aria-hidden="true">20:26</p>
             <div class="notif">
               <strong><img class="picto" src="pictos/arret.webp" alt="" width="144" height="144">Cocorico a protégé votre enfant ou ado</strong>
-              <span>Un message qui demande une photo a été masqué. Parlez-en ensemble dès que possible : dites-lui de ne rien envoyer, et que ce n'est pas sa faute. Pour voir les détails, ouvrez Cocorico sur son téléphone avec votre code.</span>
+              <span>Un message qui demande une photo a été masqué. Parlez-en ensemble dès que possible : dites-lui de ne rien envoyer, et que ce n'est pas sa faute. Pour voir les détails, ouvrez Cocorico sur son téléphone avec votre code.</span>
             </div>
-            <p class="petit">Vous êtes prévenu le soir même et vous pouvez en parler avec elle, avant qu'un échange plus grave ne s'installe.</p>
-          </div>
+          </div></div>
         </div>
+        <button class="revoir" type="button" hidden>Revoir la scène</button>
       </div>
     </article>
 
     <!-- 3 -->
     <article class="situation">
       <h2>3. Votre enfant ou votre ado n'ose pas vous en parler</h2>
-      <div class="scene">
-        <div class="tel appli" aria-hidden="true"><div class="ecran">
+      <div class="histoire">
+        <div class="cote lui">
+          <p class="nom-tel">Son téléphone</p>
+          <div class="tel appli" aria-hidden="true"><div class="ecran">
           <div class="barre"><img src="medaillon.png" alt="" style="width:28px;height:28px"><div>Cocorico<small>La haine reste dehors</small></div></div>
           <div class="fil">
             <span class="btn-maquette rouge"><img class="picto sos" src="pictos/sos.webp" alt="" width="144" height="144">J'ai besoin d'aide</span>
             <div class="carte-maquette" style="font-size:.8rem"><strong style="color:var(--bleu-nuit)">Tu n'es pas seul·e</strong><br>Ce n'est pas de ta faute. Tu as le droit d'en parler.</div>
             <span class="btn-maquette plein"><img class="picto" src="pictos/megaphone.webp" alt="" width="144" height="144">Prévenir mes parents</span>
-            <div class="carte-maquette" style="font-size:.74rem;color:#4B5B73">Tes parents recevront juste : « Votre enfant demande de l'aide ». Aucun message, aucun nom n'est envoyé.</div>
+            <div class="carte-maquette" style="font-size:.74rem;color:#4B5B73">Tes parents recevront juste : « Votre enfant ou ado demande de l'aide ». Aucun message, aucun nom n'est envoyé.</div>
             <div class="doigt">👆</div>
           </div>
         </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Depuis des semaines, votre enfant ou votre ado subit des moqueries en ligne. Il a honte et n'arrive pas à vous le dire.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>En ouvrant Cocorico, il touche <strong>« J'ai besoin d'aide »</strong>, puis <strong>« Prévenir mes parents »</strong>. Pas besoin d'écrire ni d'expliquer quoi que ce soit.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+        </div>
+        <div class="recit">
+          <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
+          <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
+            <p>Depuis des semaines, votre enfant ou votre ado subit des moqueries en ligne. Il a honte et n'arrive pas à vous le dire.</p></div>
+          <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
+            <p>En ouvrant Cocorico, il touche <strong>« J'ai besoin d'aide »</strong>, puis <strong>« Prévenir mes parents »</strong>. Pas besoin d'écrire ni d'expliquer quoi que ce soit.</p></div>
+          <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+            <p class="petit">Le premier pas est fait : c'est à vous de prendre le relais, avec bienveillance.</p></div>
+        </div>
+        <div class="cote vous">
+          <p class="nom-tel">Votre téléphone</p>
+          <div class="tel verrou"><div class="ecran">
+            <p class="heure" aria-hidden="true">18:32</p>
             <div class="notif">
               <strong><img class="picto sos" src="pictos/sos.webp" alt="" width="144" height="144">Votre enfant ou ado demande de l'aide</strong>
-              <span>À 18:32, votre enfant ou ado a touché « Prévenir mes parents » dans Cocorico. Prenez un moment pour lui parler, sans le juger. Besoin de conseils : 3018 (gratuit, anonyme).</span>
+              <span>À 18:32, votre enfant ou ado a touché « Prévenir mes parents » dans Cocorico. Prenez un moment pour lui parler, sans le juger. Besoin de conseils : 3018 (gratuit, anonyme).</span>
             </div>
-            <p class="petit">Le premier pas est fait : c'est à vous de prendre le relais, avec bienveillance.</p>
-          </div>
+          </div></div>
         </div>
+        <button class="revoir" type="button" hidden>Revoir la scène</button>
       </div>
     </article>
 
     <!-- 4 -->
     <article class="situation">
       <h2>4. Le groupe de classe qui se moque</h2>
-      <div class="scene">
-        <div class="tel" aria-hidden="true"><div class="ecran">
+      <div class="histoire">
+        <div class="cote lui">
+          <p class="nom-tel">Son téléphone</p>
+          <div class="tel" aria-hidden="true"><div class="ecran">
           <div class="barre"><i>🏫</i><div>4ème B 🔥<small>Inès, Yanis, Léo, Sarah +22</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui 19:12</span>
-            <div class="bulle"><span class="qui">Yanis</span>Qui a fait l'exo 3 ?</div>
+            <div class="bulle"><span class="qui">Yanis</span>Qui a fait l'exo 3 ?</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
             <div class="bulle"><span class="qui" style="color:#1565C0">Léo</span>😂😂😂</div>
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
@@ -171,32 +189,37 @@
             <div class="bulle"><span class="qui" style="color:#2E7D32">Sarah</span>Arrêtez c'est pas drôle</div>
           </div>
         </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Dans le groupe WhatsApp de la classe, quelques élèves se moquent du physique de votre fille et l'insultent, devant les 25 autres.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>Les moqueries et les insultes sont masquées sur son écran. Le reste de la conversation reste lisible : elle ne perd pas le fil des devoirs.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+        </div>
+        <div class="recit">
+          <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
+          <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
+            <p>Dans le groupe WhatsApp de la classe, quelques élèves se moquent du physique de votre fille et l'insultent, devant les 25 autres.</p></div>
+          <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
+            <p>Les moqueries et les insultes sont masquées sur son écran. Le reste de la conversation reste lisible : elle ne perd pas le fil des devoirs.</p></div>
+          <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+            <p class="petit">Un bilan qui revient plusieurs soirs de suite, c'est le signe qu'il se passe quelque chose : c'est le moment d'en parler avec elle.</p></div>
+        </div>
+        <div class="cote vous">
+          <p class="nom-tel">Votre téléphone</p>
+          <div class="tel verrou"><div class="ecran">
+            <p class="heure" aria-hidden="true">20:04</p>
             <div class="notif">
               <strong><img class="picto" src="pictos/bilan.webp" alt="" width="144" height="144">Bilan Cocorico du jour</strong>
               <span>5 messages ont été masqués aujourd'hui. Pour voir les détails, ouvrez Cocorico sur son téléphone avec votre code.</span>
             </div>
-            <p class="petit">Un bilan qui revient plusieurs soirs de suite, c'est le signe qu'il se passe quelque chose : c'est le moment d'en parler avec elle.</p>
-          </div>
+          </div></div>
         </div>
+        <button class="revoir" type="button" hidden>Revoir la scène</button>
       </div>
     </article>
 
     <!-- 5 -->
     <article class="situation">
       <h2>5. Des commentaires haineux sous sa vidéo TikTok</h2>
-      <div class="scene">
-        <div class="tel tt" aria-hidden="true"><div class="ecran">
+      <div class="histoire">
+        <div class="cote lui">
+          <p class="nom-tel">Son téléphone</p>
+          <div class="tel tt" aria-hidden="true"><div class="ecran">
           <div class="barre"><div>Commentaires<small>148 commentaires</small></div></div>
           <div class="fil">
             <div class="com"><i></i><div><b>mila.dance</b>Trop bien ta choré 🔥🔥</div></div>
@@ -206,32 +229,37 @@
             <div class="com"><i style="background:#D1C4E9"></i><div><b>jade_</b>Continue t'es trop fort 💪</div></div>
           </div>
         </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Votre fils publie une vidéo de danse. Des inconnus laissent des commentaires homophobes et insultants sous sa vidéo.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>Les commentaires blessants sont masqués quand il lit ses commentaires. Il voit les encouragements, pas la haine.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+        </div>
+        <div class="recit">
+          <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
+          <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
+            <p>Votre fils publie une vidéo de danse. Des inconnus laissent des commentaires homophobes et insultants sous sa vidéo.</p></div>
+          <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
+            <p>Les commentaires blessants sont masqués quand il lit ses commentaires. Il voit les encouragements, pas la haine.</p></div>
+          <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+            <p class="petit">Les propos racistes, sexistes ou homophobes vous préviennent tout de suite, comme les menaces.</p></div>
+        </div>
+        <div class="cote vous">
+          <p class="nom-tel">Votre téléphone</p>
+          <div class="tel verrou"><div class="ecran">
+            <p class="heure" aria-hidden="true">17:48</p>
             <div class="notif">
               <strong><img class="picto" src="pictos/arret.webp" alt="" width="144" height="144">Cocorico a protégé votre enfant ou ado</strong>
               <span>Un message grave a été masqué. Prenez un moment pour en parler ensemble, dès que possible. Pour voir les détails, ouvrez Cocorico sur son téléphone avec votre code.</span>
             </div>
-            <p class="petit">Les propos racistes, sexistes ou homophobes vous préviennent tout de suite, comme les menaces.</p>
-          </div>
+          </div></div>
         </div>
+        <button class="revoir" type="button" hidden>Revoir la scène</button>
       </div>
     </article>
 
     <!-- 6 -->
     <article class="situation">
       <h2>6. Des insultes déguisées pour passer inaperçues</h2>
-      <div class="scene">
-        <div class="tel insta" aria-hidden="true"><div class="ecran">
+      <div class="histoire">
+        <div class="cote lui">
+          <p class="nom-tel">Son téléphone</p>
+          <div class="tel insta" aria-hidden="true"><div class="ecran">
           <div class="barre"><i>N</i><div>nono_93<small>Instagram</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui 16:20</span>
@@ -242,32 +270,37 @@
             <div class="bulle masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div>
           </div>
         </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Pour échapper aux filtres, un élève écrit ses insultes en abrégé (« fdp », « ntm »), avec des chiffres à la place des lettres (« c0nn4rd ») ou avec des emojis.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>Cocorico connaît le langage des ados : abréviations, verlan, fautes volontaires, lettres déguisées. Les messages sont masqués quand même.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+        </div>
+        <div class="recit">
+          <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
+          <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
+            <p>Pour échapper aux filtres, un élève écrit ses insultes en abrégé (« fdp », « ntm »), avec des chiffres à la place des lettres (« c0nn4rd ») ou avec des emojis.</p></div>
+          <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
+            <p>Cocorico connaît le langage des ados : abréviations, verlan, fautes volontaires, lettres déguisées. Les messages sont masqués quand même.</p></div>
+          <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+            <p class="petit">Un mot passe encore ? Vous pouvez l'ajouter vous-même dans « Mots à masquer », ou nous l'envoyer pour qu'il soit ajouté pour tout le monde.</p></div>
+        </div>
+        <div class="cote vous">
+          <p class="nom-tel">Votre téléphone</p>
+          <div class="tel verrou"><div class="ecran">
+            <p class="heure" aria-hidden="true">20:12</p>
             <div class="notif">
               <strong><img class="picto" src="pictos/bilan.webp" alt="" width="144" height="144">Bilan Cocorico du jour</strong>
               <span>3 messages ont été masqués aujourd'hui. Pour voir les détails, ouvrez Cocorico sur son téléphone avec votre code.</span>
             </div>
-            <p class="petit">Un mot passe encore ? Vous pouvez l'ajouter vous-même dans « Mots à masquer », ou nous l'envoyer pour qu'il soit ajouté pour tout le monde.</p>
-          </div>
+          </div></div>
         </div>
+        <button class="revoir" type="button" hidden>Revoir la scène</button>
       </div>
     </article>
 
     <!-- 7 -->
     <article class="situation">
       <h2>7. Du racisme pendant une partie en ligne</h2>
-      <div class="scene">
-        <div class="tel discord" aria-hidden="true"><div class="ecran">
+      <div class="histoire">
+        <div class="cote lui">
+          <p class="nom-tel">Son téléphone</p>
+          <div class="tel discord" aria-hidden="true"><div class="ecran">
           <div class="barre"><div># partie-du-soir<small>Discord</small></div></div>
           <div class="fil">
             <span class="jour">Aujourd'hui à 21:35</span>
@@ -277,34 +310,37 @@
             <div class="com"><i style="background:#ED4245"></i><div><b>Kr4ken</b><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
           </div>
         </div></div>
-        <div class="etapes">
-          <div class="etape">
-            <h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
-            <p>Pendant une partie entre amis, un joueur inconnu se met à insulter votre fils à cause de ses origines, dans le salon de discussion Discord.</p>
-          </div>
-          <div class="etape">
-            <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
-            <p>Les propos racistes sont masqués dans la discussion. Votre fils peut continuer à jouer avec ses amis sans recevoir cette haine.</p>
-          </div>
-          <div class="etape alerte">
-            <h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+        </div>
+        <div class="recit">
+          <div class="vol" aria-hidden="true"><svg viewBox="0 0 320 96"><path class="trace" pathLength="1" d="M8 84 C 70 6, 240 2, 304 70"/><path class="pointe" d="M306 40 L 306 73 L 274 72"/></svg><img src="medaillon.png" alt="" width="144" height="144"></div>
+          <div class="temps t1"><h3><img class="picto" src="pictos/applis.webp" alt="" width="144" height="144">Ce qui arrive</h3>
+            <p>Pendant une partie entre amis, un joueur inconnu se met à insulter votre fils à cause de ses origines, dans le salon de discussion Discord.</p></div>
+          <div class="temps t2"><h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Ce que fait Cocorico</h3>
+            <p>Les propos racistes sont masqués dans la discussion. Votre fils peut continuer à jouer avec ses amis sans recevoir cette haine.</p></div>
+          <div class="temps t3"><h3><img class="picto" src="pictos/alertes.webp" alt="" width="144" height="144">Ce que vous recevez</h3>
+            <p class="petit">Vous pouvez lui en parler, l'aider à bloquer ce joueur et à le signaler sur Discord.</p></div>
+        </div>
+        <div class="cote vous">
+          <p class="nom-tel">Votre téléphone</p>
+          <div class="tel verrou"><div class="ecran">
+            <p class="heure" aria-hidden="true">21:35</p>
             <div class="notif">
               <strong><img class="picto" src="pictos/arret.webp" alt="" width="144" height="144">Cocorico a protégé votre enfant ou ado</strong>
               <span>Un message grave a été masqué. Prenez un moment pour en parler ensemble, dès que possible. Pour voir les détails, ouvrez Cocorico sur son téléphone avec votre code.</span>
             </div>
-            <p class="petit">Vous pouvez lui en parler, l'aider à bloquer ce joueur et à le signaler sur Discord.</p>
-          </div>
+          </div></div>
         </div>
+        <button class="revoir" type="button" hidden>Revoir la scène</button>
       </div>
     </article>
 
     <div class="encadre">
-      <strong>Bon à savoir.</strong> Cocorico lit les <strong>textes</strong> affichés dans les applis que vous choisissez : il ne voit ni les photos,
-      ni les vidéos, ni les messages vocaux. Il ne remplace pas le dialogue : il vous aide à savoir quand il est temps de parler.
-      Les exemples ci-dessus sont des mises en situation : les conversations, les prénoms, les heures et les nombres sont inventés.
+      <strong>Bon à savoir.</strong> Cocorico lit les <strong>textes</strong> affichés dans les applis que vous choisissez : il ne voit ni les photos,
+      ni les vidéos, ni les messages vocaux. Il ne remplace pas le dialogue : il vous aide à savoir quand il est temps de parler.
+      Les exemples ci-dessus sont des mises en situation : les conversations, les prénoms, les heures et les nombres sont inventés.
     </div>
 
-    <h2 id="parents">Pour les parents : repérer et réagir</h2>
+    <h2 id="parents">Pour les parents : repérer et réagir</h2>
     <div class="cartes parents">
       <div class="carte">
         <h3><img class="picto" src="pictos/oeil.webp" alt="" width="144" height="144">Les signes qui doivent alerter</h3>
@@ -320,13 +356,13 @@
         <ul>
           <li>Choisissez un moment calme, sans reproche.</li>
           <li>Écoutez avant de conseiller. Dites-lui que ce n'est pas sa faute.</li>
-          <li>Ne confisquez pas son téléphone pour le « protéger » : il risquerait de ne plus rien vous dire.</li>
+          <li>Ne confisquez pas son téléphone pour le « protéger » : il risquerait de ne plus rien vous dire.</li>
         </ul>
       </div>
       <div class="carte">
         <h3><img class="picto" src="pictos/bilan.webp" alt="" width="144" height="144">Agir</h3>
         <ul>
-          <li>Gardez des preuves : captures d'écran avec la date et le nom de l'auteur.</li>
+          <li>Gardez des preuves : captures d'écran avec la date et le nom de l'auteur.</li>
           <li>Bloquez et signalez l'auteur dans l'appli.</li>
           <li>Prévenez l'établissement scolaire si des élèves sont en cause.</li>
           <li>Appelez le <strong>3018</strong> : il conseille et peut faire supprimer des contenus.</li>
@@ -335,16 +371,16 @@
     </div>
 
     <div class="pour-vous" id="pour-vous">
-      <h3><img class="picto" src="pictos/moi.webp" alt="" width="144" height="144">Et pour vous ?</h3>
-      <p>Les adultes aussi reçoivent des messages blessants : commentaires haineux sous vos publications, insultes dans les avis
+      <h3><img class="picto" src="pictos/moi.webp" alt="" width="144" height="144">Et pour vous ?</h3>
+      <p>Les adultes aussi reçoivent des messages blessants : commentaires haineux sous vos publications, insultes dans les avis
         de votre commerce, messages d'un ex, harcèlement sur les réseaux…</p>
       <p>Cocorico peut s'installer sur <strong>votre propre téléphone</strong> : vous choisissez <strong>quand, et si</strong>, vous voulez
         voir les messages blessants. <a href="pour-vous.html">Découvrir Cocorico pour vous</a></p>
     </div>
 
     <div class="encadre aide">
-      <strong><img class="picto sos" src="pictos/sos.webp" alt="" width="144" height="144">Votre enfant ou votre ado est en danger ?</strong> Appelez le <strong>3018</strong> (harcèlement en ligne, gratuit et anonyme, 7j/7,
-      aussi sur <a href="https://www.3018.fr" rel="noopener">3018.fr</a>). En cas de danger immédiat : <strong>17</strong>.
+      <strong><img class="picto sos" src="pictos/sos.webp" alt="" width="144" height="144">Votre enfant ou votre ado est en danger ?</strong> Appelez le <strong>3018</strong> (harcèlement en ligne, gratuit et anonyme, 7j/7,
+      aussi sur <a href="https://www.3018.fr" rel="noopener">3018.fr</a>). En cas de danger immédiat : <strong>17</strong>.
     </div>
   </main>
 
@@ -353,5 +389,6 @@
     <a href="confidentialite.html">Confidentialité</a>
   </footer>
   <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.scene-video video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
+  <script src="histoires.js?v=2612085"></script>
 </body>
 </html>
