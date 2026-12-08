@@ -94,33 +94,29 @@
   </header>
 
   <main>
-    <h2>Ce que fait Cocorico</h2>
-    <div class="cartes">
-      <div class="carte">
-        <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Masque les messages blessants</h3>
-        <p>Insultes, menaces, incitations au suicide, propos racistes, sexistes ou homophobes, moqueries du physique, demandes de photos intimes : ils sont recouverts avant d'être lus.</p>
+    <!-- niveaux -->
+    <h2 id="niveaux">Trois niveaux, à vous de choisir</h2>
+    <p>Le niveau décide de ce que le bouclier arrête. Vous en changez quand vous voulez.</p>
+    <div class="niveaux">
+      <div class="choix-niveau" role="group" aria-label="Niveau de protection">
+        <button type="button" aria-pressed="false"><b>1</b><strong>Insultes graves seulement</strong><span>Menaces, racisme, sexisme, homophobie, photos intimes</span></button>
+        <button type="button" aria-pressed="true"><b>2</b><strong>Insultes (conseillé)</strong><span>Le niveau 1, plus les insultes et les moqueries du physique</span></button>
+        <button type="button" aria-pressed="false"><b>3</b><strong>Tout ce qui est grossier</strong><span>Le niveau 2, plus les gros mots, même sans méchanceté</span></button>
       </div>
-      <div class="carte">
-        <h3><img class="picto" src="pictos/ecrire.webp" alt="" width="144" height="144">Dans les applis des ados</h3>
-        <p>SMS, WhatsApp, Instagram, TikTok, Snapchat, Discord, Messenger, YouTube, Telegram… et les aperçus de notifications.</p>
+      <div class="passage" aria-hidden="true">
+        <div class="fond-tel"></div>
+        <div class="ecu"><img src="bouclier.png" alt=""></div>
+        <div class="rang bloque" data-niveau="1"><span class="type">Menace</span><div class="envoi"><span class="clair flou"><i></i><i></i></span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+        <div class="rang bloque" data-niveau="1"><span class="type">Propos raciste</span><div class="envoi"><span class="clair flou"><i></i><i></i></span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+        <div class="rang bloque" data-niveau="2"><span class="type">Insulte</span><div class="envoi"><span class="clair">T'es trop nul</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+        <div class="rang bloque" data-niveau="2"><span class="type">Moquerie du physique</span><div class="envoi"><span class="clair">T'es trop moche</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+        <div class="rang" data-niveau="3"><span class="type">Gros mot</span><div class="envoi"><span class="clair">Merde, j'ai raté le bus</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+        <div class="rang" data-niveau="9"><span class="type">Message normal</span><div class="envoi"><span class="clair">On se voit samedi ?</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
       </div>
-      <div class="carte">
-        <h3><img class="picto" src="pictos/mots.webp" alt="" width="144" height="144">Comprend leur langage</h3>
-        <p>Fautes d'orthographe, abréviations (fdp, ntm, tg…), verlan, anglais, emojis utilisés comme insultes, mots déguisés (c0nn4rd).</p>
-      </div>
-      <div class="carte">
-        <h3><img class="picto" src="pictos/cloche.webp" alt="" width="144" height="144">Le parent est prévenu</h3>
-        <p>Alerte immédiate pour les messages graves, bilan du soir pour le reste. Les alertes sont discrètes : les détails se lisent sur le téléphone protégé, avec votre code. <a href="#sans-alertes" onclick="document.getElementById('sans-alertes').open = true">Pas encore disponible dans certains pays.</a></p>
-      </div>
-      <div class="carte">
-        <h3><img class="picto" src="pictos/code.webp" alt="" width="144" height="144">Difficile à contourner</h3>
-        <p>Code parent, réglages du téléphone protégés, désinstallation bloquée, alerte si la protection est coupée.</p>
-      </div>
-      <div class="carte">
-        <h3><img class="picto" src="pictos/confid.webp" alt="" width="144" height="144">Respecte la vie privée</h3>
-        <p>Les messages sont comparés sur le téléphone. Leur texte n'est jamais enregistré ni envoyé. Pas de publicité, pas de traceur, pas d'intelligence artificielle.</p>
-      </div>
+      <p class="compte-niveau" aria-live="polite" data-modele="Niveau {n} : {m} messages masqués sur {t}.">Niveau 2 : 4 messages masqués sur 6.</p>
     </div>
+    <script src="niveaux.js?v=2612101"></script>
+    <!-- /niveaux -->
 
     <!-- prix -->
     <div class="faq" id="prix" style="margin-top:18px">
@@ -165,29 +161,33 @@
     </div>
     <!-- /prix -->
 
-    <!-- niveaux -->
-    <h2 id="niveaux">Trois niveaux, à vous de choisir</h2>
-    <p>Le niveau décide de ce que le bouclier arrête. Vous en changez quand vous voulez.</p>
-    <div class="niveaux">
-      <div class="choix-niveau" role="group" aria-label="Niveau de protection">
-        <button type="button" aria-pressed="false"><b>1</b><strong>Insultes graves seulement</strong><span>Menaces, racisme, sexisme, homophobie, photos intimes</span></button>
-        <button type="button" aria-pressed="true"><b>2</b><strong>Insultes (conseillé)</strong><span>Le niveau 1, plus les insultes et les moqueries du physique</span></button>
-        <button type="button" aria-pressed="false"><b>3</b><strong>Tout ce qui est grossier</strong><span>Le niveau 2, plus les gros mots, même sans méchanceté</span></button>
+    <h2>Ce que fait Cocorico</h2>
+    <div class="cartes">
+      <div class="carte">
+        <h3><img class="picto" src="pictos/bouclier.webp" alt="" width="144" height="144">Masque les messages blessants</h3>
+        <p>Insultes, menaces, incitations au suicide, propos racistes, sexistes ou homophobes, moqueries du physique, demandes de photos intimes : ils sont recouverts avant d'être lus.</p>
       </div>
-      <div class="passage" aria-hidden="true">
-        <div class="fond-tel"></div>
-        <div class="ecu"><img src="bouclier.png" alt=""></div>
-        <div class="rang bloque" data-niveau="1"><span class="type">Menace</span><div class="envoi"><span class="clair flou"><i></i><i></i></span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-        <div class="rang bloque" data-niveau="1"><span class="type">Propos raciste</span><div class="envoi"><span class="clair flou"><i></i><i></i></span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-        <div class="rang bloque" data-niveau="2"><span class="type">Insulte</span><div class="envoi"><span class="clair">T'es trop nul</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-        <div class="rang bloque" data-niveau="2"><span class="type">Moquerie du physique</span><div class="envoi"><span class="clair">T'es trop moche</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-        <div class="rang" data-niveau="3"><span class="type">Gros mot</span><div class="envoi"><span class="clair">Merde, j'ai raté le bus</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
-        <div class="rang" data-niveau="9"><span class="type">Message normal</span><div class="envoi"><span class="clair">On se voit samedi ?</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
+      <div class="carte">
+        <h3><img class="picto" src="pictos/ecrire.webp" alt="" width="144" height="144">Dans les applis des ados</h3>
+        <p>SMS, WhatsApp, Instagram, TikTok, Snapchat, Discord, Messenger, YouTube, Telegram… et les aperçus de notifications.</p>
       </div>
-      <p class="compte-niveau" aria-live="polite" data-modele="Niveau {n} : {m} messages masqués sur {t}.">Niveau 2 : 4 messages masqués sur 6.</p>
+      <div class="carte">
+        <h3><img class="picto" src="pictos/mots.webp" alt="" width="144" height="144">Comprend leur langage</h3>
+        <p>Fautes d'orthographe, abréviations (fdp, ntm, tg…), verlan, anglais, emojis utilisés comme insultes, mots déguisés (c0nn4rd).</p>
+      </div>
+      <div class="carte">
+        <h3><img class="picto" src="pictos/cloche.webp" alt="" width="144" height="144">Le parent est prévenu</h3>
+        <p>Alerte immédiate pour les messages graves, bilan du soir pour le reste. Les alertes sont discrètes : les détails se lisent sur le téléphone protégé, avec votre code. <a href="#sans-alertes" onclick="document.getElementById('sans-alertes').open = true">Pas encore disponible dans certains pays.</a></p>
+      </div>
+      <div class="carte">
+        <h3><img class="picto" src="pictos/code.webp" alt="" width="144" height="144">Difficile à contourner</h3>
+        <p>Code parent, réglages du téléphone protégés, désinstallation bloquée, alerte si la protection est coupée.</p>
+      </div>
+      <div class="carte">
+        <h3><img class="picto" src="pictos/confid.webp" alt="" width="144" height="144">Respecte la vie privée</h3>
+        <p>Les messages sont comparés sur le téléphone. Leur texte n'est jamais enregistré ni envoyé. Pas de publicité, pas de traceur, pas d'intelligence artificielle.</p>
+      </div>
     </div>
-    <script src="niveaux.js?v=2612101"></script>
-    <!-- /niveaux -->
 
     <figure class="scene-video">
       <video src="scene_garcon.mp4?v=2612045" poster="scene_garcon.jpg?v=2612045" autoplay muted loop playsinline preload="auto"
