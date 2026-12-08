@@ -1,16 +1,17 @@
 /* Les trois niveaux : les messages arrivent, traversent le bouclier, et le niveau décide de ce qui est masqué */
 .niveaux { margin: 22px 0 0; }
 .choix-niveau { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.choix-niveau button { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; text-align: start; font: inherit; color: inherit; background: #fff; border: 2px solid var(--pale); border-radius: 20px; padding: 14px 16px; cursor: pointer; transition: background .3s, color .3s, border-color .3s, translate .3s; }
+.choix-niveau button { display: grid; align-content: center; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; text-align: start; font: inherit; color: inherit; background: #fff; border: 2px solid var(--pale); border-radius: 20px; padding: 14px 16px; cursor: pointer; transition: background .3s, color .3s, border-color .3s, translate .3s; }
 .choix-niveau b { grid-row: 1 / span 2; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--pale); color: var(--bleu-nuit); font-size: 1.5rem; line-height: 1; transition: background .3s; }
 .choix-niveau strong { color: var(--bleu-nuit); line-height: 1.2; transition: color .3s; } .choix-niveau span { font-size: .9rem; line-height: 1.35; text-wrap: balance; }
 .choix-niveau button:hover { border-color: var(--bleu); } .choix-niveau button:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 .choix-niveau [aria-pressed="true"] { background: var(--bleu); border-color: var(--bleu); color: #fff; translate: 0 -4px; box-shadow: inset 0 -4px 0 var(--or), 0 12px 22px -8px rgba(0,12,90,.4); }
 .choix-niveau [aria-pressed="true"] strong { color: #fff; } .choix-niveau [aria-pressed="true"] b { background: #fff; }
 .passage { --h: 62px; position: relative; display: grid; grid-template-columns: 210px 1fr 300px; max-width: 900px; margin: 34px auto 0; padding: 62px 0 30px; overflow: clip; overflow-clip-margin: 60px; }
-.passage .fond-tel { position: absolute; right: 0; top: 0; bottom: 0; width: 300px; border-radius: 40px; border: 9px solid #0B1430; background: #F3F6FD; box-sizing: border-box; box-shadow: 0 34px 50px -18px rgba(0,12,90,.42), 0 0 0 2px #E9BD62; }
+.passage .fond-tel { position: absolute; inset-inline-end: 0; top: 0; bottom: 0; width: 300px; border-radius: 40px; border: 9px solid #0B1430; background: #F3F6FD; box-sizing: border-box; box-shadow: 0 34px 50px -18px rgba(0,12,90,.42), 0 0 0 2px #E9BD62; }
 .passage .fond-tel::before { content: ""; position: absolute; top: 11px; left: 50%; width: 68px; height: 11px; margin-left: -34px; border-radius: 9px; background: #0B1430; }
-.ecu { position: absolute; z-index: 3; left: calc(210px + (100% - 510px) / 2); top: 50%; width: 190px; translate: -50% -50%; scale: var(--e, .86); transition: scale .6s cubic-bezier(.2,1.7,.4,1); filter: drop-shadow(0 18px 18px rgba(0,12,90,.32)); pointer-events: none; }
+.ecu { position: absolute; z-index: 3; inset-inline-start: calc(210px + (100% - 510px) / 2); top: 50%; width: 190px; translate: -50% -50%; scale: var(--e, .86); transition: scale .6s cubic-bezier(.2,1.7,.4,1); filter: drop-shadow(0 18px 18px rgba(0,12,90,.32)); pointer-events: none; }
+[dir="rtl"] .ecu { translate: 50% -50%; }
 .ecu img { display: block; width: 100%; height: auto; }
 .rang { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; height: var(--h); }
 .rang .type { font-weight: 700; color: var(--bleu-nuit); text-align: end; padding-inline-end: 6px; line-height: 1.2; transition: color .3s; }
@@ -25,7 +26,8 @@
   .choix-niveau { grid-template-columns: 1fr; gap: 9px; } .choix-niveau button { padding: 10px 14px; } .choix-niveau [aria-pressed="true"] { translate: none; }
   .passage { --h: 76px; display: block; width: 290px; margin-top: 20px; padding: 182px 0 22px; overflow: visible; }
   .passage .fond-tel { width: 100%; top: 132px; }
-  .ecu { left: 50%; top: 0; width: 140px; translate: -50% 0; }
-  .rang { display: block; } .rang .type { text-align: start; font-size: .8rem; padding: 0 0 2px 26px; } .rang .envoi { margin-inline: 24px 14px; }
+  .ecu, [dir="rtl"] .ecu { inset-inline: auto; left: 50%; top: 0; width: 140px; translate: -50% 0; }
+  .rang { display: block; } .rang .type { text-align: start; font-size: .8rem; padding: 0 0 2px; padding-inline-start: 26px; } .rang .envoi { margin-inline: 24px 14px; }
 }
 .rang .type { position: relative; z-index: 2; }
+.rang .type { text-wrap: balance; }

@@ -113,3 +113,6 @@ main .messager h2 { display: block; width: auto; margin: 0 0 6px; padding: 0; fo
 }
 @media (max-width: 720px) { .entete .titres { translate: none; } .entete .entete-video { translate: 0 calc(var(--sy, 0) * -.12px); } } /* rien ne passe sur le titre */
 @media (max-width: 720px) { .messager { --monte: -.04px; } }
+
+/* Après la dernière situation : lien vers les trois niveaux, à l'accueil */
+.vers-niveaux { text-align: center; text-wrap: balance; font-size: 1.15rem; margin: 44px auto 36px; }

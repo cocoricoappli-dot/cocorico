@@ -7,9 +7,9 @@
   <meta name="description" content="Cocorico protège aussi les adultes : commentaires haineux, messages d'un ex, insultes de clients. Les messages blessants sont masqués sur votre téléphone, vous choisissez quand, et si, vous les lisez.">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
   <link rel="stylesheet" href="style.css?v=2612088">
-  <link rel="stylesheet" href="histoires.css?v=2612096">
+  <link rel="stylesheet" href="histoires.css?v=2612101">
   <link rel="stylesheet" href="adultes.css?v=2612096">
-  <link rel="stylesheet" href="niveaux.css?v=2612099">
+  <link rel="stylesheet" href="niveaux.css?v=2612101">
 </head>
 <body>
   <header>
@@ -175,7 +175,7 @@
           <div class="rang" data-niveau="3"><span class="type">Gros mot</span><div class="envoi"><span class="clair">Merde, j'ai raté le bus</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
           <div class="rang" data-niveau="9"><span class="type">Message normal</span><div class="envoi"><span class="clair">On se voit samedi ?</span><div class="masque"><img src="medaillon.png" alt=""><span>Message<br>masqué</span></div></div></div>
       </div>
-      <p class="compte-niveau" aria-live="polite">Niveau 2 : 4 messages masqués sur 6.</p>
+      <p class="compte-niveau" aria-live="polite" data-modele="Niveau {n} : {m} messages masqués sur {t}.">Niveau 2 : 4 messages masqués sur 6.</p>
     </div>
 
     <h2>Ce que vous y gagnez</h2>
@@ -218,7 +218,7 @@
     <a href="confidentialite.html">Confidentialité</a>
   </footer>
   <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.scene-video video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; });</script>
-  <script src="niveaux.js?v=2612100"></script>
+  <script src="niveaux.js?v=2612101"></script>
   <script src="adultes.js?v=2612097"></script>
   <script src="histoires.js?v=2612096"></script>
 </body>
