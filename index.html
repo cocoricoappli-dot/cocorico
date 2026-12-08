@@ -18,42 +18,77 @@
   <link rel="alternate" hreflang="ko" href="https://applicocorico.com/ko/">
   <link rel="alternate" hreflang="x-default" href="https://applicocorico.com/">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
-  <link rel="stylesheet" href="style.css?v=2612083">
+  <link rel="stylesheet" href="style.css?v=2612084">
 </head>
 <body>
-  <header>
+  <header class="h-accueil">
+    <div class="ciel"><i></i></div>
     <div class="bande"><span></span><span></span><span></span></div>
-    <nav class="langues" aria-label="Choisissez votre langue">
-      <a href="./" lang="fr" hreflang="fr" title="Français" aria-current="page"><img src="drapeaux/fr.svg?v=2612083" alt="Français" width="36" height="24"></a>
-      <a href="https://applicocorico.com/en/" lang="en" hreflang="en" title="English"><img src="drapeaux/gb.svg?v=2612083" alt="English" width="36" height="24"></a>
-      <a href="https://applicocorico.com/es/" lang="es" hreflang="es" title="Español"><img src="drapeaux/es.svg?v=2612083" alt="Español" width="36" height="24"></a>
-      <a href="https://applicocorico.com/pt/" lang="pt" hreflang="pt" title="Português"><img src="drapeaux/pt.svg?v=2612083" alt="Português" width="36" height="24"></a>
-      <a href="https://applicocorico.com/de/" lang="de" hreflang="de" title="Deutsch"><img src="drapeaux/de.svg?v=2612083" alt="Deutsch" width="36" height="24"></a>
-      <a href="https://applicocorico.com/it/" lang="it" hreflang="it" title="Italiano"><img src="drapeaux/it.svg?v=2612083" alt="Italiano" width="36" height="24"></a>
-      <a href="https://applicocorico.com/ru/" lang="ru" hreflang="ru" title="Русский"><img src="drapeaux/ru.svg?v=2612083" alt="Русский" width="36" height="24"></a>
-      <a href="https://applicocorico.com/ar/" lang="ar" hreflang="ar" title="العربية"><img src="drapeaux/ligue-arabe.svg?v=2612083" alt="العربية" width="36" height="24"></a>
-      <a href="https://applicocorico.com/he/" lang="he" hreflang="he" title="עברית"><img src="drapeaux/il.svg?v=2612083" alt="עברית" width="36" height="24"></a>
-      <a href="https://applicocorico.com/ja/" lang="ja" hreflang="ja" title="日本語"><img src="drapeaux/jp.svg?v=2612083" alt="日本語" width="36" height="24"></a>
-      <a href="https://applicocorico.com/ko/" lang="ko" hreflang="ko" title="한국어"><img src="drapeaux/kr.svg?v=2612083" alt="한국어" width="36" height="24"></a>
+    <nav class="choix-langue" aria-label="Choisissez votre langue">
+      <details>
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.2 5 13.2 0 18.4M12 2.8c-5 5.2-5 13.2 0 18.4"/></svg><img src="drapeaux/fr.svg?v=2612084" alt="" width="30" height="20">Français<svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></summary>
+        <div class="liste-langues">
+          <a href="./" lang="fr" hreflang="fr" aria-current="page"><img src="drapeaux/fr.svg?v=2612084" alt="" width="30" height="20"><bdi>Français</bdi></a>
+          <a href="https://applicocorico.com/en/" lang="en" hreflang="en"><img src="drapeaux/gb.svg?v=2612084" alt="" width="30" height="20"><bdi>English</bdi></a>
+          <a href="https://applicocorico.com/es/" lang="es" hreflang="es"><img src="drapeaux/es.svg?v=2612084" alt="" width="30" height="20"><bdi>Español</bdi></a>
+          <a href="https://applicocorico.com/pt/" lang="pt" hreflang="pt"><img src="drapeaux/pt.svg?v=2612084" alt="" width="30" height="20"><bdi>Português</bdi></a>
+          <a href="https://applicocorico.com/de/" lang="de" hreflang="de"><img src="drapeaux/de.svg?v=2612084" alt="" width="30" height="20"><bdi>Deutsch</bdi></a>
+          <a href="https://applicocorico.com/it/" lang="it" hreflang="it"><img src="drapeaux/it.svg?v=2612084" alt="" width="30" height="20"><bdi>Italiano</bdi></a>
+          <a href="https://applicocorico.com/ru/" lang="ru" hreflang="ru"><img src="drapeaux/ru.svg?v=2612084" alt="" width="30" height="20"><bdi>Русский</bdi></a>
+          <a href="https://applicocorico.com/ar/" lang="ar" hreflang="ar"><img src="drapeaux/ligue-arabe.svg?v=2612084" alt="" width="30" height="20"><bdi>العربية</bdi></a>
+          <a href="https://applicocorico.com/he/" lang="he" hreflang="he"><img src="drapeaux/il.svg?v=2612084" alt="" width="30" height="20"><bdi>עברית</bdi></a>
+          <a href="https://applicocorico.com/ja/" lang="ja" hreflang="ja"><img src="drapeaux/jp.svg?v=2612084" alt="" width="30" height="20"><bdi>日本語</bdi></a>
+          <a href="https://applicocorico.com/ko/" lang="ko" hreflang="ko"><img src="drapeaux/kr.svg?v=2612084" alt="" width="30" height="20"><bdi>한국어</bdi></a>
+        </div>
+      </details>
     </nav>
     <nav class="menu">
       <a href="./" aria-current="page">Accueil</a><a href="exemples.html">Exemples</a><a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a><a href="faq.html">Questions fréquentes</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a>
     </nav>
-    <div class="entete">
-      <figure class="entete-video accueil">
-        <video src="coq_accueil.webm?v=2612083" poster="coq_accueil_affiche.webp?v=2612083" data-repli="coq_accueil_tr.webp?v=2612083"
-          width="700" height="608" autoplay muted loop playsinline preload="auto"
-          aria-label="Le coq de Cocorico, avec son casque, sa cape et son bouclier, fier et souriant"></video>
+    <div class="accueil-grille">
+      <div class="titres">
+        <div class="tete">
+          <h1>COCORICO</h1>
+          <p class="slogan">La haine reste dehors.</p>
+        </div>
+        <div class="suite">
+          <p>L'application de contrôle parental qui masque les messages blessants reçus par votre enfant ou votre ado, directement sur son téléphone.</p>
+          <span class="bouton inactif">Bientôt sur Google Play</span>
+          <p class="petit-prix">Premier mois offert, puis 3,59 € par mois ou 35,90 € par an en France, soit 2,99 € par mois (2 mois offerts), par téléphone ou tablette Android. <a href="#prix">Prix dans chaque pays</a></p>
+        </div>
+      </div>
+      <figure class="duo">
+        <figcaption class="cache">La même conversation sur deux téléphones. Sans Cocorico, l'enfant ou l'ado lit une moquerie. Avec Cocorico, ce message est masqué et les autres restent lisibles.</figcaption>
+        <div class="colonne sans" aria-hidden="true">
+          <p class="etiquette">Sans Cocorico</p>
+          <div class="mobile"><div class="vitre">
+            <div class="haut"><b>4B</b>La classe</div>
+            <div class="discu">
+              <div class="msg"><small>Sarah</small>Vous venez samedi ?</div>
+              <div class="msg toi">Oui ! J'ai trop hâte</div>
+              <div class="msg moqueur blesse"><small>Hugo</small>T'es trop moche, personne t'aime</div>
+              <div class="msg"><small>Sarah</small>Samedi 14 h, chez Léa</div>
+            </div>
+          </div></div>
+        </div>
+        <div class="vers" aria-hidden="true"><svg viewBox="0 0 150 80"><path class="trace" pathLength="1" d="M10 62 C 40 14, 92 8, 132 42"/><path class="pointe" d="M134 12 L 135 45 L 103 47"/></svg></div>
+        <div class="colonne avec" aria-hidden="true">
+          <p class="etiquette">Avec Cocorico</p>
+          <div class="mobile"><div class="vitre">
+            <div class="haut"><b>4B</b>La classe</div>
+            <div class="discu">
+              <div class="msg"><small>Sarah</small>Vous venez samedi ?</div>
+              <div class="msg toi">Oui ! J'ai trop hâte</div>
+              <div class="msg blesse couvert"><img src="medaillon.png" alt="" width="144" height="144"><span>Message<br>masqué</span></div>
+              <div class="msg"><small>Sarah</small>Samedi 14 h, chez Léa</div>
+            </div>
+          </div></div>
+        </div>
+        <div class="garde"><video src="coq_accueil.webm?v=2612083" poster="coq_accueil_affiche.webp?v=2612083" data-repli="coq_accueil_tr.webp?v=2612083"
+          width="700" height="608" autoplay muted loop playsinline preload="auto" aria-label="Le coq de Cocorico, avec son casque, sa cape et son bouclier, fier et souriant"></video></div>
       </figure>
       <script src="entete-video.js?v=2612050"></script>
-      <div class="titres">
-        <h1>COCORICO</h1>
-        <div class="trait"><span></span><span></span><span></span></div>
-        <p class="slogan">La haine reste dehors.</p>
-        <p>L'application de contrôle parental qui masque les messages blessants reçus par votre enfant ou votre ado, directement sur son téléphone.</p>
-        <span class="bouton inactif">Bientôt sur Google Play</span>
-        <p class="petit-prix">Premier mois offert, puis 3,59 € par mois ou 35,90 € par an en France, soit 2,99 € par mois (2 mois offerts), par téléphone ou tablette Android. <a href="#prix">Prix dans chaque pays</a></p>
-      </div>
+      <script src="accueil-scene.js?v=2612084"></script>
     </div>
   </header>
 
