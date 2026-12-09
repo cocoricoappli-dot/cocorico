@@ -1,5 +1,5 @@
 /* Bruits au clic, les mêmes que dans l'appli. Jamais de son sans un geste du visiteur.
-   clic : liens et choix de langue ; bouton : boutons et cartes ; page : ce qui se déplie (questions, pays). */
+   clic : liens ; bouton (petit clic) : boutons, cartes, choix de la langue et du pays ; page : ce qui se déplie (questions). */
 (function () {
   var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
   var VOLUME = .4, DONNEES = {
@@ -20,10 +20,12 @@
     prepare(); if (ctx.state !== 'running') ctx.resume();
     sons[n].then(function (b) { var s = ctx.createBufferSource(), g = ctx.createGain(); g.gain.value = VOLUME; s.buffer = b; s.connect(g); g.connect(ctx.destination); s.start(); }).catch(function () {});
   }
+  /* Choix du pays dans une liste (page Tarifs) : petit clic */
+  addEventListener("change", function (e) { if (e.target.matches && e.target.matches("select")) joue("bouton"); });
   addEventListener('pointerdown', prepare, { once: true, passive: true });
   addEventListener('click', function (e) {
     var x = e.target.closest && e.target.closest('summary, button, a[href]'); if (!x) return;
-    var n = x.matches('summary') ? (x.closest('.choix-langue') ? 'clic' : 'page') : x.matches('button, .bouton, .carte') ? 'bouton' : 'clic';
+    var n = x.closest(".choix-langue, .continent") ? "bouton" : x.matches("summary") ? "page" : x.matches("button, .bouton, .carte") ? "bouton" : "clic";
     joue(n);
     /* Lien vers une autre page du site : on laisse le temps au bruit de se faire entendre */
     if (!x.matches('a') || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || x.target || x.hasAttribute('download') || !/^https?:$/.test(x.protocol)) return;

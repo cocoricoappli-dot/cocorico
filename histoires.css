@@ -150,3 +150,6 @@ main .situation > h2 { margin-top: 0; }
   .messager details[open] { width: calc(100% + 104px); } .messager details[open] summary { width: calc(100% - 104px); }
 }
 @media (max-width: 350px) { main .situation > h2 { font-size: 1.32rem; } }
+/* Tous les téléphones des Exemples ont la taille de celui de Lucas (situation 1) : même hauteur d'écran, quel que soit le nombre de messages */
+.histoire .ecran { box-sizing: border-box; height: var(--h-ecran, 495px); min-height: 0; overflow: hidden; }
+.histoire .serre .fil { gap: 7px; } /* conversations un peu plus longues : messages resserrés pour tenir dans le même téléphone */
