@@ -422,3 +422,7 @@ header:has(.entete) { overflow: clip; } header:not(.h-accueil):has(.choix-langue
 @media (max-width: 720px) { .h-accueil { --coq: -.07px; --gauche: .03px; } .entete .titres { min-height: 0; } header:has(.entete) .entete { padding-bottom: 44px; } }
 /* Ordinateur : le coq est posé au bord bas du cadre bleu, son ombre touche le bord (44px = marge du bas, .03 = vide sous l'ombre dans la vidéo) */
 @media (min-width: 1181px) { .h-accueil { --bas: 0; } .accueil-grille .duo { align-self: stretch; } .garde { position: relative; align-self: flex-end; top: calc(44px + var(--w) * .034); } }
+/* Une phrase par ligne dans les textes courts (pages.pl) */
+.ph { display: block; text-wrap: balance; }
+@media (max-width: 1180px) { .accueil-grille { grid-template-columns: minmax(0, 1fr); } } /* rien ne dépasse de l'écran */
+html:lang(ja) :is(.ph, .titres p) { overflow-wrap: anywhere; } @media (max-width: 720px) { html:lang(ja) .titres p:not(.slogan) { word-break: normal; line-break: strict; } } @media (max-width: 350px) { html:lang(ja) .accueil-grille .titres .slogan { font-size: 1.08rem; } }
