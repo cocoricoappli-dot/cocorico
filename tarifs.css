@@ -48,3 +48,8 @@ main .formule h2 { display: block; width: auto; margin: 0; font-size: 1.3rem; } 
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000C6E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 22px center / 12px 8px; }
 .pays-prix select option { text-align: left; }
 [dir="rtl"] .pays-prix select { background-position: left 22px center; }
+.pays-prix[hidden] { display: none; }
+.devise-prix { margin-inline-start: 18px; }
+.devise-prix select { max-width: 230px; }
+.note-devise { font-size: .92em; opacity: .85; }
+@media (max-width: 720px) { .devise-prix { margin-inline-start: 0; } }

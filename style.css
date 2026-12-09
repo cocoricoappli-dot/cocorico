@@ -382,11 +382,7 @@ main h3:has(> .picto) { justify-content: center; }
 }
 @media (min-width: 900px) and (max-width: 1180px) { .h-accueil .menu { justify-content: flex-end; padding-inline-start: 190px; } }
 /* De droite à gauche : flèche, téléphones, cercles et coq en miroir */
-[dir="rtl"] .vers svg, [dir="rtl"] .garde :is(video, img) { transform: scaleX(-1); }
-[dir="rtl"] .sans .mobile { transform: rotate(4deg) rotateY(-13deg); }
-[dir="rtl"] .avec .mobile { transform: rotate(-2deg) rotateY(5deg); }
-[dir="rtl"] .sans .blesse { transform-origin: 100% 100%; }
-@media (min-width: 1181px) { [dir="rtl"] .ciel i { left: 34%; } }
+[dir="rtl"] .vers svg { transform: scaleX(-1); }
 @media (max-width: 600px) { html:is(:lang(ar), :lang(he), :lang(ja)) .menu { max-width: 310px; } } /* deux lignes équilibrées */
 .fil .bulle { text-wrap: balance; } /* jamais un mot seul en bas d'une bulle */
 
@@ -431,3 +427,8 @@ html:lang(ja) :is(.ph, .titres p) { overflow-wrap: anywhere; } @media (max-width
 @media (min-width: 900px) and (max-width: 1000px) { .h-accueil .menu a { font-size: .87rem; padding-inline: 8px; } }
 @media (max-width: 600px) { .menu a[aria-current="page"] .etire { max-width: 0; opacity: 0; } } @media (max-width: 350px) { .menu { padding-inline: 2px; gap: 2px 0; } .menu a { font-size: .75rem; padding: 7px 5px; } }
 @media (max-width: 350px) { main .cartes { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pages de droite à gauche (hébreu, arabe) : la mise en page et les images restent à la même place qu'en français ; seuls les textes se lisent de droite à gauche. */
+[dir="rtl"] body { direction: ltr; }
+[dir="rtl"] :is(p, h1, h2, h3, h4, h5, li, dt, dd, summary, label, td, th, caption, figcaption, blockquote, nav, .bulle, .slogan) { direction: rtl; }
+[dir="rtl"] :is(.faq, .groupe-faq, .encadre, .politique) { direction: rtl; }

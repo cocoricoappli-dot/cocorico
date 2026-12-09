@@ -34,14 +34,14 @@
   function question() { page('question'); }
   q.querySelector('.non').addEventListener('click', async function () {
     var avant = perdus; perdus = Math.max(0, perdus - 1);
-    phrase.textContent = avant === 0 ? "Bien joué, tu t'es protégé.\nTon cœur est entier." : "Bien joué, tu t'es protégé.\nUn morceau de ton cœur revient.";
+    var T = document.body.dataset; phrase.textContent = avant === 0 ? (T.entier || "Bien joué, tu t'es protégé.\nTon cœur est entier.") : (T.morceau || "Bien joué, tu t'es protégé.\nUn morceau de ton cœur revient.");
     page('coeur'); montre(avant);
     if (avant) { await dans(200); var m = morceaux[ordre[perdus]]; m.className = 'morceau revient'; await dans(calme ? 0 : 750); montre(perdus); }
     bat(); await dans(2600); question();
   });
   q.querySelector('.oui').addEventListener('click', async function () {
     var avant = perdus; perdus = Math.min(6, perdus + 1);
-    phrase.textContent = 'Aïe… ce message fait du mal.'; page('coeur'); montre(avant);
+    phrase.textContent = document.body.dataset.aie || 'Aïe… ce message fait du mal.'; page('coeur'); montre(avant);
     tel.classList.remove('rougit'); void tel.offsetWidth; tel.classList.add('rougit');
     await dans(250);
     if (avant < 6) {
@@ -50,9 +50,9 @@
       bat(); m.classList.add('chute'); await dans(calme ? 0 : 1050); montre(perdus);
     }
     await dans(1100);
-    if (perdus === 6) { phrase.textContent = "Ton cœur a perdu tous ses morceaux aujourd'hui.\nPrends soin de toi."; await dans(3200); }
+    if (perdus === 6) { phrase.textContent = document.body.dataset.vide || "Ton cœur a perdu tous ses morceaux aujourd'hui.\nPrends soin de toi."; await dans(3200); }
     page('message');
-    for (var s = 8; s > 0; s--) { q.querySelector('.compte').textContent = 'Fermeture dans ' + s + ' s'; await dans(1000); }
+    for (var s = 8; s > 0; s--) { q.querySelector('.compte').textContent = (document.body.dataset.fermeture || 'Fermeture dans {s} s').replace('{s}', s); await dans(1000); }
     question();
   });
   montre(0); question();

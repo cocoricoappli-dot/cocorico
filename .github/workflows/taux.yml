@@ -1,0 +1,32 @@
+# Chaque lundi, met à jour taux.json (taux de change de la semaine, base euro) pour le menu « Devise » de la page Tarifs.
+# Les visiteurs ne contactent aucun autre site : la page lit ce fichier, posé sur le site lui-même.
+name: Taux de change
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  taux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger les taux
+        run: |
+          curl -sf https://open.er-api.com/v6/latest/EUR -o reponse.json
+          python3 - <<'PY'
+          import json, datetime
+          j = json.load(open("reponse.json"))
+          assert j["result"] == "success" and len(j["rates"]) > 100
+          d = datetime.datetime.fromtimestamp(j["time_last_update_unix"], datetime.timezone.utc).strftime("%Y-%m-%d")
+          json.dump({"base": "EUR", "date": d, "source": "open.er-api.com", "taux": j["rates"]}, open("taux.json", "w"), sort_keys=True, separators=(",", ":"))
+          open("taux.json", "a").write("\n")
+          PY
+          rm reponse.json
+      - name: Enregistrer
+        run: |
+          git config user.name "Cocorico (taux)"
+          git config user.email "actions@users.noreply.github.com"
+          git add taux.json
+          git diff --cached --quiet || (git commit -m "Taux de change de la semaine" && git push)
