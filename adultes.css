@@ -49,7 +49,7 @@ main .dire p { margin: 0; text-align: start; }
 .essaie { display: inline-block; text-wrap: balance; margin-top: 10px; font-weight: 700; color: var(--bleu-nuit); }
 
 /* Qui en reçoit : quatre cartes et la scène, sans grand vide */
-@media (min-width: 900px) { .cartes.recoivent { grid-template-columns: 1fr 1fr 1.45fr; } .cartes.recoivent .scene-video { grid-column: 3; grid-row: 1 / span 2; } }
+@media (min-width: 900px) { .cartes.recoivent { grid-template-columns: repeat(4, 1fr); } .cartes.recoivent .scene-video { grid-column: 1 / -1; width: 100%; max-width: 720px; justify-self: center; margin-top: 6px; } }
 @media (max-width: 1000px) {
   .histoire.choix { --L: min(480px, 100vw - 32px); gap: 16px; }
   .dire { display: contents; } main .dire p { text-align: center; } .dire .avant { order: 1; } .bascule { order: 2; margin: 4px 0; } .choix .cote { order: 3; } .dire > .deux { order: 4; }
