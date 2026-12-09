@@ -1,0 +1,45 @@
+/* Page Tarifs : le coq est posé sur la première formule et descend derrière elle quand on fait défiler */
+.h-tarifs { --cale: 120px; }
+.h-tarifs .entete { padding-bottom: var(--cale); align-items: flex-end; }
+.h-tarifs .entete .titres { align-self: center; padding-bottom: 60px; }
+.h-tarifs .entete .entete-video { margin-bottom: -12px; translate: calc(var(--mx, 0) * -10px) calc(var(--sy, 0) * .3px); }
+.pays-prix { display: inline-flex; align-items: center; gap: 12px; margin-top: 12px; font-weight: 600; }
+.pays-prix select { font: inherit; color: var(--bleu-nuit); background: #fff; border: 0; border-radius: 24px; padding: 10px 16px; max-width: 250px; min-height: 46px; box-shadow: inset 0 -3px 0 var(--or); cursor: pointer; }
+.pays-prix select:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+.formules { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.12fr; gap: 26px; max-width: 860px; margin: calc(-120px - var(--haut-main, 32px)) auto 0; align-items: start; }
+.formule { position: relative; background: #fff; border: 2px solid var(--pale); border-radius: 30px; padding: 30px 22px 24px; text-align: center; box-shadow: var(--ombre-haute); }
+.formule.mois { translate: 0 calc(var(--sy, 0) * -.03px); }
+.formule.an { border: 3px solid var(--or); padding: 44px 22px 34px; margin-top: -34px; translate: 0 calc(var(--sy, 0) * -.085px); }
+main .formule h2 { display: block; width: auto; margin: 0; font-size: 1.3rem; } main .formule h2::after { display: none; }
+.montant { font-size: 3.7rem; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; color: var(--bleu-nuit); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.formule.an .montant { font-size: 4.3rem; color: var(--bleu); } .montant.long, .formule.an .montant.long { font-size: 2.7rem; line-height: 1.6; }
+.rythme { font-weight: 600; } .formule p { margin: 12px 0 0; }
+.cadeau { position: absolute; inset-inline: 0; top: -21px; width: max-content; margin-inline: auto; padding: 6px 22px; border-radius: 22px; color: #fff; background: var(--rouge-trait); border: 2px solid var(--or); }
+.sous-formules { text-align: center; margin: 26px 0 0; } .sous-formules p { margin: 0 0 12px; } .sous-formules .bouton { margin: 4px 0 0; }
+
+.compris, .deroule { position: relative; background: #fff; border: 2px solid var(--pale); border-radius: 30px; box-shadow: var(--ombre); padding: 30px 34px 34px; }
+.compris { margin: 100px 0 0; padding-top: 74px; } main :is(.compris, .deroule) h2 { margin-top: 0; }
+.ecu-compris { position: absolute; top: -62px; inset-inline: 0; margin-inline: auto; width: 124px; height: auto; filter: drop-shadow(0 14px 14px rgba(0,12,90,.28)); }
+.ecu-compris.flotte { translate: 0 calc(var(--p, 0) * 26px); }
+.compris ul { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 18px; }
+.compris li { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; text-wrap: balance; font-weight: 600; color: var(--bleu-nuit); margin: 0; } .compris .picto { width: 54px; height: 54px; margin: 0; }
+.deroule { margin-top: 30px; }
+.deroule ol { list-style: none; counter-reset: e; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.deroule li { counter-increment: e; position: relative; text-align: center; margin: 0; }
+.deroule li::before { content: counter(e); position: relative; z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 12px; border-radius: 50%; background: var(--bleu); color: #fff; font-weight: 800; font-size: 1.2rem; box-shadow: inset 0 -4px 0 var(--or), 0 0 0 8px #fff; }
+.deroule li + li::after { content: ""; position: absolute; top: 22px; inset-inline-start: calc(-50% - 13px); width: calc(100% + 26px); height: 3px; background: var(--or); opacity: .6; }
+.deroule h3 { margin: 0 0 6px; color: var(--bleu-nuit); } .deroule p { margin: 0; }
+
+@media (max-width: 720px) {
+  .h-tarifs .entete.entete { padding-bottom: 92px; } .h-tarifs .entete .titres { padding-bottom: 0; } .h-tarifs .entete .entete-video { margin-bottom: 0; translate: 0 calc(var(--sy, 0) * -.06px); }
+  .formules { grid-template-columns: minmax(0, 1fr); gap: 38px; max-width: 400px; margin-top: calc(-62px - var(--haut-main, 32px)); } .formule.mois, .formule.an { translate: none; margin: 0; } .formule { padding-block: 24px 20px; } .formule.an { padding-block: 36px 26px; }
+  .pays-prix { flex-direction: column; gap: 6px; }
+  .compris, .deroule { padding-inline: 16px; border-radius: 24px; } .compris { padding-top: 70px; } .compris ul { grid-template-columns: 1fr 1fr; gap: 20px 12px; } .compris li { font-size: .95rem; }
+  .deroule ol { grid-template-columns: minmax(0, 1fr); gap: 24px; } .deroule li + li::after { display: none; }
+}
+.sous-formules .bouton.inactif { background: var(--pale); color: var(--bleu-nuit); opacity: 1; }
+@media (min-width: 981px) { .h-tarifs .entete .entete-video { position: relative; inset-inline-start: 84px; } .h-tarifs .entete .titres { padding-inline-start: 50px; } }
+.pays-prix span { white-space: nowrap; } @media (min-width: 721px) and (max-width: 980px) { .pays-prix select { max-width: 200px; } }
+@media (max-width: 720px) { .montant, .formule.an .montant { font-size: clamp(2.7rem, 14vw, 3.6rem); } .montant.long, .formule.an .montant.long { font-size: 2.2rem; } .formule, .formule.an { padding-inline: 10px; } }
+@media (min-width: 721px) { .h-tarifs .entete .titres { translate: calc(var(--mx, 0) * 8px) calc(var(--sy, 0) * -.06px); } } /* le choix du pays reste dégagé */
