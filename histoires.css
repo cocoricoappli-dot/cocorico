@@ -45,8 +45,8 @@ main .temps h3:has(> .picto) { justify-content: start; margin-bottom: 2px; }
 .masque.brouille::before { content: ""; position: absolute; inset: 13px 16px; filter: blur(3px); background: linear-gradient(#59647A, #59647A) 0 0 / 100% 36% no-repeat, linear-gradient(#59647A, #59647A) 0 100% / 64% 36% no-repeat; }
 .masque.pose { animation: masque-pose .42s cubic-bezier(.2,1.7,.4,1); }
 .joue .vol .trace { stroke-dasharray: 1; stroke-dashoffset: 1; } .joue .vol .pointe, .joue .vol img { opacity: 0; }
-.envoie .vol .trace { animation: trace-vol 1s ease-in-out forwards; } .envoie .vol .pointe { animation: apparait .2s .9s forwards; }
-.envoie .vol img { animation: vole 1.05s ease-in-out forwards; }
+.envoie .vol .trace { animation: trace-vol .85s ease-in-out forwards; } .envoie .vol .pointe { animation: apparait .17s .77s forwards; }
+.envoie .vol img { animation: vole .9s ease-in-out forwards; }
 .joue .verrou .ecran { filter: brightness(.42) saturate(.7); transition: filter .35s; } .joue .verrou.allume .ecran { filter: none; }
 .verrou.allume { animation: vibre .4s linear; }
 .joue .notif.arrive { animation: descend .5s cubic-bezier(.2,1.3,.4,1) backwards; }

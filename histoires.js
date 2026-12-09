@@ -1,7 +1,8 @@
 /* Joue chaque situation quand elle arrive à l'écran, une seule fois. « Revoir la scène » la rejoue. */
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  function dans(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  var VITESSE = .85; /* scènes 15 % plus rapides (le vol du pigeon, dans histoires.css, suit le même rythme) */
+  function dans(ms) { return new Promise(function (ok) { setTimeout(ok, ms * VITESSE); }); }
   function vu(el, part) { return new Promise(function (ok) {
     var o = new IntersectionObserver(function (l) { if (l.some(function (e) { return e.isIntersecting; })) { o.disconnect(); ok(); } }, { threshold: part });
     o.observe(el); }); }
