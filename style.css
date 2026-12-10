@@ -79,6 +79,11 @@ a { color: var(--bleu); }
 .politique ul { padding-left: 22px; }
 footer { background: var(--bleu-nuit); color: #DCE8F7; text-align: center; padding: 24px 16px; font-size: .95rem; }
 footer a { color: #fff; }
+/* Réseaux sociaux : petits onglets gris, discrets */
+.reseaux { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.reseaux a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; color: #B9C4D2; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); transition: color .2s, background .2s, border-color .2s; }
+.reseaux a:hover, .reseaux a:focus-visible { color: #fff; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.32); }
+.reseaux a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .entete { padding: 28px 16px 36px; gap: 16px; text-align: center; }
@@ -432,3 +437,6 @@ html:lang(ja) :is(.ph, .titres p) { overflow-wrap: anywhere; } @media (max-width
 [dir="rtl"] body { direction: ltr; }
 [dir="rtl"] :is(p, h1, h2, h3, h4, h5, li, dt, dd, summary, label, td, th, caption, figcaption, blockquote, nav, .bulle, .slogan) { direction: rtl; }
 [dir="rtl"] :is(.faq, .groupe-faq, .encadre, .politique) { direction: rtl; }
+/* Hébreu et arabe, sur toutes les pages : la colonne du titre est centrée (titre, sous-titre, texte, bouton), le texte ne colle plus à l'image. */
+[dir="rtl"] .titres, [dir="rtl"] .titres :is(h1, p) { text-align: center; }
+[dir="rtl"] .titres h1 { margin-inline: auto; }
