@@ -1,3 +1,8 @@
+/* La scène des deux téléphones : sortie de l'écran, elle s'arrête ; au retour, elle repart du début. */
+(function () {
+  var duo = document.querySelector('.duo'); if (!duo || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (l) { duo.classList.toggle('hors', !l[l.length - 1].isIntersecting); }).observe(duo);
+})();
 /* Profondeur de l'accueil : chaque plan bouge à sa vitesse avec le défilement, et un peu avec la souris.
    Rien ne bouge si le visiteur a demandé moins d'animations. */
 (function () {

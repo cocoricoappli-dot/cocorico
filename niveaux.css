@@ -21,6 +21,19 @@
 .rang.bloque .masque { visibility: visible; } .rang.bloque .clair { visibility: hidden; }
 .rang .flou { width: 158px; height: 24px; } .rang .flou i { display: block; height: 8px; margin: 3px 0; border-radius: 4px; background: #59647A; filter: blur(3px); } .rang .flou i + i { width: 60%; }
 .compte-niveau { min-height: 1.6em; margin: 22px 0 0; font-size: 1.1rem; }
+.ligne-niveaux { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "avant choix apres"; align-items: center; gap: 10px; }
+.ligne-niveaux .choix-niveau { grid-area: choix; }
+.fleche-niveau { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border-radius: 50%; background: #fff; border: 2px solid var(--pale); color: var(--bleu); cursor: pointer; box-shadow: 0 4px 10px -4px rgba(0,12,90,.35); }
+.fleche-niveau.avant { grid-area: avant; } .fleche-niveau.apres { grid-area: apres; }
+.fleche-niveau svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .fleche-niveau svg { transform: scaleX(-1); }
+.fleche-niveau:hover { border-color: var(--bleu); background: var(--pale); } .fleche-niveau:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
+/* Téléphone : les cases sont empilées, les flèches encadrent le bouclier */
+@media (max-width: 720px) {
+  .ligne-niveaux { grid-template-columns: auto 1fr auto; grid-template-areas: "choix choix choix" "avant . apres"; gap: 0; position: relative; z-index: 4; margin-bottom: -112px; pointer-events: none; }
+  .ligne-niveaux > * { pointer-events: auto; }
+  .fleche-niveau { width: 42px; height: 42px; margin: 70px 18px 0; }
+}
 @media (max-width: 720px) {
   .choix-niveau { grid-template-columns: 1fr; gap: 9px; } .choix-niveau button { padding: 10px 14px; } .choix-niveau [aria-pressed="true"] { translate: none; }
   .passage { --h: 76px; display: block; width: 290px; margin-top: 20px; padding: 182px 0 22px; overflow: visible; }

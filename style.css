@@ -323,17 +323,19 @@ main h3:has(> .picto) { justify-content: center; }
 .garde video, .garde img { display: block; width: 100%; height: auto; }
 .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Une seule scène à l'arrivée : le message tombe, la flèche part, Cocorico le recouvre */
+/* La scène tourne en boucle (7 s) : le message tombe, la flèche part, Cocorico le recouvre.
+   Hors de l'écran (.hors, posé par accueil-scene.js) elle s'arrête : au retour elle repart du début. */
 @media (prefers-reduced-motion: no-preference) {
-  .sans .blesse { animation: tombe .45s .55s cubic-bezier(.2,1.5,.45,1) backwards; transform-origin: 0 100%; }
-  .vers .trace { stroke-dasharray: 1; animation: trace .55s 1.15s ease-in-out backwards; }
-  .vers .pointe { animation: voir .15s 1.6s backwards; }
-  .avec .couvert { animation: pose .5s 1.65s cubic-bezier(.2,1.6,.4,1) backwards; }
+  .sans .blesse { animation: tombe 7s infinite both; transform-origin: 0 100%; }
+  .vers .trace { stroke-dasharray: 1; animation: trace 7s infinite both; }
+  .vers .pointe { animation: voir 7s infinite both; }
+  .avec .couvert { animation: pose 7s infinite both; }
+  .duo.hors .blesse, .duo.hors .trace, .duo.hors .pointe, .duo.hors .couvert { animation: none; }
 }
-@keyframes tombe { from { opacity: 0; transform: scale(.6) } }
-@keyframes trace { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
-@keyframes voir { from { opacity: 0 } }
-@keyframes pose { from { opacity: 0; transform: scale(1.5) rotate(-5deg) } }
+@keyframes tombe { 0%, 8% { opacity: 0; scale: .6; animation-timing-function: cubic-bezier(.2,1.5,.45,1) } 14.5%, 94% { opacity: 1; scale: 1 } 100% { opacity: 0; scale: 1 } }
+@keyframes trace { 0%, 16.4% { opacity: 0; stroke-dashoffset: 1 } 16.5% { opacity: 1; stroke-dashoffset: 1; animation-timing-function: ease-in-out } 24.5%, 94% { opacity: 1; stroke-dashoffset: 0 } 100% { opacity: 0; stroke-dashoffset: 0 } }
+@keyframes voir { 0%, 23% { opacity: 0 } 25%, 94% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes pose { 0%, 23.5% { opacity: 0; scale: 1.5; rotate: -5deg; animation-timing-function: cubic-bezier(.2,1.6,.4,1) } 30.5%, 94% { opacity: 1; scale: 1; rotate: 0deg } 100% { opacity: 0; scale: 1; rotate: 0deg } }
 
 @media (max-width: 1180px) {
   .accueil-grille { grid-template-columns: 1fr; gap: 20px; padding-top: 22px; }

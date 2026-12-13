@@ -1,4 +1,4 @@
-/* Les trois niveaux se montrent l'un après l'autre, puis le visiteur choisit. */
+/* Les trois niveaux se montrent en boucle ; le visiteur peut en choisir un. */
 (function () {
   var boite = document.querySelector('.niveaux'); if (!boite) return;
   var calme = matchMedia('(prefers-reduced-motion: reduce)').matches, boutons = [].slice.call(boite.querySelectorAll('.choix-niveau button'));
@@ -26,11 +26,29 @@
     });
   }
   boutons.forEach(function (b, i) { b.addEventListener('click', function () { touche = true; met(i + 1); }); });
+  /* Deux mini flèches : on voit qu'on peut passer d'un niveau à l'autre à son rythme. Leur nom est celui du niveau visé. */
+  var choix = boite.querySelector('.choix-niveau'), ligne = document.createElement('div');
+  ligne.className = 'ligne-niveaux'; choix.parentNode.insertBefore(ligne, choix); ligne.appendChild(choix);
+  function actuel() { return boutons.findIndex(function (b) { return b.getAttribute('aria-pressed') === 'true'; }); }
+  var fleches = [-1, 1].map(function (pas) {
+    var f = document.createElement('button');
+    f.type = 'button'; f.className = 'fleche-niveau ' + (pas < 0 ? 'avant' : 'apres');
+    f.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (pas < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+    f.addEventListener('click', function () { touche = true; met((actuel() + pas + 3) % 3 + 1); nomme(); });
+    ligne.appendChild(f); return f;
+  });
+  function nomme() { fleches.forEach(function (f, i) { var b = boutons[(actuel() + (i ? 1 : 2)) % 3]; f.setAttribute('aria-label', b.querySelector('strong').textContent); }); }
+  nomme(); choix.addEventListener('click', nomme);
   if (calme || !('IntersectionObserver' in window)) { met(2); return; }
-  var o = new IntersectionObserver(async function (l) {
-    if (!l.some(function (e) { return e.isIntersecting; })) return;
-    o.disconnect();
-    for (var n of [1, 2, 3, 2]) { if (touche) return; met(n); await dans(5200); }
-  }, { threshold: .4 });
-  o.observe(boite.querySelector('.passage'));
+  /* En boucle 1, 2, 3 tant que c'est à l'écran ; au retour, on repart du niveau 1. Un clic arrête la boucle sur le niveau choisi. */
+  var boucle = 0, lance = false;
+  async function tourne() {
+    var moi = ++boucle; lance = true; touche = false;
+    for (var n = 1; moi === boucle && !touche; n = n % 3 + 1) { met(n); await dans(5200); }
+  }
+  new IntersectionObserver(function (l) {
+    var e = l[l.length - 1];
+    if (!e.isIntersecting) { if (lance) { lance = false; boucle++; tour++; } }
+    else if (!lance && e.intersectionRatio >= .4) tourne();
+  }, { threshold: [0, .4] }).observe(boite.querySelector('.passage'));
 })();
