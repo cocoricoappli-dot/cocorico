@@ -432,7 +432,9 @@ html:lang(ja) :is(.ph, .titres p) { overflow-wrap: anywhere; } @media (max-width
 /* Tablette : le menu, avec Tarifs, reste sur une ligne */
 @media (min-width: 721px) and (max-width: 899px) { .menu { justify-content: center; padding-inline: 8px; gap: 2px; } .menu a { font-size: .86rem; padding-inline: 8px; } }
 @media (min-width: 900px) and (max-width: 1000px) { .h-accueil .menu a { font-size: .87rem; padding-inline: 8px; } }
-@media (max-width: 600px) { .menu a[aria-current="page"] .etire { max-width: 0; opacity: 0; } } @media (max-width: 350px) { .menu { padding-inline: 2px; gap: 2px 0; } .menu a { font-size: .75rem; padding: 7px 5px; } }
+/* Téléphone et tablette : pas de souris, « les adultes » s'affiche en entier */
+@media (hover: none), (max-width: 600px) { .menu .etire, .menu a[aria-current="page"] .etire { max-width: none; opacity: 1; } }
+ @media (max-width: 350px) { .menu { padding-inline: 2px; gap: 2px 0; } .menu a { font-size: .75rem; padding: 7px 5px; } }
 @media (max-width: 350px) { main .cartes { grid-template-columns: minmax(0, 1fr); } }
 
 /* Pages de droite à gauche (hébreu, arabe) : la mise en page et les images restent à la même place qu'en français ; seuls les textes se lisent de droite à gauche. */
