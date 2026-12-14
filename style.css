@@ -448,3 +448,6 @@ html:lang(ja) :is(.ph, .titres p) { overflow-wrap: anywhere; } @media (max-width
 .accueil-grille .titres .accroche { font-size: 1.3rem; font-weight: 800; line-height: 1.35; color: #fff; margin: 0 0 16px; text-wrap: balance; }
 .accroche span { display: block; color: #F3D08A; }
 @media (max-width: 600px) { .accueil-grille .titres .accroche { font-size: 1.12rem; margin: 4px 0 2px; } }
+/* Neuf liens au menu : tenir sur une ligne sans passer sous le choix de la langue. */
+@media (min-width: 1000px) { .menu, .h-accueil .menu { max-width: 1200px; padding-inline: 190px 16px; } .menu a, .h-accueil .menu a { font-size: .88rem; padding-inline: 9px; } }
+@media (min-width: 721px) and (max-width: 999px) { .menu, .h-accueil .menu { justify-content: center; padding-top: 64px; padding-inline: 8px; } }

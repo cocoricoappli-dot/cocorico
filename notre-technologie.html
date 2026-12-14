@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocorico – Notre technologie</title>
+<meta name="description" content="Comment Cocorico masque les messages blessants : un calque posé sur l'écran, une comparaison faite sur le téléphone, sans intelligence artificielle, sans rien enregistrer ni envoyer.">
+<link rel="icon" type="image/png" href="icone.png?v=2612035">
+<link rel="stylesheet" href="style.css?v=2612200">
+<style>
+  :root { --nuit: #04124f; --or: #F3D08A; --bleu: #0A5DC0; --encre: #0a0f3a; --doux: #CFE0FA; }
+  html { overflow-x: hidden; }
+  body { background: var(--nuit); color: #fff; }
+  .t-haut { background: radial-gradient(120% 90% at 50% 30%, #0b63c9 0%, #072a85 55%, var(--nuit) 100%); }
+  .haut { background: none; }
+
+  /* l'ouverture : le téléphone vu en tranches */
+  .t-ouvre { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; max-width: 1080px; margin: 0 auto; padding: 130px 20px 40px; }
+  .t-ouvre h1 { width: auto; margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; text-align: left; text-wrap: balance; }
+  .t-ouvre h1::after { display: none; }
+  .t-ouvre p { margin: 18px 0 0; max-width: 40ch; font-size: 1.15rem; line-height: 1.55; color: var(--doux); }
+  .t-ouvre p b { color: var(--or); }
+  .tranches { position: relative; height: 520px; perspective: 1400px; }
+  .pile { position: absolute; left: 50%; top: 52%; width: 232px; height: 420px; margin: -210px 0 0 -116px; transform-style: preserve-3d; transform: rotateX(52deg) rotateZ(-34deg); }
+  .couche { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; }
+  .appli { background: #EEF2F8; border: 8px solid #0b1020; color: #17223a; box-shadow: -30px 40px 60px rgba(0,0,25,.5); }
+  .calque { border: 3px dashed rgba(243,208,138,.85); background: rgba(243,208,138,.07); transform: translateZ(var(--haut, 0px)); }
+  .t-titre { display: block; padding: 14px 14px 9px; background: #6D3FB5; color: #fff; font: 800 14px/1.2 "Segoe UI", Arial, sans-serif; }
+  .fil { position: absolute; left: 0; right: 0; top: 44px; bottom: 0; overflow: hidden; }
+  .bulles { display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 0; will-change: transform; }
+  .b { flex: 0 0 46px; display: flex; align-items: center; padding: 0 12px; border-radius: 4px 15px 15px 15px; background: #fff; font: 600 13px/1.25 "Segoe UI", Arial, sans-serif; }
+  .b.moi { align-self: flex-end; border-radius: 15px 4px 15px 15px; background: #6D3FB5; color: #fff; }
+  .b.blesse { color: #9B1008; font-weight: 800; background: #FFE4E1; box-shadow: inset 0 0 0 2px #EF4135; }
+  .calque .b { background: none; color: transparent; box-shadow: none; }
+  .calque .b.blesse { justify-content: center; gap: 8px; border-radius: 14px; background: var(--bleu); color: #fff; font-weight: 900; box-shadow: inset 0 0 0 2px var(--or), 0 0 20px rgba(243,208,138,.7); }
+  .calque .b img { width: 30px; height: 30px; }
+  .calque .fil { top: 49px; left: 5px; right: 5px; bottom: 5px; }
+  .etiquette { position: absolute; z-index: 2; margin: 0; padding: 7px 14px; border-radius: 30px; font-size: .85rem; font-weight: 800; }
+  .etiquette.haut-e { right: 0; top: 40px; background: var(--or); color: var(--encre); }
+  .etiquette.bas-e { left: 0; bottom: 26px; background: #fff; color: var(--encre); }
+
+  .t-bloc { max-width: 960px; margin: 0 auto; padding: 56px 20px; }
+  .t-bloc + .t-bloc { border-top: 1px solid rgba(255,255,255,.14); }
+  .t-bloc h2 { margin: 0 0 10px; color: #fff; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.2; text-align: left; }
+  .t-bloc h2::after { display: none; }
+  .t-bloc > p { margin: 0 0 24px; text-align: left; max-width: 62ch; line-height: 1.6; color: var(--doux); }
+
+  .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: e; }
+  .etapes li { position: relative; padding: 58px 22px 0 0; counter-increment: e; color: var(--doux); line-height: 1.55; }
+  .etapes li::before { content: counter(e); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--or); color: var(--encre); font-weight: 900; }
+  .etapes li:not(:last-child)::after { content: ""; position: absolute; left: 48px; right: 8px; top: 19px; height: 3px; background: rgba(243,208,138,.45); }
+  .etapes b { display: block; margin-bottom: 4px; color: #fff; font-size: 1.1rem; }
+
+  .deguise { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .deguise button { min-width: 172px; min-height: 76px; padding: 10px 16px; border: 0; border-radius: 16px; background: #fff; color: var(--encre); font: inherit; cursor: pointer; }
+  .deguise button span { display: block; font-size: 1.25rem; font-weight: 900; }
+  .deguise button small { display: block; font-size: .8rem; color: #56607d; }
+  .deguise button[aria-pressed="true"] { background: var(--bleu); color: #fff; box-shadow: inset 0 0 0 2px var(--or); }
+  .deguise button[aria-pressed="true"] small { color: var(--doux); }
+  .deguise button:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+  .film { display: block; width: 100%; aspect-ratio: 1440 / 800; border: 0; background: var(--nuit); }
+
+  .deux { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+  .deux > div { padding: 22px; border-radius: 20px; }
+  .reste { background: rgba(255,255,255,.1); }
+  .part { border: 2px dashed rgba(243,208,138,.6); }
+  .deux h3 { margin: 0 0 10px; font-size: 1.1rem; color: var(--or); }
+  .deux ul, .limites { margin: 0; padding-left: 20px; line-height: 1.6; color: var(--doux); }
+  .deux li, .limites li { margin-bottom: 6px; }
+  .t-bloc .suite a { color: var(--or); font-weight: 800; }
+
+  @media (min-width: 761px) {
+    .t-ouvre { max-width: 1020px; padding-top: 24px; padding-bottom: 16px; }
+    .tranches { height: clamp(360px, 100vh - 120px, 520px); translate: calc(-1 * clamp(0px, (100vw - 1000px) * .375, 100px)) 0; }
+    .etiquette.bas-e { left: 60px; bottom: -14px; }
+    .etiquette.haut-e { right: calc(-1 * (clamp(0px, (100vw - 1100px) * .42, 70px) + clamp(0px, (100vw - 1000px) * .52, 140px))); top: 24px; }
+    .pile { scale: min(1, calc((100vh - 120px) / 500px)); }
+  }
+  @media (max-width: 760px) {
+    .t-ouvre { grid-template-columns: 1fr; padding-top: 110px; text-align: center; }
+    .t-ouvre h1 { text-align: center; }
+    .t-ouvre p { margin-left: auto; margin-right: auto; }
+    .tranches { height: 470px; }
+    .pile { scale: .8; translate: -18px 0; }
+    .etapes { grid-template-columns: 1fr; gap: 24px; }
+    .etapes li { padding: 0 0 0 58px; }
+    .etapes li:not(:last-child)::after { left: 19px; right: auto; top: 46px; bottom: -18px; width: 3px; height: auto; }
+    .deux { grid-template-columns: 1fr; }
+    .deguise button { flex: 1 1 140px; min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="t-haut">
+  <header class="haut">
+    <nav class="choix-langue" aria-label="Choisissez votre langue">
+      <details>
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c5 5.2 5 13.2 0 18.4M12 2.8c-5 5.2-5 13.2 0 18.4"/></svg><img src="drapeaux/fr.svg?v=2612190" alt="" width="30" height="20">Français<svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></summary>
+        <div class="liste-langues">
+          <a href="./" lang="fr" hreflang="fr" aria-current="page"><img src="drapeaux/fr.svg?v=2612190" alt="" width="30" height="20"><bdi>Français</bdi></a>
+          <a href="https://applicocorico.com/en/" lang="en" hreflang="en"><img src="drapeaux/gb.svg?v=2612190" alt="" width="30" height="20"><bdi>English</bdi></a>
+          <a href="https://applicocorico.com/es/" lang="es" hreflang="es"><img src="drapeaux/es.svg?v=2612190" alt="" width="30" height="20"><bdi>Español</bdi></a>
+          <a href="https://applicocorico.com/pt/" lang="pt" hreflang="pt"><img src="drapeaux/pt.svg?v=2612190" alt="" width="30" height="20"><bdi>Português</bdi></a>
+          <a href="https://applicocorico.com/de/" lang="de" hreflang="de"><img src="drapeaux/de.svg?v=2612190" alt="" width="30" height="20"><bdi>Deutsch</bdi></a>
+          <a href="https://applicocorico.com/it/" lang="it" hreflang="it"><img src="drapeaux/it.svg?v=2612190" alt="" width="30" height="20"><bdi>Italiano</bdi></a>
+          <a href="https://applicocorico.com/nl/" lang="nl" hreflang="nl"><img src="drapeaux/nl.svg?v=2612190" alt="" width="30" height="20"><bdi>Nederlands</bdi></a>
+          <a href="https://applicocorico.com/pl/" lang="pl" hreflang="pl"><img src="drapeaux/pl.svg?v=2612190" alt="" width="30" height="20"><bdi>Polski</bdi></a>
+          <a href="https://applicocorico.com/sv/" lang="sv" hreflang="sv"><img src="drapeaux/se.svg?v=2612190" alt="" width="30" height="20"><bdi>Svenska</bdi></a>
+          <a href="https://applicocorico.com/da/" lang="da" hreflang="da"><img src="drapeaux/dk.svg?v=2612190" alt="" width="30" height="20"><bdi>Dansk</bdi></a>
+          <a href="https://applicocorico.com/nb/" lang="nb" hreflang="nb"><img src="drapeaux/no.svg?v=2612190" alt="" width="30" height="20"><bdi>Norsk</bdi></a>
+          <a href="https://applicocorico.com/ro/" lang="ro" hreflang="ro"><img src="drapeaux/ro.svg?v=2612190" alt="" width="30" height="20"><bdi>Română</bdi></a>
+          <a href="https://applicocorico.com/ru/" lang="ru" hreflang="ru"><img src="drapeaux/ru.svg?v=2612190" alt="" width="30" height="20"><bdi>Русский</bdi></a>
+          <a href="https://applicocorico.com/ar/" lang="ar" hreflang="ar"><img src="drapeaux/ligue-arabe.svg?v=2612190" alt="" width="30" height="20"><bdi>العربية</bdi></a>
+          <a href="https://applicocorico.com/he/" lang="he" hreflang="he"><img src="drapeaux/il.svg?v=2612190" alt="" width="30" height="20"><bdi>עברית</bdi></a>
+          <a href="https://applicocorico.com/ja/" lang="ja" hreflang="ja"><img src="drapeaux/jp.svg?v=2612190" alt="" width="30" height="20"><bdi>日本語</bdi></a>
+          <a href="https://applicocorico.com/ko/" lang="ko" hreflang="ko"><img src="drapeaux/kr.svg?v=2612190" alt="" width="30" height="20"><bdi>한국어</bdi></a>
+        </div>
+      </details>
+    </nav>
+    <nav class="menu">
+      <a href="./">Accueil</a><a href="exemples.html">Exemples</a><a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a><a href="autour-du-monde.html">Autour du monde</a><a href="notre-technologie.html" aria-current="page">Notre technologie</a><a href="tarifs.html">Tarifs</a><a href="faq.html">Questions fréquentes</a><a href="contact.html">Contact</a><a href="confidentialite.html">Confidentialité</a>
+    </nav>
+  </header>
+  <div class="t-ouvre">
+    <div>
+      <h1>Notre technologie</h1>
+      <p>Cocorico pose un calque transparent sur l'écran et ne couvre que les messages blessants. <b>Tout se passe sur le téléphone.</b></p>
+    </div>
+    <div class="tranches" role="img" aria-label="Un téléphone vu en deux tranches : en dessous la messagerie, au-dessus le calque de Cocorico qui masque deux messages blessants.">
+      <div class="pile" id="pile">
+        <div class="couche appli"><span class="t-titre">La classe</span><div class="fil"><div class="bulles" id="dessous"></div></div></div>
+        <div class="couche calque"><div class="fil"><div class="bulles" id="dessus"></div></div></div>
+      </div>
+      <p class="etiquette haut-e">Le calque Cocorico</p>
+      <p class="etiquette bas-e">Votre messagerie, intacte</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="t-bloc">
+    <h2>Comment un message est masqué</h2>
+    <p>Cocorico utilise le service d'accessibilité d'Android, celui qui permet à une application de savoir ce qui est affiché.</p>
+    <ol class="etapes">
+      <li><b>Il lit l'écran</b>Seulement dans les applications que vous avez cochées.</li>
+      <li><b>Il compare, sur place</b>Les textes sont comparés à une liste de mots et d'expressions, dans le téléphone. Sans intelligence artificielle.</li>
+      <li><b>Il couvre</b>Le message blessant passe sous « Message masqué ». Le code parent permet de le lire quelques secondes.</li>
+    </ol>
+  </section>
+
+  <section class="t-bloc">
+    <h2>Il reconnaît les insultes déguisées</h2>
+    <p>Changer une lettre ne suffit pas à passer. Touchez un exemple pour le masquer.</p>
+    <ul class="deguise" id="deguise">
+      <li><button type="button" aria-pressed="false"><span>c0nn…</span><small>des chiffres à la place des lettres</small></button></li>
+      <li><button type="button" aria-pressed="false"><span>c . o . n…</span><small>des points ou des espaces</small></button></li>
+      <li><button type="button" aria-pressed="false"><span>f d…</span><small>une abréviation</small></button></li>
+      <li><button type="button" aria-pressed="false"><span>🐷</span><small>un emoji utilisé comme insulte</small></button></li>
+    </ul>
+  </section>
+
+  <section class="t-bloc">
+    <h2>Le masque suit le défilement</h2>
+    <p>Pendant que vous faites défiler, Cocorico replace les masques à chaque image et retient où se trouvaient les messages sortis de l'écran. Quand on va très vite, un nouveau message blessant peut apparaître une fraction de seconde, le temps que Cocorico le lise.</p>
+    <iframe class="film" id="film" title="Animation : le masque « Message masqué » suit les messages qui défilent."></iframe>
+  </section>
+
+  <section class="t-bloc">
+    <h2>Ce qui reste, ce qui part</h2>
+    <p>Nous n'avons aucun serveur qui reçoit vos données.</p>
+    <div class="deux">
+      <div class="reste">
+        <h3>Reste sur le téléphone</h3>
+        <ul>
+          <li>Le texte des messages : jamais enregistré, jamais envoyé.</li>
+          <li>Vos réglages et les mots que vous ajoutez.</li>
+          <li>Pendant 7 jours, le type, l'application et l'heure de chaque message masqué, visibles avec le code.</li>
+        </ul>
+      </div>
+      <div class="part">
+        <h3>Passe par Internet</h3>
+        <ul>
+          <li>Les alertes courtes au parent, seulement si vous les activez. Jamais le texte ni l'expéditeur.</li>
+          <li>La liste de mots à jour, téléchargée une fois par jour. Elle est signée : Cocorico refuse une liste qui ne vient pas de nous.</li>
+          <li>La vérification de l'abonnement auprès de Google Play.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="suite" style="margin:18px 0 0"><a href="confidentialite.html">Lire la politique de confidentialité</a></p>
+  </section>
+
+  <section class="t-bloc">
+    <h2>Ce que Cocorico ne sait pas faire</h2>
+    <p>Autant le savoir avant.</p>
+    <ul class="limites">
+      <li>Il fonctionne sur Android 8 et plus. Pas sur iPhone, iPad ni ordinateur.</li>
+      <li>Les discussions à l'intérieur des jeux, comme Roblox, Fortnite ou Minecraft, ne peuvent pas être lues.</li>
+      <li>Le mode sans échec d'Android coupe la protection. Vous le remarquez, car le message quotidien « Cocorico actif » n'arrive plus.</li>
+      <li>Aucune liste n'attrape tout. Vous pouvez ajouter vos mots, et la nôtre est enrichie au fil du temps.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+    Cocorico est édité par Le P'tit Galopin · <a href="exemples.html">Exemples</a> · <a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a> · <a href="tarifs.html">Tarifs</a> · <a href="faq.html">Questions fréquentes</a> · <a href="contact.html">Contact</a> ·
+    <a href="confidentialite.html">Confidentialité</a>
+    <nav class="reseaux" aria-label="Cocorico sur les réseaux sociaux"><a href="https://www.instagram.com/appli.cocorico/" target="_blank" rel="noopener" aria-label="Cocorico sur Instagram" title="Cocorico sur Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597353933640" target="_blank" rel="noopener" aria-label="Cocorico sur Facebook" title="Cocorico sur Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M13.5 21v-8.5h3l.5-3.3h-3.5V7.3c0-1 .4-1.7 1.8-1.7H17V2.7c-.4 0-1.5-.2-2.7-.2-2.7 0-4.4 1.6-4.4 4.6v2.1H7v3.3h2.9V21z" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@Appli-Cocorico" target="_blank" rel="noopener" aria-label="Cocorico sur YouTube" title="Cocorico sur YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2.5 8.2c.1-1.8 1.3-3 3.1-3.1C7.9 5 10 5 12 5s4.1 0 6.4.1c1.8.1 3 1.3 3.1 3.1.1 1.3.1 2.5.1 3.8s0 2.5-.1 3.8c-.1 1.8-1.3 3-3.1 3.1-2.3.1-4.4.1-6.4.1s-4.1 0-6.4-.1c-1.8-.1-3-1.3-3.1-3.1C2.4 14.5 2.4 13.3 2.4 12s0-2.5.1-3.8zM10 8.8v6.4l5.4-3.2z" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@applicocorico" target="_blank" rel="noopener" aria-label="Cocorico sur TikTok" title="Cocorico sur TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 3.2c.4 2.9 2.4 4.7 5.3 4.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="https://www.linkedin.com/company/appli-cocorico/" target="_blank" rel="noopener" aria-label="Cocorico sur LinkedIn" title="Cocorico sur LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="1.9" fill="currentColor"/><rect x="3.8" y="9" width="3.4" height="11.5" fill="currentColor"/><path d="M10.3 9h3.2v1.6c.6-1 1.8-1.9 3.6-1.9 3 0 3.9 1.9 3.9 4.7v7.1h-3.4v-6.3c0-1.5-.3-2.6-1.8-2.6s-2.1 1.1-2.1 2.6v6.3h-3.4z" fill="currentColor"/></svg></a></nav>
+  </footer>
+
+<script>
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+// la même conversation sur les deux tranches ; le calque ne dessine que les messages blessants
+const FIL = [["Sarah", "Photos de classe arrivées !"], ["x", "T'es trop m…"], ["moi", "Merci Sarah 😊"], ["Inès", "Trop bien la sortie"], ["x", "La g… du 1er rang 😂"], ["moi", "À demain !"]];
+for (const [id, calque] of [["dessous", false], ["dessus", true]]) {
+  for (let k = 0; k < 3; k++) for (const [qui, texte] of FIL) {
+    const d = document.createElement("div");
+    d.className = "b" + (qui === "x" ? " blesse" : qui === "moi" ? " moi" : "");
+    if (qui === "x" && calque) d.innerHTML = '<img src="medaillon.png" alt="">Message masqué'; else d.textContent = texte;
+    $(id).append(d);
+  }
+}
+// les tranches s'écartent et se rejoignent, les deux fils défilent ensemble : le calque ne décroche jamais
+const haut = FIL.length * 56, pile = $("pile");
+function pose(t) {
+  const phase = (t % 9) / 9, ecart = 45 + 85 * Math.max(0, Math.cos(phase * Math.PI * 2));
+  pile.style.setProperty("--haut", ecart + "px");
+  const y = (t * 28 + Math.sin(t * 1.3) * 40) % haut;
+  $("dessous").style.transform = $("dessus").style.transform = `translateY(${y - haut}px)`;
+}
+if (calme) pose(0);
+else requestAnimationFrame(function boucle(ms) { pose(ms / 1000); requestAnimationFrame(boucle); });
+
+for (const b of $("deguise").querySelectorAll("button")) {
+  const [mot, explication] = b.children, avant = mot.textContent;
+  b.onclick = () => {
+    const masque = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", masque); mot.textContent = masque ? "Message masqué" : avant;
+  };
+}
+// l'animation est chargée quand on arrive dessus, pour qu'on la voie depuis le début
+new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); $("film").src = "monde/film.html"; }, { threshold: .3 }).observe($("film"));
+</script>
+</body>
+</html>
