@@ -444,3 +444,7 @@ html:lang(ja) :is(.ph, .titres p) { overflow-wrap: anywhere; } @media (max-width
 /* Hébreu et arabe, sur toutes les pages : la colonne du titre est centrée (titre, sous-titre, texte, bouton), le texte ne colle plus à l'image. */
 [dir="rtl"] .titres, [dir="rtl"] .titres :is(h1, p) { text-align: center; }
 [dir="rtl"] .titres h1 { margin-inline: auto; }
+/* Phrase d'accroche de l'accueil */
+.accueil-grille .titres .accroche { font-size: 1.3rem; font-weight: 800; line-height: 1.35; color: #fff; margin: 0 0 16px; text-wrap: balance; }
+.accroche span { display: block; color: #F3D08A; }
+@media (max-width: 600px) { .accueil-grille .titres .accroche { font-size: 1.12rem; margin: 4px 0 2px; } }
