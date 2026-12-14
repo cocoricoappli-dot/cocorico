@@ -16,7 +16,7 @@
 
   /* l'ouverture : le téléphone vu en tranches */
   .t-ouvre { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; max-width: 1080px; margin: 0 auto; padding: 130px 20px 40px; }
-  .t-ouvre h1 { width: auto; margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; text-align: left; text-wrap: balance; }
+  .t-ouvre h1 { width: auto; margin: 0; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.08; text-align: start; text-wrap: balance; }
   .t-ouvre h1::after { display: none; }
   .t-ouvre p { margin: 18px 0 0; max-width: 40ch; font-size: 1.15rem; line-height: 1.55; color: var(--doux); }
   .t-ouvre p b { color: var(--or); }
@@ -41,14 +41,14 @@
 
   .t-bloc { max-width: 960px; margin: 0 auto; padding: 56px 20px; }
   .t-bloc + .t-bloc { border-top: 1px solid rgba(255,255,255,.14); }
-  .t-bloc h2 { margin: 0 0 10px; color: #fff; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.2; text-align: left; }
+  .t-bloc h2 { margin: 0 0 10px; color: #fff; font-size: clamp(1.5rem, 3.4vw, 2.1rem); line-height: 1.2; text-align: start; }
   .t-bloc h2::after { display: none; }
-  .t-bloc > p { margin: 0 0 24px; text-align: left; max-width: 62ch; line-height: 1.6; color: var(--doux); }
+  .t-bloc > p { margin: 0 0 24px; text-align: start; max-width: 62ch; line-height: 1.6; color: var(--doux); }
 
   .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: e; }
-  .etapes li { position: relative; padding: 58px 22px 0 0; counter-increment: e; color: var(--doux); line-height: 1.55; }
-  .etapes li::before { content: counter(e); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--or); color: var(--encre); font-weight: 900; }
-  .etapes li:not(:last-child)::after { content: ""; position: absolute; left: 48px; right: 8px; top: 19px; height: 3px; background: rgba(243,208,138,.45); }
+  .etapes li { position: relative; padding: 58px 0 0; padding-inline-end: 22px; counter-increment: e; color: var(--doux); line-height: 1.55; }
+  .etapes li::before { content: counter(e); position: absolute; inset-inline-start: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--or); color: var(--encre); font-weight: 900; }
+  .etapes li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 48px; inset-inline-end: 8px; top: 19px; height: 3px; background: rgba(243,208,138,.45); }
   .etapes b { display: block; margin-bottom: 4px; color: #fff; font-size: 1.1rem; }
 
   .deguise { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -66,7 +66,7 @@
   .reste { background: rgba(255,255,255,.1); }
   .part { border: 2px dashed rgba(243,208,138,.6); }
   .deux h3 { margin: 0 0 10px; font-size: 1.1rem; color: var(--or); }
-  .deux ul, .limites { margin: 0; padding-left: 20px; line-height: 1.6; color: var(--doux); }
+  .deux ul, .limites { margin: 0; padding-inline-start: 20px; line-height: 1.6; color: var(--doux); }
   .deux li, .limites li { margin-bottom: 6px; }
   .t-bloc .suite a { color: var(--or); font-weight: 800; }
 
@@ -77,6 +77,8 @@
     .etiquette.haut-e { right: calc(-1 * (clamp(0px, (100vw - 1100px) * .42, 70px) + clamp(0px, (100vw - 1000px) * .52, 140px))); top: 24px; }
     .pile { scale: min(1, calc((100vh - 120px) / 500px)); }
   }
+  @media (min-width: 761px) { html:not([lang="fr"]) .tranches { translate: -20px 0; } html:not([lang="fr"]) .etiquette.haut-e { right: -10px; } }
+  [dir="rtl"] .tranches { translate: none; } [dir="rtl"] .etiquette.haut-e { right: 0; }
   @media (max-width: 760px) {
     .t-ouvre { grid-template-columns: 1fr; padding-top: 110px; text-align: center; }
     .t-ouvre h1 { text-align: center; }
@@ -84,8 +86,8 @@
     .tranches { height: 470px; }
     .pile { scale: .8; translate: -18px 0; }
     .etapes { grid-template-columns: 1fr; gap: 24px; }
-    .etapes li { padding: 0 0 0 58px; }
-    .etapes li:not(:last-child)::after { left: 19px; right: auto; top: 46px; bottom: -18px; width: 3px; height: auto; }
+    .etapes li { padding: 0; padding-inline-start: 58px; }
+    .etapes li:not(:last-child)::after { inset-inline-start: 19px; inset-inline-end: auto; top: 46px; bottom: -18px; width: 3px; height: auto; }
     .deux { grid-template-columns: 1fr; }
     .deguise button { flex: 1 1 140px; min-width: 0; }
   }
