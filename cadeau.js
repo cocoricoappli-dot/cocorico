@@ -8,6 +8,7 @@
   var T = window.CADEAU_T || { pour: 'Pour', de: 'De la part de', jet: 'Je t’offre', devise: 'La haine reste dehors.',
     ligne1: 'Cocorico masque les messages blessants sur les téléphones et tablettes Android (8 ou plus). Premier mois offert.',
     ligne2: 'Ce bon n’est pas un code Google Play : l’abonnement se règle entre la personne qui offre et celle qui reçoit.',
+    astuce: 'Idée : joignez une carte Google Play du pays de la personne : son solde peut payer l’abonnement.',
     bientot: 'Bientôt sur Google Play.', etat1: 'L’image du bon est téléchargée : joignez-la à votre message.', etat2: 'Image enregistrée dans vos téléchargements.' };
 
 
@@ -162,9 +163,10 @@
     if (champ('cadeau')) texte(c, champ('cadeau'), x, 733, 48, 520, 'normal 700', '#FFE9AE');
     if (champ('mot')) texte(c, champ('mot'), x, 793, 42, 520, 'italic 400', '#fff');
     var bas = 600;
-    texte(c, T.ligne1, bas, 1060, 26, 1080, 'normal 400', '#DCE8F7');
-    texte(c, T.ligne2, bas, 1102, 26, 1080, 'normal 400', '#DCE8F7');
-    texte(c, T.bientot + ' applicocorico.fr', bas, 1150, 30, 1080, 'normal 700', '#FFE9AE');
+    texte(c, T.astuce, bas, 1040, 30, 1080, 'normal 700', '#fff');
+    texte(c, T.ligne1, bas, 1082, 26, 1080, 'normal 400', '#DCE8F7');
+    texte(c, T.ligne2, bas, 1118, 26, 1080, 'normal 400', '#DCE8F7');
+    texte(c, T.bientot + ' applicocorico.fr', bas, 1158, 30, 1080, 'normal 700', '#FFE9AE');
     return k;
   }
   var etat = document.querySelector('.etat');
