@@ -8,7 +8,11 @@
   var T = window.CADEAU_T || { pour: 'Pour', de: 'De la part de', jet: 'Je t’offre', devise: 'La haine reste dehors.',
     ligne1: 'Cocorico masque les messages blessants sur les téléphones et tablettes Android (8 ou plus). Premier mois offert.',
     ligne2: 'Ce bon n’est pas un code Google Play : l’abonnement se règle entre la personne qui offre et celle qui reçoit.',
-    astuce: 'Idée : joignez une carte Google Play du pays de la personne : son solde peut payer l’abonnement.',
+    astuce: 'Une année offerte : joignez une carte Google Play de cette somme.',
+    an: '1 an',
+    somme: 'Une année de Cocorico dans ce pays : {s}. Joignez une carte Google Play de cette somme.',
+    recuTitre: 'Un cadeau pour vous', recuSomme: 'Votre cadeau : {s}, le prix d’une année de Cocorico dans votre pays.',
+    copie: 'Lien copié : collez-le dans votre message.', copier: 'Copiez ce lien :',
     bientot: 'Bientôt sur Google Play.', etat1: 'L’image du bon est téléchargée : joignez-la à votre message.', etat2: 'Image enregistrée dans vos téléchargements.' };
 
 
@@ -116,13 +120,36 @@
   var form = document.getElementById('bon-champs'); if (!form) return;
   var champ = function (n) { return form.elements[n].value.trim(); };
   var noms = document.querySelector('.cc-noms');
+  /* pays de la personne -> somme exacte d'une année, dans sa devise (table copiée des tarifs) */
+  var P = {}; try { P = JSON.parse(document.getElementById('prix-pays').textContent); } catch (e) {}
+  var sel = form.elements.pays, lang = document.documentElement.lang;
+  Object.keys(P).sort(function (a, b) { return P[a][0].localeCompare(P[b][0], lang); }).forEach(function (k) { sel.add(new Option(P[k][0], k)); });
+  var reg = (/-([A-Z]{2})$/.exec(navigator.language || '') || [])[1]; sel.value = P[reg] ? reg : (P.FR ? 'FR' : (sel.options[0] || {}).value);
+  function somme() {
+    var p = P[sel.value]; if (!p) return '';
+    try { return new Intl.NumberFormat(lang, { style: 'currency', currency: p[1] }).format(p[2]); } catch (e) { return p[2] + ' ' + p[1]; }
+  }
+  function ligne() { var s = somme(), c = champ('cadeau'); return c && s ? c + ' · ' + s : c || s; }
+  /* le lien du bon : tout est dans la partie après le #, qui ne part jamais vers le serveur */
+  function lien() { return location.href.split('#')[0] + '#' + encodeURIComponent(JSON.stringify({ p: champ('pour'), d: champ('de'), c: champ('cadeau'), m: champ('mot'), k: sel.value })); }
+  if (location.hash.length > 2) try {
+    var o = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+    form.elements.pour.value = o.p || ''; form.elements.de.value = o.d || ''; form.elements.cadeau.value = o.c || form.elements.cadeau.value; form.elements.mot.value = o.m || '';
+    if (P[o.k]) sel.value = o.k;
+    document.body.classList.add('recu'); document.getElementById('recu').hidden = false;
+    document.querySelector('.bon-scene h1').textContent = T.recuTitre;
+    document.querySelector('.bon-scene > p').textContent = '';
+    document.querySelector('.recu-somme').textContent = T.recuSomme.replace('{s}', somme());
+  } catch (e) {}
   function ecrire() {
     noms.textContent = '';
+    document.querySelector('.cc-somme').textContent = somme() ? T.an + ' · ' + somme() : '';
+    document.getElementById('somme').textContent = somme() ? T.somme.replace('{s}', somme()) : '';
     [[champ('pour'), T.pour + ' ', 'b'], [champ('de'), T.de + ' ', 'span']].forEach(function (l) {
       if (!l[0]) return; var e = document.createElement(l[2]); e.textContent = l[1] + l[0]; noms.appendChild(e);
     });
   }
-  form.addEventListener('input', ecrire); form.addEventListener('submit', function (e) { e.preventDefault(); }); ecrire();
+  form.addEventListener('input', ecrire); form.addEventListener('change', ecrire); form.addEventListener('submit', function (e) { e.preventDefault(); }); ecrire();
 
   var coq = new Image(), ruban = new Image(), sceau = new Image();
   coq.src = window.COQ_CADEAU; ruban.src = window.RUBAN_CADEAU; sceau.src = window.SCEAU_CADEAU;
@@ -160,7 +187,7 @@
     texte(c, T.devise, x, 498, 48, 540, 'normal 700', '#fff');
     if (champ('pour')) texte(c, T.pour + ' ' + champ('pour'), x, 596, 54, 520, 'normal 700', '#fff');
     if (champ('de')) texte(c, T.de + ' ' + champ('de'), x, 658, 40, 520, 'normal 400', '#DCE8F7');
-    if (champ('cadeau')) texte(c, champ('cadeau'), x, 733, 48, 520, 'normal 700', '#FFE9AE');
+    if (ligne()) texte(c, ligne(), x, 733, 48, 520, 'normal 700', '#FFE9AE');
     if (champ('mot')) texte(c, champ('mot'), x, 793, 42, 520, 'italic 400', '#fff');
     var bas = 600;
     texte(c, T.astuce, bas, 1040, 30, 1080, 'normal 700', '#fff');
@@ -170,6 +197,11 @@
     return k;
   }
   var etat = document.querySelector('.etat');
+  document.getElementById('lien').addEventListener('click', function () {
+    fete(); var u = lien();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(function () { etat.textContent = T.copie; }, function () { prompt(T.copier, u); });
+    else prompt(T.copier, u);
+  });
   function fichier(suite) { dessiner().toBlob(function (b) { suite(new File([b], 'bon-cadeau-cocorico.png', { type: 'image/png' })); }, 'image/png'); }
   function telecharger(f) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();

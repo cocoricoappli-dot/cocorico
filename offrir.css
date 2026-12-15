@@ -48,9 +48,9 @@ main .offrir h2 { color: #fff; margin: 0; font-size: clamp(2rem, 4vw, 2.7rem); l
 .formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
 .formulaire label { display: grid; gap: 6px; font-weight: 700; color: #fff; text-align: left; }
 .formulaire label.large { grid-column: 1 / -1; }
-.formulaire input { font: inherit; min-height: 48px; width: 100%; min-width: 0; padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; }
+.formulaire input, .formulaire select { font: inherit; min-height: 48px; width: 100%; min-width: 0; padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; }
 .formulaire input::placeholder { color: #9FB3D9; }
-.formulaire input:focus-visible { outline: 3px solid #E8C36A; outline-offset: 2px; }
+.formulaire input:focus-visible, .formulaire select:focus-visible { outline: 3px solid #E8C36A; outline-offset: 2px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 .actions button { font: inherit; font-weight: 700; min-height: 50px; padding: 12px 26px; border-radius: 30px; cursor: pointer; border: 2px solid #E8C36A; background: transparent; color: #FFE9AE; }
 .actions button.principal { background: linear-gradient(100deg, #E3B04B, #FFEDB0 45%, #E3B04B); color: var(--bleu-nuit); }
@@ -98,7 +98,19 @@ main .offrir h2 { color: #fff; margin: 0; font-size: clamp(2rem, 4vw, 2.7rem); l
 .cc-ruban { position: absolute; left: 0; right: 0; top: 48cqw; width: auto; height: 23.3cqw; overflow: hidden; transform: translateZ(22px); pointer-events: none; }
 .cc-ruban img { position: absolute; left: -11cqw; top: 0; width: 114cqw; max-width: none; filter: drop-shadow(0 1cqw .9cqw rgba(0,0,20,.5)); }
 .cc-sceau { position: absolute; left: -8cqw; top: -10cqw; width: 25.5cqw; transform: translateZ(60px); pointer-events: none; filter: drop-shadow(0 1.6cqw 1.4cqw rgba(0,0,10,.55)) drop-shadow(0 0 1.4cqw rgba(255,205,100,.45)); }
-.cc-texte { left: 17cqw; top: 14cqw; bottom: auto; justify-content: flex-start; }
-.cc-noms { margin-top: 2.6cqw; }
+.cc-texte { left: 17cqw; top: 12.5cqw; bottom: auto; justify-content: flex-start; }
+.cc-noms { margin-top: 2cqw; }
 .cc-coq { right: -9cqw; bottom: 10.5cqw; width: 64cqw; }
 .cc-son { top: 3.6cqw; bottom: auto; }
+
+/* Somme d'une année, lien du bon, vue de la personne qui reçoit */
+.cc-somme { margin-top: 1.2cqw; font-size: 4.2cqw; font-weight: 800; line-height: 1.2; color: #FFE9AE; max-width: 40cqw; overflow-wrap: anywhere; text-shadow: 0 .3cqw .8cqw rgba(0,0,20,.45); }
+.cc-somme:empty { display: none; }
+.formulaire select option { color: #0A1A55; }
+.somme { margin: 22px auto 0; max-width: 640px; text-align: center; font-size: 1.12rem; font-weight: 700; color: #FFE9AE; }
+.somme:empty { display: none; }
+.recu { text-align: center; padding: 8px 0 32px; }
+.recu h2 { color: #fff; margin: 0 0 10px; }
+.recu p { color: #DCE8F7; font-size: 1.15rem; margin: 0 0 20px; }
+.recu[hidden] { display: none; }
+body.recu .formulaire, body.recu .actions, body.recu .somme, body.recu .petit, body.recu .etat { display: none; }

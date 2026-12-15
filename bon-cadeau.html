@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://applicocorico.fr/bon-cadeau.html">
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
   <link rel="stylesheet" href="style.css?v=2612200">
-  <link rel="stylesheet" href="offrir.css?v=2612242">
+  <link rel="stylesheet" href="offrir.css?v=2612252">
 </head>
 <body class="page-bon">
   <header>
@@ -19,7 +19,7 @@
         <div class="carte-cadeau">
           <div class="cc-fond"><i class="cc-reflet"></i></div>
           <div class="cc-ruban"><img src="ruban-cadeau.webp?v=2612242" alt=""></div><img class="cc-sceau" src="sceau-cadeau.webp?v=2612242" alt="">
-          <div class="cc-texte"><span class="cc-offre">Je t’offre</span><strong class="cc-nom">Cocorico</strong><span class="cc-devise">La haine reste dehors.</span><span class="cc-noms"></span></div>
+          <div class="cc-texte"><span class="cc-offre">Je t’offre</span><strong class="cc-nom">Cocorico</strong><span class="cc-devise">La haine reste dehors.</span><span class="cc-noms"></span><span class="cc-somme"></span></div>
           <span class="cc-coq"><video src="coq_accueil.webm?v=2612083" poster="coq_cadeau.webp?v=2612242" data-anime="coq_accueil_tr.webp?v=2612083" autoplay muted loop playsinline preload="auto" aria-label="Le coq de Cocorico, souriant"></video></span>
           <button type="button" class="cc-son" aria-label="Jouer la petite musique" title="Jouer la petite musique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 20 2v13.5a3.5 3.5 0 1 1-2-3.16V6.5l-7 1.6v10.4a3.5 3.5 0 1 1-2-3.16z"/></svg></button>
         </div>
@@ -28,19 +28,28 @@
   </header>
 
   <main>
+    <section class="recu" id="recu" hidden>
+      <h2>Une année de Cocorico vous est offerte.</h2>
+      <p class="recu-somme"></p>
+      <a class="bouton" href="./">Découvrir Cocorico</a>
+    </section>
     <form class="formulaire" id="bon-champs">
       <label>Pour<input name="pour" maxlength="30" autocomplete="off" placeholder="Son prénom"></label>
       <label>De la part de<input name="de" maxlength="30" autocomplete="off" placeholder="Votre prénom"></label>
-      <label class="large">Le cadeau<input name="cadeau" maxlength="50" autocomplete="off" value="Un an de protection"></label>
+      <label class="large">Pays de la personne qui reçoit<select name="pays"></select></label>
+      <label class="large">Le cadeau<input name="cadeau" maxlength="50" autocomplete="off" value="Un an de Cocorico"></label>
       <label class="large">Un petit mot (sur le bon envoyé ou imprimé)<input name="mot" maxlength="60" autocomplete="off" placeholder="Je pense à toi"></label>
     </form>
+    <p class="somme" id="somme"></p>
     <div class="actions">
       <button type="button" class="principal" id="envoyer">Envoyer le bon</button>
+      <button type="button" id="lien">Copier le lien du bon</button>
       <button type="button" id="telecharger">Télécharger l’image</button>
       <button type="button" id="imprimer">Imprimer</button>
     </div>
     <p class="etat" role="status"></p>
-    <p class="petit">Les noms restent sur votre appareil. Le bon n’est pas un code Google Play : l’abonnement se règle entre la personne qui offre et celle qui reçoit. Idée : joignez une carte Google Play du pays de la personne : son solde peut payer l’abonnement.</p>
+    <p class="petit">Les noms restent sur votre appareil. Le bon n’est pas un code Google Play : l’abonnement se règle entre la personne qui offre et celle qui reçoit. Pour offrir cette année, joignez une carte Google Play de la somme indiquée, dans la devise du pays de la personne.</p>
+    <!--prix--><script type="application/json" id="prix-pays">{"ZA":["Afrique du Sud","ZAR",319.9],"DZ":["Algérie","DZD",2250],"BW":["Botswana","USD",15.99],"BF":["Burkina Fasosans alertes","EUR",9.99],"CV":["Cap-Vertsans alertes","USD",15.99],"KM":["Comores","USD",10.99],"CI":["Côte d'Ivoiresans alertes","XOF",7500],"DJ":["Djibouti","USD",10.99],"EG":["Égypte","EGP",659.9],"ER":["Érythrée","USD",10.99],"GA":["Gabonsans alertes","EUR",14.99],"GM":["Gambie","USD",10.99],"GH":["Ghanasans alertes","GHS",150],"GN":["Guinéesans alertes","USD",10.99],"GW":["Guinée-Bissau","EUR",9.99],"KE":["Kenya","KES",1600],"LR":["Liberia","USD",10.99],"LY":["Libye","USD",15.99],"ML":["Mali","EUR",9.99],"MA":["Maroc","MAD",199.99],"MU":["Mauricesans alertes","USD",21.99],"MZ":["Mozambique","USD",10.99],"NA":["Namibie","USD",15.99],"NE":["Nigersans alertes","EUR",9.99],"NG":["Nigeria","NGN",16000],"UG":["Ougandasans alertes","USD",12.99],"CD":["République démocratique du Congo","USD",10.99],"CG":["République du Congosans alertes","USD",10.99],"RW":["Rwandasans alertes","USD",10.99],"SC":["Seychelles","USD",21.99],"SL":["Sierra Leone","USD",10.99],"SO":["Somalie","USD",10.99],"TZ":["Tanzaniesans alertes","TZS",34000],"TD":["Tchadsans alertes","USD",10.99],"TG":["Togo","EUR",9.99],"TN":["Tunisiesans alertes","USD",15.99],"ZM":["Zambiesans alertes","USD",10.99],"ZW":["Zimbabwesans alertes","USD",10.99],"AG":["Antigua-et-Barbuda","USD",32.99],"AR":["Argentine","ARS",35200],"BS":["Bahamas","USD",32.99],"BZ":["Belize","USD",15.99],"BM":["Bermudes","USD",32.99],"BO":["Bolivie","BOB",194.99],"CA":["Canada","CAD",45.99],"CL":["Chili","CLP",26000],"CO":["Colombie","COP",55000],"CR":["Costa Rica","CRC",9500],"DM":["Dominique","USD",21.99],"EC":["Équateur","USD",15.99],"GD":["Grenade","USD",21.99],"GT":["Guatemala","USD",15.99],"HT":["Haïti","USD",10.99],"HN":["Honduras","USD",10.99],"KY":["Îles Caïmanssans alertes","USD",32.99],"TC":["Îles Turques-et-Caïques","USD",32.99],"VG":["Îles Vierges britanniques","USD",32.99],"JM":["Jamaïquesans alertes","USD",15.99],"MX":["Mexique","MXN",490],"NI":["Nicaragua","USD",10.99],"PA":["Panama","USD",21.99],"PY":["Paraguay","PYG",100000],"PE":["Pérou","PEN",54.9],"DO":["République dominicaine","USD",21.99],"KN":["Saint-Christophe-et-Niévès","USD",32.99],"LC":["Sainte-Lucie","USD",21.99],"SV":["Salvador","USD",15.99],"TT":["Trinité-et-Tobago","USD",21.99],"UY":["Uruguay","USD",32.99],"VE":["Venezuela","USD",10.99],"BH":["Bahreïnsans alertes","USD",35.99],"KR":["Corée du Sud","KRW",47000],"AE":["Émirats arabes unis","AED",124.99],"HK":["Hong Kong","HKD",249],"IN":["Inde","INR",1200],"IQ":["Irak","IQD",24600],"IL":["Israël","ILS",129.9],"JP":["Japon","JPY",5700],"JO":["Jordanie","JOD",11.55],"KZ":["Kazakhstan","KZT",11990],"KG":["Kirghizstan","USD",10.99],"KW":["Koweït","USD",32.99],"LB":["Liban","USD",15.99],"OM":["Oman","USD",22.99],"PK":["Pakistan","PKR",3000],"PH":["Philippines","PHP",1150],"QA":["Qatarsans alertes","QAR",120],"SG":["Singapour","SGD",44.9],"YE":["Yémen","USD",10.99],"DE":["Allemagne","EUR",35.9],"AT":["Autriche","EUR",35.9],"BE":["Belgique","EUR",35.9],"ES":["Espagne","EUR",35.9],"FR":["France","EUR",35.9],"GI":["Gibraltar","GBP",24.99],"IE":["Irlande","EUR",36.99],"IT":["Italie","EUR",36.99],"LI":["Liechtenstein","CHF",30],"LU":["Luxembourg","EUR",34.99],"MT":["Malte","EUR",34.99],"MC":["Monaco","EUR",35.9],"PT":["Portugal","EUR",36.99],"GB":["Royaume-Uni","GBP",29.99],"SM":["Saint-Marin","EUR",29.99],"CH":["Suisse","CHF",28],"VA":["Vatican","EUR",29.99],"AU":["Australie","AUD",53.99],"FJ":["Fidji","USD",15.99],"SB":["Îles Salomon","USD",10.99],"FM":["Micronésie","USD",15.99],"NZ":["Nouvelle-Zélande","NZD",69.99],"PG":["Papouasie-Nouvelle-Guinée","USD",10.99],"WS":["Samoa","USD",15.99],"TO":["Tonga","USD",15.99],"VU":["Vanuatu","USD",15.99]}</script><!--/prix-->
   </main>
 
   <footer>
@@ -49,7 +58,7 @@
     <nav class="reseaux" aria-label="Cocorico sur les réseaux sociaux"><a href="https://www.instagram.com/appli.cocorico/" target="_blank" rel="noopener" aria-label="Cocorico sur Instagram" title="Cocorico sur Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a href="https://www.facebook.com/profile.php?id=61597353933640" target="_blank" rel="noopener" aria-label="Cocorico sur Facebook" title="Cocorico sur Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M13.5 21v-8.5h3l.5-3.3h-3.5V7.3c0-1 .4-1.7 1.8-1.7H17V2.7c-.4 0-1.5-.2-2.7-.2-2.7 0-4.4 1.6-4.4 4.6v2.1H7v3.3h2.9V21z" fill="currentColor"/></svg></a><a href="https://www.youtube.com/@Appli-Cocorico" target="_blank" rel="noopener" aria-label="Cocorico sur YouTube" title="Cocorico sur YouTube"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2.5 8.2c.1-1.8 1.3-3 3.1-3.1C7.9 5 10 5 12 5s4.1 0 6.4.1c1.8.1 3 1.3 3.1 3.1.1 1.3.1 2.5.1 3.8s0 2.5-.1 3.8c-.1 1.8-1.3 3-3.1 3.1-2.3.1-4.4.1-6.4.1s-4.1 0-6.4-.1c-1.8-.1-3-1.3-3.1-3.1C2.4 14.5 2.4 13.3 2.4 12s0-2.5.1-3.8zM10 8.8v6.4l5.4-3.2z" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@applicocorico" target="_blank" rel="noopener" aria-label="Cocorico sur TikTok" title="Cocorico sur TikTok"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12.5 3v11.6a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12.5 3.2c.4 2.9 2.4 4.7 5.3 4.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a><a href="https://www.linkedin.com/company/appli-cocorico/" target="_blank" rel="noopener" aria-label="Cocorico sur LinkedIn" title="Cocorico sur LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="5.5" cy="5.5" r="1.9" fill="currentColor"/><rect x="3.8" y="9" width="3.4" height="11.5" fill="currentColor"/><path d="M10.3 9h3.2v1.6c.6-1 1.8-1.9 3.6-1.9 3 0 3.9 1.9 3.9 4.7v7.1h-3.4v-6.3c0-1.5-.3-2.6-1.8-2.6s-2.1 1.1-2.1 2.6v6.3h-3.4z" fill="currentColor"/></svg></a></nav>
   </footer>
   <img class="impression" alt="Bon cadeau Cocorico">
-  <script src="coq-cadeau.js?v=2612244"></script>
-  <script src="cadeau.js?v=2612242"></script>
+  <script src="coq-cadeau.js?v=2612252"></script>
+  <script src="cadeau.js?v=2612252"></script>
 </body>
 </html>
