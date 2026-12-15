@@ -1,0 +1,104 @@
+/* Offrir Cocorico : la carte cadeau (relief et parallaxe), le bloc de la page Tarifs et la page du bon */
+.lien-offrir { font-weight: 700; }
+
+/* La carte. Tout est mesuré en cqw : elle garde son dessin à toutes les tailles. */
+.scene-cadeau { position: relative; perspective: 1100px; container-type: inline-size; width: 100%; max-width: var(--l, 560px); margin-inline: auto; text-align: left; }
+.carte-cadeau { position: relative; aspect-ratio: 1.586; transform-style: preserve-3d; transform: rotateX(calc(var(--py, 0) * -9deg)) rotateY(calc(var(--px, 0) * 12deg - 4deg)) rotateZ(1.2deg); transition: transform .25s ease-out; cursor: pointer; }
+.cc-fond { position: absolute; inset: 0; overflow: hidden; border-radius: 4.5cqw; background: radial-gradient(120% 130% at 78% 45%, #1C6FD6 0%, #0A3BA0 32%, #000C6E 68%, #00063C 100%); box-shadow: 0 6cqw 8cqw -4cqw rgba(0,4,50,.75), 0 0 0 1px rgba(255,255,255,.18) inset; }
+.cc-fond::after { content: ""; position: absolute; inset: 2.2cqw; border-radius: 3cqw; border: .35cqw solid #E8C36A; box-shadow: 0 0 0 .5cqw rgba(232,195,106,.18), inset 0 0 0 .5cqw rgba(232,195,106,.18); }
+.cc-rayons { position: absolute; left: 72%; top: 52%; width: 170%; aspect-ratio: 1; translate: calc(-50% + var(--px, 0) * -5cqw) calc(-50% + var(--py, 0) * -5cqw); border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255,214,120,.2) 0 5deg, transparent 5deg 15deg); -webkit-mask: radial-gradient(closest-side, #000 15%, transparent 90%); mask: radial-gradient(closest-side, #000 15%, transparent 90%); animation: cc-tourne 60s linear infinite; }
+.cc-reflet { position: absolute; top: -20%; bottom: -20%; width: 22%; left: -40%; rotate: 18deg; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); animation: cc-reflet 6s ease-in-out infinite; }
+.cc-texte { position: absolute; left: 15cqw; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; transform: translateZ(40px); color: #fff; line-height: 1.1; pointer-events: none; }
+.cc-offre { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 6.4cqw; color: #FFF3D6; }
+.cc-nom { font-size: 8.2cqw; font-weight: 900; letter-spacing: -.01em; background: linear-gradient(100deg, #B9822A 0%, #F6DA8C 22%, #FFF6D2 34%, #E3B04B 52%, #FFEDB0 72%, #C8912F 100%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cc-or 7s ease-in-out infinite alternate; filter: drop-shadow(0 .5cqw .2cqw rgba(0,0,30,.55)); }
+.cc-devise { font-size: 3cqw; font-weight: 700; margin-top: 1.6cqw; }
+.cc-noms { margin-top: 4cqw; font-size: 3.3cqw; line-height: 1.45; max-width: 38cqw; overflow-wrap: anywhere; color: #DCE8F7; }
+.cc-noms b { display: block; color: #fff; }
+.cc-coq { position: absolute; right: -10.5cqw; bottom: 7cqw; width: 67cqw; aspect-ratio: 700 / 608; transform: translateZ(70px); pointer-events: none; filter: drop-shadow(0 2.4cqw 2cqw rgba(0,0,30,.55)); }
+.cc-coq :is(video, img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cc-son { position: absolute; right: 3.6cqw; bottom: 3.6cqw; width: max(40px, 8cqw); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 2px solid #E8C36A; background: rgba(0,8,60,.82); color: #FFE9AE; cursor: pointer; transform: translateZ(80px); padding: 0; }
+.cc-son svg { width: 52%; fill: currentColor; }
+.cc-son:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.cc-eclat { position: absolute; z-index: 3; width: var(--t); height: var(--t); left: var(--x); top: var(--y); background: var(--c); border-radius: var(--r); pointer-events: none; translate: calc(var(--px, 0) * var(--d) * 1px) calc((var(--py, 0) + var(--sy, 0)) * var(--d) * 1px); transition: translate .25s ease-out; animation: cc-flotte var(--v) ease-in-out infinite alternate; }
+.cc-pluie { position: absolute; z-index: 4; left: 62%; top: 45%; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; }
+@keyframes cc-tourne { to { rotate: 360deg; } }
+@keyframes cc-reflet { 0%, 55% { left: -40%; } 90%, 100% { left: 130%; } }
+@keyframes cc-or { to { background-position: 100% 0; } }
+@keyframes cc-flotte { to { transform: translateY(-14px) rotate(70deg); } }
+
+/* Bloc de la page Tarifs */
+.offrir { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: center; margin: 46px calc(50% - min(50vw - 14px, 560px)) 0; padding: 56px 46px; border-radius: 34px; color: #fff; scroll-margin-top: 20px; overflow: clip;
+  background: radial-gradient(70% 90% at 75% 40%, #0B3FA8 0%, transparent 70%), linear-gradient(160deg, #000C6E 0%, #000741 55%, #00042B 100%); box-shadow: var(--ombre-haute); }
+main .offrir :is(h2, p) { text-align: start; margin-inline: 0; }
+main .offrir h2 { color: #fff; margin: 0; font-size: clamp(2rem, 4vw, 2.7rem); line-height: 1.15; }
+.offrir p { margin: 16px 0 0; }
+.offrir .bouton { margin-top: 24px; background: linear-gradient(100deg, #E3B04B, #FFEDB0 45%, #E3B04B); color: var(--bleu-nuit); padding: 15px 30px; box-shadow: 0 12px 24px -12px rgba(255,200,90,.8); }
+.offrir .bouton:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.offrir .note { font-size: .92rem; color: #B9CBEA; }
+
+/* Page du bon */
+.page-bon { background: #00052F; color: #DCE8F7; }
+.page-bon header { background: none; }
+.page-bon .bon-scene { position: relative; overflow: clip; text-align: center; padding: 28px 16px 56px; background: radial-gradient(60% 55% at 60% 62%, #0D47B5 0%, transparent 70%), linear-gradient(180deg, #000C6E, #00052F); }
+.page-bon h1 { margin: 0 auto; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; color: #fff; }
+.page-bon .bon-scene > p { margin: 14px 0 44px; }
+.page-bon .retour { color: #FFE9AE; font-weight: 600; }
+.page-bon main { max-width: 720px; padding-top: 6px; }
+.formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+.formulaire label { display: grid; gap: 6px; font-weight: 700; color: #fff; text-align: left; }
+.formulaire label.large { grid-column: 1 / -1; }
+.formulaire input { font: inherit; min-height: 48px; width: 100%; min-width: 0; padding: 10px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); color: #fff; }
+.formulaire input::placeholder { color: #9FB3D9; }
+.formulaire input:focus-visible { outline: 3px solid #E8C36A; outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+.actions button { font: inherit; font-weight: 700; min-height: 50px; padding: 12px 26px; border-radius: 30px; cursor: pointer; border: 2px solid #E8C36A; background: transparent; color: #FFE9AE; }
+.actions button.principal { background: linear-gradient(100deg, #E3B04B, #FFEDB0 45%, #E3B04B); color: var(--bleu-nuit); }
+.actions button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.etat { text-align: center; min-height: 1.6em; margin: 14px 0 0; }
+.petit { text-align: center; font-size: .92rem; color: #B9CBEA; }
+.impression { display: none; }
+
+@media (max-width: 860px) {
+  .offrir { grid-template-columns: minmax(0, 1fr); margin-inline: 0; padding: 34px 18px 42px; gap: 40px; border-radius: 26px; }
+}
+@media (max-width: 600px) { .formulaire { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) {
+  .cc-rayons, .cc-reflet, .cc-nom, .cc-eclat { animation: none; }
+  .carte-cadeau { transform: none; transition: none; } .cc-eclat, .cc-rayons { translate: none; } .cc-rayons { translate: -50% -50%; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  .page-bon { background: #fff; }
+  .page-bon > :not(.impression) { display: none !important; }
+  .page-bon .impression { display: block; width: 100vw; max-height: 100vh; object-fit: contain; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Rebords dorés qui brillent : une lumière tourne autour de la carte */
+@property --cc-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.cc-fond::after { inset: 2.4cqw; border-width: .25cqw; }
+.cc-bord { position: absolute; inset: -.3cqw; border-radius: 4.8cqw; padding: 1.35cqw; transform: translateZ(8px); pointer-events: none;
+  background: conic-gradient(from var(--cc-angle), #8A5A12, #F6DA8C 9%, #FFFDF0 13%, #D99A2B 20%, #8A5A12 31%, #FFEDB0 44%, #B57E22 55%, #8A5A12 62%, #FFFDF0 71%, #E3B04B 80%, #8A5A12 90%, #F6DA8C 96%, #8A5A12);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: cc-lumiere 7s linear infinite; }
+.scene-cadeau .carte-cadeau { filter: drop-shadow(0 0 1.6cqw rgba(255,200,90,.35)); }
+.cc-etoile { position: absolute; width: var(--t); aspect-ratio: 1; transform: translateZ(50px) scale(0); pointer-events: none; background: radial-gradient(circle, #fff 0 18%, #FFE9AE 40%, transparent 70%);
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%); translate: -50% -50%; animation: cc-etincelle 3.2s ease-in-out infinite; animation-delay: var(--a); }
+
+/* Sable d'or au sol */
+.cc-sable { position: absolute; z-index: 2; left: -9%; width: 118%; bottom: -12cqw; height: 30cqw; pointer-events: none; }
+
+@keyframes cc-lumiere { to { --cc-angle: 360deg; } }
+@keyframes cc-etincelle { 0%, 60%, 100% { transform: translateZ(50px) scale(0) rotate(0); } 78% { transform: translateZ(50px) scale(1) rotate(45deg); } }
+@keyframes cc-descend { 0%, 40% { top: -35%; } 100% { top: 110%; } }
+@media (prefers-reduced-motion: reduce) { .cc-bord, .cc-ruban::after, .cc-etoile { animation: none; } }
+
+/* Carte « écrin clair » : lumière projetée au centre, ruban de fête et sceau d'or */
+.carte-cadeau { aspect-ratio: 1.45; }
+.cc-fond { background: radial-gradient(48% 62% at 56% 40%, rgba(255,244,210,.42), rgba(255,244,210,0) 100%), radial-gradient(85% 105% at 55% 42%, #4C97F0 0%, #1D57BC 30%, #0B2470 62%, #040A30 100%); }
+.cc-ruban { position: absolute; left: 0; right: 0; top: 48cqw; width: auto; height: 23.3cqw; overflow: hidden; transform: translateZ(22px); pointer-events: none; }
+.cc-ruban img { position: absolute; left: -11cqw; top: 0; width: 114cqw; max-width: none; filter: drop-shadow(0 1cqw .9cqw rgba(0,0,20,.5)); }
+.cc-sceau { position: absolute; left: -8cqw; top: -10cqw; width: 25.5cqw; transform: translateZ(60px); pointer-events: none; filter: drop-shadow(0 1.6cqw 1.4cqw rgba(0,0,10,.55)) drop-shadow(0 0 1.4cqw rgba(255,205,100,.45)); }
+.cc-texte { left: 17cqw; top: 14cqw; bottom: auto; justify-content: flex-start; }
+.cc-noms { margin-top: 2.6cqw; }
+.cc-coq { right: -9cqw; bottom: 10.5cqw; width: 64cqw; }
+.cc-son { top: 3.6cqw; bottom: auto; }

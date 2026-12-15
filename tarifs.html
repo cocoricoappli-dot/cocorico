@@ -26,6 +26,7 @@
   <link rel="icon" type="image/png" href="icone.png?v=2612035">
   <link rel="stylesheet" href="style.css?v=2612200">
   <link rel="stylesheet" href="tarifs.css?v=2612190">
+  <link rel="stylesheet" href="offrir.css?v=2612242">
 </head>
 <body>
   <header class="h-tarifs">
@@ -76,7 +77,7 @@
       <div class="formule mois"><h2>Au mois</h2><div class="montant" data-m><bdi dir="ltr">3,59 €</bdi></div><div class="rythme">Par mois</div><p>Résiliable à tout moment</p></div>
       <div class="formule an"><strong class="cadeau">2 mois offerts</strong><h2>À l'année</h2><div class="montant" data-a><bdi dir="ltr">35,90 €</bdi></div><div class="rythme">Par an</div><p>Soit <b data-e><bdi dir="ltr">2,99 €</bdi></b> par mois</p></div>
     </section>
-    <div class="sous-formules"><p class="note-devise" hidden></p><p class="pays-sans" hidden><a href="#sans-alertes" onclick="document.getElementById('sans-alertes').open = true"><bdi></bdi> <span>(sans alertes)</span></a></p><p>Un abonnement par téléphone ou tablette Android protégé.</p><span class="bouton inactif">Bientôt sur Google Play</span></div>
+    <div class="sous-formules"><p class="note-devise" hidden></p><p class="pays-sans" hidden><a href="#sans-alertes" onclick="document.getElementById('sans-alertes').open = true"><bdi></bdi> <span>(sans alertes)</span></a></p><p>Un abonnement par téléphone ou tablette Android protégé.</p><p><a class="lien-offrir" href="#offrir">Offrir Cocorico à un proche</a></p><span class="bouton inactif">Bientôt sur Google Play</span></div>
 
     <section class="compris">
       <img class="ecu-compris flotte" src="bouclier.png" alt="">
@@ -98,6 +99,25 @@
         <li><h3>Un mois offert</h3><p><span class="ph">Vous testez tout ce que fait Cocorico.</span> <span class="ph">Si vous arrêtez avant la fin du mois, vous ne payez rien.</span></p></li>
         <li><h3>Vous décidez</h3><p><span class="ph">L'abonnement continue au tarif de votre formule.</span> <span class="ph">Vous l'arrêtez quand vous voulez dans Google Play.</span></p></li>
       </ol>
+    </section>
+
+    <section class="offrir" id="offrir">
+      <div>
+        <h2>Offrir Cocorico</h2>
+        <p>Noël, un anniversaire, une rentrée, ou juste comme ça : offrez à quelqu’un que vous aimez un téléphone où la haine reste dehors.</p>
+        <p>Au coin de la rue ou à l’autre bout du monde : créez votre bon cadeau, envoyez-le par message ou imprimez-le.</p>
+        <a class="bouton" href="bon-cadeau.html">Créer mon bon cadeau</a>
+        <p class="note">Le bon n’est pas un code Google Play. L’abonnement se règle entre vous.</p>
+      </div>
+      <div class="scene-cadeau">
+        <div class="carte-cadeau">
+          <div class="cc-fond"><i class="cc-reflet"></i></div>
+          <div class="cc-ruban"><img src="ruban-cadeau.webp?v=2612242" alt=""></div><img class="cc-sceau" src="sceau-cadeau.webp?v=2612242" alt="">
+          <div class="cc-texte"><span class="cc-offre">Je t’offre</span><strong class="cc-nom">Cocorico</strong><span class="cc-devise">La haine reste dehors.</span><span class="cc-noms"></span></div>
+          <span class="cc-coq"><video src="coq_accueil.webm?v=2612083" poster="coq_cadeau.webp?v=2612242" data-anime="coq_accueil_tr.webp?v=2612083" autoplay muted loop playsinline preload="auto" aria-label="Le coq de Cocorico, souriant"></video></span>
+          <button type="button" class="cc-son" aria-label="Jouer la petite musique" title="Jouer la petite musique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 20 2v13.5a3.5 3.5 0 1 1-2-3.16V6.5l-7 1.6v10.4a3.5 3.5 0 1 1-2-3.16z"/></svg></button>
+        </div>
+      </div>
     </section>
 
     <h2>Prix dans chaque pays</h2>
@@ -268,6 +288,7 @@
     </div>
   </main>
 
+  <script src="cadeau.js?v=2612242"></script>
   <footer>
     Cocorico est édité par Le P'tit Galopin · <a href="exemples.html">Exemples</a> · <a href="pour-vous.html">Et pour vous<span class="etire">, les adultes</span> ?</a> · <a href="tarifs.html">Tarifs</a> · <a href="faq.html">Questions fréquentes</a> · <a href="contact.html">Contact</a> ·
     <a href="confidentialite.html">Confidentialité</a>
