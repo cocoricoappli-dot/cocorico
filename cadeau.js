@@ -4,6 +4,11 @@
   var safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
   var scenes = document.querySelectorAll('.scene-cadeau');
   if (!scenes.length) return;
+  /* textes : français par défaut, remplacés par window.CADEAU_T dans les autres langues */
+  var T = window.CADEAU_T || { pour: 'Pour', de: 'De la part de', jet: 'Je t’offre', devise: 'La haine reste dehors.',
+    ligne1: 'Cocorico masque les messages blessants sur les téléphones et tablettes Android (8 ou plus). Premier mois offert.',
+    ligne2: 'Ce bon n’est pas un code Google Play : l’abonnement se règle entre la personne qui offre et celle qui reçoit.',
+    bientot: 'Bientôt sur Google Play.', etat1: 'L’image du bon est téléchargée : joignez-la à votre message.', etat2: 'Image enregistrée dans vos téléchargements.' };
 
 
   /* petite fanfare « gagné », composée ici, en son de console 8 bits */
@@ -112,7 +117,7 @@
   var noms = document.querySelector('.cc-noms');
   function ecrire() {
     noms.textContent = '';
-    [[champ('pour'), 'Pour ', 'b'], [champ('de'), 'De la part de ', 'span']].forEach(function (l) {
+    [[champ('pour'), T.pour + ' ', 'b'], [champ('de'), T.de + ' ', 'span']].forEach(function (l) {
       if (!l[0]) return; var e = document.createElement(l[2]); e.textContent = l[1] + l[0]; noms.appendChild(e);
     });
   }
@@ -132,7 +137,7 @@
     c.fillStyle = f; c.fillRect(-2000, -2000 * rx / ry, 4000, 4000 * rx / ry); c.restore();
   }
   function dessiner() {
-    var k = document.createElement('canvas'); k.width = 1754; k.height = 1240; var c = k.getContext('2d');
+    var k = document.createElement('canvas'); k.width = 1754; k.height = 1240; var c = k.getContext('2d'); if (T.rtl) { c.direction = 'rtl'; c.textAlign = 'left'; }
     lumiere(c, 965, 520, 1150, 1000, [[0, '#4C97F0'], [.3, '#1D57BC'], [.62, '#0B2470'], [1, '#040A30']]);
     lumiere(c, 990, 500, 640, 620, [[0, 'rgba(255,244,210,.42)'], [1, 'rgba(255,244,210,0)']]);
     c.shadowColor = 'rgba(0,0,30,.55)'; c.shadowBlur = 24; c.shadowOffsetY = 14;
@@ -149,17 +154,17 @@
     c.strokeStyle = cadreOr; c.lineWidth = 26; cadre(c, 30, 30, 1694, 1180, 56); c.stroke(); c.lineWidth = 3; cadre(c, 62, 62, 1630, 1116, 32); c.stroke();
     c.shadowColor = 'rgba(0,0,10,.55)'; c.shadowBlur = 26; c.shadowOffsetY = 16; c.drawImage(sceau, 26, 22, 350, 414); c.shadowColor = 'transparent';
     var x = 390;
-    texte(c, 'Je t’offre', x, 270, 104, 540, 'italic 400', '#FFF3D6');
+    texte(c, T.jet, x, 270, 104, 540, 'italic 400', '#FFF3D6');
     texte(c, 'Cocorico', x, 425, 160, 580, 'normal 900', or(c, x, x + 580));
-    texte(c, 'La haine reste dehors.', x, 498, 48, 540, 'normal 700', '#fff');
-    if (champ('pour')) texte(c, 'Pour ' + champ('pour'), x, 596, 54, 520, 'normal 700', '#fff');
-    if (champ('de')) texte(c, 'De la part de ' + champ('de'), x, 658, 40, 520, 'normal 400', '#DCE8F7');
+    texte(c, T.devise, x, 498, 48, 540, 'normal 700', '#fff');
+    if (champ('pour')) texte(c, T.pour + ' ' + champ('pour'), x, 596, 54, 520, 'normal 700', '#fff');
+    if (champ('de')) texte(c, T.de + ' ' + champ('de'), x, 658, 40, 520, 'normal 400', '#DCE8F7');
     if (champ('cadeau')) texte(c, champ('cadeau'), x, 733, 48, 520, 'normal 700', '#FFE9AE');
     if (champ('mot')) texte(c, champ('mot'), x, 793, 42, 520, 'italic 400', '#fff');
     var bas = 600;
-    texte(c, 'Cocorico masque les messages blessants sur les téléphones et tablettes Android (8 ou plus). Premier mois offert.', bas, 1060, 26, 1080, 'normal 400', '#DCE8F7');
-    texte(c, 'Ce bon n’est pas un code Google Play : l’abonnement se règle entre la personne qui offre et celle qui reçoit.', bas, 1102, 26, 1080, 'normal 400', '#DCE8F7');
-    texte(c, 'Bientôt sur Google Play. applicocorico.fr', bas, 1150, 30, 1080, 'normal 700', '#FFE9AE');
+    texte(c, T.ligne1, bas, 1060, 26, 1080, 'normal 400', '#DCE8F7');
+    texte(c, T.ligne2, bas, 1102, 26, 1080, 'normal 400', '#DCE8F7');
+    texte(c, T.bientot + ' applicocorico.fr', bas, 1150, 30, 1080, 'normal 700', '#FFE9AE');
     return k;
   }
   var etat = document.querySelector('.etat');
@@ -172,11 +177,11 @@
   document.getElementById('envoyer').addEventListener('click', function () {
     fete();
     fichier(function (f) {
-      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: 'Je t’offre Cocorico' }).catch(function () {});
-      else { telecharger(f); etat.textContent = 'L’image du bon est téléchargée : joignez-la à votre message.'; }
+      if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: T.jet + ' Cocorico' }).catch(function () {});
+      else { telecharger(f); etat.textContent = T.etat1; }
     });
   });
-  document.getElementById('telecharger').addEventListener('click', function () { fete(); fichier(function (f) { telecharger(f); etat.textContent = 'Image enregistrée dans vos téléchargements.'; }); });
+  document.getElementById('telecharger').addEventListener('click', function () { fete(); fichier(function (f) { telecharger(f); etat.textContent = T.etat2; }); });
   var img = document.querySelector('.impression');
   function preparer() { img.src = dessiner().toDataURL('image/png'); }
   document.getElementById('imprimer').addEventListener('click', function () { fete(); img.onload = function () { img.onload = null; window.print(); }; preparer(); });
